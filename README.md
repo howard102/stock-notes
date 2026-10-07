@@ -18,6 +18,7 @@ journal/              每日筆記
 strategies/           策略研究
   index.html          策略索引
   disposal/index.html 處置股的五個交易日
+  inst-divergence/index.html 土洋對作 vs 土洋同買（由 Artifact 轉存，手寫頁）
 ```
 
 ## 頁面慣例
