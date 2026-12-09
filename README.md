@@ -19,6 +19,8 @@ strategies/           策略研究
   index.html          策略索引
   disposal/index.html 處置股的五個交易日
   inst-divergence/index.html 土洋對作 vs 土洋同買（由 Artifact 轉存，手寫頁）
+  weekly-option-seller/index.html 台指週選賣方回測互動版（版型沿用 4931）
+  weekly-option-seller/static.html 同頁純靜態匯入版（由互動版渲染產生）
 ```
 
 ## 頁面慣例

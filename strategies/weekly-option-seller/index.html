@@ -1,0 +1,740 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><title>台指週選賣方回測</title>
+<meta name="robots" content="noindex,nofollow">
+<script>
+(function(){
+  try{
+    var theme=localStorage.getItem("wos-theme");
+    if(theme==="light"||theme==="dark") document.documentElement.setAttribute("data-theme",theme);
+  }catch(e){}
+})();
+</script>
+<style>
+
+:root{
+  color-scheme:light;
+  --bg:#f1f4f6; --surface:#fdfdfe; --surface-2:#f7f9fa; --sunken:#eaeef1;
+  --ink:#0f1418; --ink-2:#4a5560; --ink-3:#78838e;
+  --rule:#dce2e7; --rule-strong:#c3ccd4;
+  --accent:#a8620a; --accent-soft:#f6ecdc;
+  --up:#d1382f; --down:#128a5e;
+  --up-soft:#fbe9e7; --down-soft:#e2f3ec;
+  --s1:#1b5e8f; --s2:#c8790c; --s3:#cf5b8e;
+  --grid:#e4e9ed;
+  --shadow:0 1px 2px rgba(15,20,24,.05),0 8px 24px -16px rgba(15,20,24,.28);
+  --verdict:#5b4ba8; --verdict-soft:#eeebf8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0d1014; --surface:#15181d; --surface-2:#1a1e24; --sunken:#101317;
+    --ink:#eef2f5; --ink-2:#a3aeb8; --ink-3:#6f7a85;
+    --rule:#252b32; --rule-strong:#39424b;
+    --accent:#d9a24a; --accent-soft:#2a2318;
+    --up:#ef5b4c; --down:#2eab77;
+    --up-soft:#2c1a19; --down-soft:#12241d;
+    --s1:#4d9ad0; --s2:#c08420; --s3:#c9628f;
+    --grid:#232930;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+    --verdict:#a99ae8; --verdict-soft:#1d1930;
+  }
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d1014; --surface:#15181d; --surface-2:#1a1e24; --sunken:#101317;
+  --ink:#eef2f5; --ink-2:#a3aeb8; --ink-3:#6f7a85;
+  --rule:#252b32; --rule-strong:#39424b;
+  --accent:#d9a24a; --accent-soft:#2a2318;
+  --up:#ef5b4c; --down:#2eab77;
+  --up-soft:#2c1a19; --down-soft:#12241d;
+  --s1:#4d9ad0; --s2:#c08420; --s3:#c9628f;
+  --grid:#232930;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+  --verdict:#a99ae8; --verdict-soft:#1d1930;
+}
+body{margin:0;background:var(--bg);color:var(--ink)}
+
+
+
+*{box-sizing:border-box}
+.research-card{
+  background:var(--bg); color:var(--ink);
+  font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:15px; line-height:1.75; margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 88px}
+
+/* ---------- masthead ---------- */
+.masthead{
+  border-bottom:1px solid var(--rule); background:var(--surface);
+  margin-bottom:32px;
+}
+.masthead-in{max-width:1120px;margin:0 auto;padding:34px 24px 26px;
+  display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between}
+.id-block{min-width:0;flex:1 1 380px}
+.eyebrow{
+  font-family:monospace;font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px
+}
+h1{
+  outline:none;
+  font-family:Georgia,serif;font-weight:700;
+  font-size:clamp(30px,4.4vw,42px);line-height:1.18;margin:0;text-wrap:balance;
+  letter-spacing:-.01em;
+}
+h1 .code{font-family:monospace;font-weight:500;color:var(--ink-3);font-size:.62em;margin-left:.5em;letter-spacing:0}
+.tagline{color:var(--ink-2);margin:12px 0 0;max-width:56ch;font-size:15px}
+.quote-block{text-align:right;flex:0 0 auto}
+.px{font-family:monospace;font-size:46px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.chg{display:inline-flex;align-items:baseline;gap:8px;margin-top:10px;padding:4px 11px;border-radius:3px;
+  font-family:monospace;font-size:14px;font-weight:600}
+.chg.up{color:var(--up);background:var(--up-soft)}
+.chg.down{color:var(--down);background:var(--down-soft)}
+.asof{color:var(--ink-3);font-size:12px;margin-top:9px;font-family:monospace}
+
+/* ---------- kpi strip ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-bottom:44px}
+.kpi{background:var(--surface);padding:15px 16px 14px}
+.kpi dt{font-size:11.5px;color:var(--ink-3);letter-spacing:.04em;margin:0 0 6px}
+.kpi dd{margin:0;font-family:monospace;font-size:20px;font-weight:500;letter-spacing:-.01em}
+.kpi dd small{font-size:12px;color:var(--ink-3);font-weight:400;margin-left:3px}
+
+/* ---------- sections ---------- */
+section{margin-bottom:52px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);
+  padding-bottom:9px;margin-bottom:8px}
+.sec-head h2{font-family:Georgia,serif;font-size:22px;font-weight:700;margin:0;letter-spacing:.01em}
+.sec-head .tag{font-family:monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);margin-left:auto}
+.sec-note{color:var(--ink-3);font-size:13px;margin:0 0 24px}
+
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:22px 24px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
+
+h3{font-family:sans-serif;font-size:14px;font-weight:700;margin:0 0 4px;letter-spacing:.02em}
+.h3sub{color:var(--ink-3);font-size:12px;margin:0 0 16px;font-family:monospace}
+
+/* ---------- definition list ---------- */
+.dl{display:grid;grid-template-columns:auto 1fr;gap:0 22px;margin:0;font-size:14px}
+.dl dt{color:var(--ink-3);padding:7px 0;border-bottom:1px solid var(--rule);white-space:normal}
+.dl dd{margin:0;padding:7px 0;border-bottom:1px solid var(--rule);text-align:right;
+  font-family:monospace;font-variant-numeric:tabular-nums}
+.dl dt:last-of-type,.dl dd:last-of-type{border-bottom:0}
+.dl dd.txt{font-family:sans-serif;text-align:right}
+
+/* ---------- tables ---------- */
+/* Figure wrappers keep imported readers from expanding table containers. */
+.tw{margin:0;max-width:100%;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;table-layout:fixed}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--rule);white-space:normal}
+th{font-size:11.5px;color:var(--ink-3);font-weight:500;letter-spacing:.05em;
+  border-bottom:1px solid var(--rule-strong);text-transform:uppercase}
+td:first-child,th:first-child{text-align:left;padding-left:2px}
+td:last-child,th:last-child{padding-right:2px}
+tbody td{font-family:monospace;font-variant-numeric:tabular-nums}
+tbody td:first-child{font-family:sans-serif}
+tbody tr:last-child td{border-bottom:0}
+tr.emph td{font-weight:600}
+tr.emph td:first-child{font-weight:700}
+.pos{color:var(--up)} .neg{color:var(--down)}
+
+/* ---------- charts ---------- */
+.chart{margin:6px 0 0;min-width:0}
+.chart svg{display:block;width:100%;height:auto;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:2px 0 12px;font-size:12px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:14px;height:3px;border-radius:2px;display:inline-block}
+.swatch.sq{width:10px;height:10px;border-radius:2px}
+/* ---------- timeline ---------- */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{border-left:2px solid var(--rule-strong);padding:0 0 26px 22px;position:relative}
+.tl li:last-child{padding-bottom:0;border-left-color:transparent}
+.tl li::before{content:"";position:absolute;left:-5px;top:7px;width:8px;height:8px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--surface)}
+.tl .when{font-family:monospace;font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.03em}
+.tl .src{font-family:monospace;font-size:11px;color:var(--ink-3);margin-left:10px}
+.tl p{margin:5px 0 0;font-size:14.5px;max-width:68ch}
+.tl .scope{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--rule-strong);color:var(--ink-3);border-radius:2px;padding:1px 6px;margin-left:8px;
+  font-family:monospace;vertical-align:1px}
+
+/* ---------- callouts ---------- */
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:13px 18px;font-size:13.5px;border-radius:0 3px 3px 0;color:var(--ink-2)}
+.note b{color:var(--ink)}
+.derived{font-size:11px;font-family:monospace;color:var(--ink-3);
+  border:1px dashed var(--rule-strong);border-radius:2px;padding:0 5px;margin-left:6px;white-space:normal}
+
+.srcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 28px;font-size:13px}
+.srcgrid h4{margin:0 0 5px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+  font-family:monospace}
+.srcgrid p{margin:0;color:var(--ink-2);font-size:13px;line-height:1.65}
+.srcgrid code{font-family:monospace;font-size:11.5px;color:var(--ink-3);word-break:break-all}
+
+/* ---------- evidence chips ---------- */
+.ev{display:inline-block;font-family:monospace;font-size:10px;letter-spacing:.06em;
+  padding:1px 6px;border-radius:2px;vertical-align:1px;margin-left:6px;white-space:normal;border:1px solid}
+.ev-f{color:var(--down);border-color:var(--down);background:var(--down-soft)}      /* 財報公告 */
+.ev-r{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}/* 研調預估 */
+.ev-w{color:var(--s1);border-color:var(--s1);background:transparent}               /* 原廠白皮書 */
+.ev-m{color:var(--ink-3);border-color:var(--rule-strong);background:transparent}   /* 媒體轉述 */
+.ev-u{color:var(--ink-3);border-color:var(--rule-strong);background:var(--sunken)} /* 未知 */
+
+/* ---------- bull / bear ---------- */
+.debate{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+.side{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+  padding:20px 22px;box-shadow:var(--shadow);border-top:3px solid}
+.side.bull{border-top-color:var(--up)}
+.side.bear{border-top-color:var(--down)}
+.side h3{font-size:15px;margin-bottom:2px}
+.side.bull h3{color:var(--up)} .side.bear h3{color:var(--down)}
+.side ol{margin:14px 0 0;padding:0 0 0 4px;list-style:none;counter-reset:cl}
+.side li{counter-increment:cl;position:relative;padding:0 0 15px 30px;font-size:13.5px;line-height:1.7}
+.side li:last-child{padding-bottom:0}
+.side li::before{content:counter(cl);position:absolute;left:0;top:1px;width:19px;height:19px;
+  border-radius:50%;font-family:monospace;font-size:10.5px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;color:var(--ink-3);border:1px solid var(--rule-strong)}
+.side li b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+
+/* ---------- the three questions ---------- */
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.q{background:var(--surface);padding:20px 22px}
+.q .n{font-family:monospace;font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.1em}
+.q h4{margin:8px 0 8px;font-size:14.5px;line-height:1.5;font-family:Georgia,serif}
+.q p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.7}
+
+/* ---------- spec ladder ---------- */
+.ladder{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.rung{background:var(--surface);display:grid;grid-template-columns:88px 1fr;gap:18px;padding:15px 20px;align-items:start}
+.rung .kw{font-family:monospace;font-size:21px;font-weight:600;color:var(--accent);line-height:1.1}
+.rung .kw small{display:block;font-size:10.5px;color:var(--ink-3);font-weight:400;letter-spacing:.05em;margin-top:3px}
+.rung .desc{font-size:13.5px;line-height:1.7}
+.rung .desc > b:first-child{display:block;margin-bottom:3px}
+@media (max-width:520px){.rung{grid-template-columns:1fr;gap:6px}}
+
+footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:var(--ink-3);font-size:12.5px}
+
+@media (max-width:640px){
+  .masthead-in{padding:26px 20px 22px}
+  .quote-block{text-align:left}
+  .wrap{padding:0 20px 64px}
+  .px{font-size:38px}
+}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+
+/* ---------- 判斷區（我的判斷）：與事實層刻意區隔 ---------- */
+#verdict .sec-head{border-bottom-color:var(--verdict)}
+#verdict .sec-head h2{color:var(--verdict)}
+#verdict .panel{border-left:3px solid var(--verdict)}
+#verdict .note{border-left-color:var(--verdict);background:var(--verdict-soft)}
+#verdict .note.warn{border-left-color:var(--up);background:var(--up-soft)}
+#verdict .tl li::before{background:var(--verdict)}
+#verdict .tl .when{color:var(--verdict)}
+#verdict td.wc{text-align:left;font-family:sans-serif;white-space:normal}
+.badge{display:inline-block;font-family:monospace;font-size:10px;letter-spacing:.06em;
+  padding:1px 6px;border-radius:2px;vertical-align:1px;margin-left:6px;white-space:normal;border:1px solid}
+.b-live{color:var(--up);border-color:var(--up);background:var(--up-soft)}
+.b-wait{color:var(--ink-3);border-color:var(--rule-strong);background:var(--sunken)}
+
+/* Static article layout: no floating UI, horizontal table scrolling, or runtime drawing. */
+.research-card{margin:0;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+.research-card *{box-sizing:border-box;min-width:0}
+.research-card .sec-head{flex-wrap:wrap}
+.research-card .tw table{width:100%;max-width:100%;min-width:0;table-layout:fixed}
+.research-card .tw th,.research-card .tw td{white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+.research-card .price-levels{margin:16px 0}
+.research-card .dl dd,.research-card .srcgrid code{font-family:system-ui,sans-serif}
+@media (max-width:640px){
+  .research-card .wrap{padding:0 12px 40px}
+  .research-card .masthead-in{padding:24px 12px}
+  .research-card .panel,.research-card .side{padding:18px 14px}
+  .research-card .grid2,.research-card .grid3,.research-card .debate{grid-template-columns:1fr}
+  .research-card .dl{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 12px}
+  .research-card .tw table,.research-card .tw tbody{display:block}
+  .research-card .tw thead{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden}
+  .research-card .tw tr{display:block;margin:0 0 14px;padding:8px 0;border-bottom:1px solid var(--rule-strong)}
+  .research-card .tw td{display:block;text-align:left;padding:7px 0}
+  .research-card .tw td::before{content:attr(data-label);display:block;font:500 12px/1.75 system-ui,sans-serif;color:var(--ink-2)}
+}
+
+
+section{scroll-margin-top:72px}
+.chart{position:relative}
+.chart svg{overflow:visible}
+.tip{
+  position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;
+  padding:9px 12px;font-size:12px;box-shadow:var(--shadow);z-index:9;min-width:130px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.65;
+}
+.tip b{font-weight:600;display:block;margin-bottom:4px;color:var(--ink)}
+.tip i{font-style:normal;color:var(--ink-3);margin-right:8px}
+.tocwrap{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0;margin:-24px 0 24px}
+.toc{display:flex;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;
+  overflow-x:auto;overflow-y:hidden;margin:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:1 0 auto;text-align:center;background:var(--surface);color:var(--ink-2);text-decoration:none;
+  padding:10px 14px 8px;font-size:12.5px;white-space:nowrap;border-bottom:2px solid transparent;
+  transition:background .12s,color .12s,border-color .12s}
+.toc a:hover{background:var(--accent-soft);color:var(--ink)}
+.toc a.on{background:var(--accent-soft);color:var(--ink);font-weight:500;border-bottom-color:var(--accent)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:40;width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;background:var(--surface);
+  color:var(--ink-2);border:1px solid var(--rule-strong);box-shadow:var(--shadow);opacity:0;visibility:hidden;
+  transform:translateY(8px);transition:opacity .18s,transform .18s,visibility .18s,background .15s,color .15s,border-color .15s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.theme-toggle{margin:0 0 12px auto;padding:6px 10px;border:1px solid var(--rule-strong);border-radius:4px;
+  background:var(--surface-2);color:var(--ink-2);font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+  cursor:pointer;display:block}
+.theme-toggle:hover{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.reading-note{margin:0 0 44px}
+.panel-gap{margin-bottom:20px}
+.customer-concentration{margin-top:20px}
+.concentration-grid + .concentration-grid{margin-top:20px}
+.metric-label{font-size:11.5px;color:var(--ink-3);margin-bottom:4px}
+.metric-value{font-size:30px;font-weight:600;line-height:1.1}
+.metric-unit{font-size:14px;color:var(--ink-3);font-weight:400}
+.metric-detail{font-size:12.5px;margin-top:4px;color:var(--ink-3)}
+.body-copy{font-size:13.5px;color:var(--ink-2);margin:14px 0 0;line-height:1.75}
+.compact-copy{font-size:13px;color:var(--ink-2);margin:14px 0 0;line-height:1.7}
+.breadth-panel .tw{background:var(--surface)}
+.verdict-addendum{margin-top:0}
+.known-limits{margin-top:24px}
+.data-cutoff{margin:0}
+.noscript-note{margin:0 0 24px}
+@media (max-width:640px){
+  .totop{right:14px;bottom:14px;width:40px;height:40px}
+  .theme-toggle{margin-left:0}
+}
+@media (prefers-reduced-motion:no-preference){:root{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+</head><body>
+<main class="research-card">
+
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="id-block">
+      <p class="eyebrow">策略研究 · 台指選擇權 · 賣方回測</p>
+      <h1 id="pagetop">每週賣週選收租，三年下來真的有賺嗎？</h1>
+      <p class="tagline">用期交所 TXO 日行情與官方最後結算價，回測 2023-11 到 2026-12 每週機械式賣出週三週選。360 組參數全部扣完手續費與稅，看平均每口到底賺多少。</p>
+    </div>
+    <div class="quote-block">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換顯示主題" title="切換顯示主題">主題：跟隨系統</button>
+      <div class="px mono">0<small style="font-size:18px;color:var(--ink-3)">／360</small></div>
+      <div class="chg mono"><span>站得住的參數組合</span></div>
+      <div class="asof">樣本 2023-11-16 → 2026-12-04 · 155 期</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <dl class="kpis">
+    <div class="kpi"><dt>週三週選＋月選到期週</dt><dd>155<small>期</small></dd></div>
+    <div class="kpi"><dt>參數組合</dt><dd>360<small>組</small></dd></div>
+    <div class="kpi"><dt>平均為正</dt><dd>52<small>組</small></dd></div>
+    <div class="kpi"><dt>通過鄰格檢查</dt><dd>0<small>組</small></dd></div>
+    <div class="kpi"><dt>最佳組合晚一天進場</dt><dd>−49<small>元</small></dd></div>
+    <div class="kpi"><dt>最佳組合 2026 最大回撤</dt><dd>11.8<small>萬</small></dd></div>
+  </dl>
+
+  <div class="note reading-note">
+    <b>怎麼讀這一頁。</b>研究各節是回測數字，判斷標準在跑之前就寫好了：<span class="ev ev-f">事先登記</span>代表正式回測的結果；<span class="ev ev-m">探索性</span>代表看完主結果才加測的延伸題，沒有事先登記，只能當方向參考。最後一節「給狼友的三個提醒」是我的個人看法，用紫色區隔。金額都是<b>每口</b>、已扣手續費與期交稅。
+  </div>
+
+  <div class="tocwrap">
+    <nav class="toc" aria-label="章節導覽">
+      <a href="#summary">結論</a><a href="#method">怎麼測</a><a href="#result">主結果</a>
+      <a href="#tail">高勝率的陷阱</a><a href="#ext">延伸測試</a><a href="#limits">限制</a><a href="#verdict">三個提醒</a>
+    </nav>
+  </div>
+  <noscript><div class="note noscript-note">互動圖表需要 JavaScript；請改看 <a href="static.html">純靜態版</a>。</div></noscript>
+
+  <!-- ============ 結論 ============ -->
+  <section id="summary">
+    <div class="sec-head"><h2>一句話結論</h2><span class="tag">Summary</span></div>
+    <div class="panel">
+      <p class="body-copy">在 360 組週三週選賣方參數裡，<b>沒有一組站得住</b>。有 52 組平均是正的，但它們都是孤立點：參數挪一格、或晚一天進場，正報酬就消失。勝率八、九成很常見，賺錢的平均卻被少數幾週的大虧吃掉。<span class="ev ev-f">事先登記</span></p>
+    </div>
+  </section>
+
+  <!-- ============ 方法 ============ -->
+  <section id="method">
+    <div class="sec-head"><h2>怎麼測</h2><span class="tag">Method</span></div>
+    <p class="sec-note">「每週賣價外選擇權收權利金」是很多人在用的方法。這裡只問一件事：每週機械式地賣，扣掉成本之後，平均每口是賺還是賠？</p>
+    <div class="grid2">
+      <div class="panel">
+        <h3>規則</h3>
+        <figure class="tw"><table>
+          <tr><th>項目</th><th>設定</th></tr>
+          <tr><td>樣本</td><td>2023-11-16 → 2026-12-04；週三週選 120 期＋月選到期週 35 期</td></tr>
+          <tr><td>進場</td><td>上一期結算後第一個完整交易日（通常週四）收盤</td></tr>
+          <tr><td>選約</td><td>由價平 Call＋Put 算出「價平和」，往外推 m 倍價平和；m＝1、1.25、1.5、1.75、2</td></tr>
+          <tr><td>結構</td><td>只賣 Put／只賣 Call／賣勒式</td></tr>
+          <tr><td>權利金停損</td><td>2 倍／3 倍／不停損</td></tr>
+          <tr><td>指數停損</td><td>台指期碰到履約價就出場：開／關</td></tr>
+          <tr><td>停利</td><td>剩 50%／70%／80% 時回補，或不停利</td></tr>
+          <tr><td>成本</td><td>手續費每口每邊 18 元；期交稅 0.1%；到期另計結算稅；進場再扣半個買賣價差</td></tr>
+        </table></figure>
+      </div>
+      <div class="panel">
+        <h3>事先講好的判定標準</h3>
+        <p class="body-copy">最佳組合的平均要大於 0，<b>而且</b>所有相鄰參數（每個參數各移一格）也要是正的、至少有最佳值的一半。只在一個點上賺錢不算數。</p>
+        <p class="body-copy">報價覆蓋率不到 80% 的格子不出結論。週五週選因此全部排除，只看週三週選。</p>
+        <p class="body-copy">另外把進場日往後挪一天（T+1）再跑一次，檢查結果是不是碰巧落在某一天。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 主結果 ============ -->
+  <section id="result">
+    <div class="sec-head"><h2>主結果</h2><span class="tag">Results</span></div>
+    <p class="sec-note">360 組參數由差到好排開，每一根柱子是一組參數的平均淨損益。</p>
+    <div class="panel" style="margin-bottom:20px">
+      <h3>360 組參數的平均淨損益<span class="ev ev-f">事先登記</span></h3>
+      <p class="h3sub">每口每週・元・由低到高排序</p>
+      <div class="legend">
+        <span><i class="swatch sq" style="background:var(--s1)"></i>只賣 Put</span>
+        <span><i class="swatch sq" style="background:var(--s2)"></i>只賣 Call</span>
+        <span><i class="swatch sq" style="background:var(--s3)"></i>賣勒式</span>
+      </div>
+      <figure class="chart" id="c-cells"><div class="tip"></div></figure>
+    </div>
+    <div class="panel" style="margin-bottom:20px">
+      <h3>大多數組合是賠的</h3>
+      <figure class="tw"><table>
+        <tr><th>結構</th><th>平均為正</th><th>全部組合平均</th></tr>
+        <tr><td>只賣 Put</td><td class="mono">29 / 120</td><td class="mono neg">約 −370 元</td></tr>
+        <tr><td>只賣 Call</td><td class="mono">12 / 120</td><td class="mono neg">約 −550 元</td></tr>
+        <tr><td>賣勒式</td><td class="mono">11 / 120</td><td class="mono neg">約 −1,210 元</td></tr>
+      </table></figure>
+    </div>
+    <div class="panel">
+      <h3>賺錢的組合都是孤立點</h3>
+      <figure class="tw"><table>
+        <tr><th>結構</th><th>m</th><th>權利金停損</th><th>指數停損</th><th>停利</th><th>平均</th><th>相鄰參數</th><th>晚一天進場</th></tr>
+        <tr><td>只賣 Put</td><td class="mono">1</td><td>不停損</td><td>關</td><td>剩 70%</td><td class="mono pos">+654</td><td>未通過</td><td class="mono neg">−49</td></tr>
+        <tr><td>只賣 Call</td><td class="mono">2</td><td>3 倍</td><td>關</td><td>不停利</td><td class="mono pos">+85</td><td>未通過</td><td class="mono neg">−328</td></tr>
+        <tr><td>賣勒式</td><td class="mono">1.75</td><td>不停損</td><td>關</td><td>不停利</td><td class="mono pos">+392</td><td>未通過</td><td class="mono pos">+342</td></tr>
+      </table></figure>
+      <p class="body-copy">賣 Put 最好那組晚一天進場就轉負；勒式晚一天還是正的，但相鄰參數撐不住。在 360 組裡挑最好的一組，本來就容易挑到運氣。</p>
+    </div>
+  </section>
+
+  <!-- ============ 尾端 ============ -->
+  <section id="tail">
+    <div class="sec-head"><h2>高勝率的陷阱</h2><span class="tag">Tail Risk</span></div>
+    <p class="sec-note">以表現最好的賣 Put 組合（m=1、不停損、指數停損關、剩 70% 停利）為例。</p>
+    <div class="panel" style="margin-bottom:20px">
+      <h3>逐期累計損益<span class="ev ev-f">事先登記</span></h3>
+      <p class="h3sub">每口・元・綠點為單期虧損超過 2 萬元</p>
+      <figure class="chart" id="c-equity"><div class="tip"></div></figure>
+    </div>
+    <div class="panel">
+      <h3>分年：勝率和中位數都好看，平均卻轉負</h3>
+      <figure class="tw"><table>
+        <tr><th>年份</th><th>期數</th><th>勝率</th><th>中位數</th><th>平均</th><th>最差 5% 平均</th><th>最大回撤</th></tr>
+        <tr><td>2024</td><td class="mono">51</td><td class="mono">88.2%</td><td class="mono pos">+2,349</td><td class="mono pos">+253</td><td class="mono neg">−28,315</td><td class="mono">75,501</td></tr>
+        <tr><td>2025</td><td class="mono">51</td><td class="mono">92.2%</td><td class="mono pos">+3,247</td><td class="mono pos">+2,226</td><td class="mono neg">−17,505</td><td class="mono">36,942</td></tr>
+        <tr><td>2026</td><td class="mono">32</td><td class="mono">87.5%</td><td class="mono pos">+5,463</td><td class="mono neg">−1,283</td><td class="mono neg">−92,631</td><td class="mono">117,600</td></tr>
+      </table></figure>
+      <p class="body-copy">2026 年十週裡有快九週是賺的，典型一週賺五千多。但最差的那幾週平均一口賠九萬多，前面累積的小賺一次吐回去。<b>勝率和中位數會騙人，要看平均和尾端。</b></p>
+      <p class="body-copy">停損也救不了：指數碰履約價就停損，賣 Put 的平均從約 −195 元惡化到約 −549 元；權利金 2 倍或 3 倍停損，跟不停損比沒有一致改善。可能的原因是停損常被盤中洗掉，這是推測，日線資料無法驗證。</p>
+    </div>
+  </section>
+
+  <!-- ============ 延伸 ============ -->
+  <section id="ext">
+    <div class="sec-head"><h2>延伸測試</h2><span class="tag">Exploratory</span></div>
+    <p class="sec-note">以下兩題是看完主結果才加測的，沒有事先登記，只能當方向參考。<span class="ev ev-m">探索性</span></p>
+    <div class="panel" style="margin-bottom:20px">
+      <h3>延伸一：等價平和變貴才賣 SC，會不會比較好？</h3>
+      <p class="h3sub">賣價外 Call・權利金 50～100 點・價平和高於前 N 期同一距到期天數平均才進場・跌一半或跌到 50 點以下停利・盤中 2 倍停損</p>
+      <figure class="chart" id="c-ext1"><div class="tip"></div></figure>
+      <p class="body-copy"><b>過濾之後反而更差</b>，四種定義的方向一致。勝率幾乎沒變，差在尾端：價平和變貴的那幾天，後面大漲打到停損的機會沒有變少，賠的金額更大。一個可能的解釋是權利金變貴時，市場已經預期要大動。這是推測，資料沒有直接驗證。</p>
+    </div>
+    <div class="panel">
+      <h3>延伸二：改做 SC 當沖呢？</h3>
+      <p class="h3sub">只有日線可用：開盤賣、收盤買回、盤中最高價碰 2 倍就停損・履約價取前一天權利金 50～100 點・進場扣 1 檔滑價</p>
+      <figure class="chart" id="c-ext2"><div class="tip"></div></figure>
+      <p class="body-copy">沒有任何條件是正的。到期日當天最差，離到期越遠賠越少；前一天價平和偏高同樣更差。2 倍停損有幫助，拿掉之後最差 5% 從約 −1.1 萬加深到 −1.6 萬。</p>
+      <p class="body-copy">這個近似看不出盤中幾點進場比較好，也分不出同一天先碰停損還是停利。要回答「盤中挑時機能不能賺」，需要選擇權分 K 資料，目前正在想辦法累積。</p>
+    </div>
+  </section>
+
+  <!-- ============ 限制 ============ -->
+  <section id="limits">
+    <div class="sec-head"><h2>這份研究不能說明什麼</h2><span class="tag">Limits</span></div>
+    <div class="panel known-limits">
+      <p class="body-copy">① 它<b>不是說</b>賣方一定賠，而是說這三年、這些機械規則，找不到穩定賺錢的設定。</p>
+      <p class="body-copy">② 用的是日線資料。盤中先停損還是先停利看不出來，停損停利都是保守近似。</p>
+      <p class="body-copy">③ 沒有計算保證金成本、資金使用率，也沒有考慮大單成交不到的問題。</p>
+      <p class="body-copy">④ 只有 155 期，2026 年有幾週出現單週大虧。樣本期間不同，結果可能不同。</p>
+      <p class="body-copy">⑤ 週五週選報價覆蓋率不足，不出結論。</p>
+    </div>
+  </section>
+
+  <!-- ============ 判斷 ============ -->
+  <section id="verdict">
+    <div class="sec-head"><h2>給狼友的三個提醒</h2><span class="tag">My View &middot; Not Research</span></div>
+    <p class="sec-note">上面是回測數字。這一節是我自己的讀法，不構成任何人的投資建議。</p>
+    <div class="panel">
+      <p class="body-copy"><b>1. 看平均和最差 5%，不要看勝率。</b>賣方本來就是高勝率、低賠率的生意。</p>
+      <p class="body-copy"><b>2. 一組參數賺錢不算數。</b>要看相鄰參數、換一天進場還賺不賺，不然多半是挑到運氣。</p>
+      <p class="body-copy"><b>3. 獲利要來自規則以外的判斷。</b>如果要做賣方，例如何時不賣、部位大小、事件週避開。單靠每週機械式地賣，這三年的資料不支持。</p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="data-cutoff">資料來源：臺灣期貨交易所 TXO 每日行情、官方最後結算價、台指期近月日行情。回測程式與完整試驗紀錄在個人研究 repo（xq-strategies/research/weekly-option-seller）。本頁為個人研究紀錄，僅供討論，不構成投資建議。資料截止 2026-12-04。</p>
+  </footer>
+</div>
+</main>
+<button class="totop" id="totop" type="button" aria-label="回到頁面頂端" title="回到頂端">
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script id="data" type="application/json">{"cells": [{"s": "put", "m": 1.0, "stop": "2", "idx": "False", "tp": "0.5", "net": -1369, "n": 139}, {"s": "put", "m": 1.0, "stop": "2", "idx": "False", "tp": "0.7", "net": -974, "n": 140}, {"s": "put", "m": 1.0, "stop": "2", "idx": "False", "tp": "0.8", "net": -1061, "n": 140}, {"s": "put", "m": 1.0, "stop": "2", "idx": "False", "tp": "", "net": -1157, "n": 140}, {"s": "put", "m": 1.0, "stop": "2", "idx": "True", "tp": "0.5", "net": -1426, "n": 139}, {"s": "put", "m": 1.0, "stop": "2", "idx": "True", "tp": "0.7", "net": -1103, "n": 140}, {"s": "put", "m": 1.0, "stop": "2", "idx": "True", "tp": "0.8", "net": -1189, "n": 140}, {"s": "put", "m": 1.0, "stop": "2", "idx": "True", "tp": "", "net": -1287, "n": 140}, {"s": "put", "m": 1.0, "stop": "3", "idx": "False", "tp": "0.5", "net": -1576, "n": 139}, {"s": "put", "m": 1.0, "stop": "3", "idx": "False", "tp": "0.7", "net": -935, "n": 140}, {"s": "put", "m": 1.0, "stop": "3", "idx": "False", "tp": "0.8", "net": -956, "n": 140}, {"s": "put", "m": 1.0, "stop": "3", "idx": "False", "tp": "", "net": -1039, "n": 140}, {"s": "put", "m": 1.0, "stop": "3", "idx": "True", "tp": "0.5", "net": -1526, "n": 139}, {"s": "put", "m": 1.0, "stop": "3", "idx": "True", "tp": "0.7", "net": -1158, "n": 140}, {"s": "put", "m": 1.0, "stop": "3", "idx": "True", "tp": "0.8", "net": -1219, "n": 140}, {"s": "put", "m": 1.0, "stop": "3", "idx": "True", "tp": "", "net": -1306, "n": 140}, {"s": "put", "m": 1.0, "stop": "", "idx": "False", "tp": "0.5", "net": 19, "n": 139}, {"s": "put", "m": 1.0, "stop": "", "idx": "False", "tp": "0.7", "net": 655, "n": 140}, {"s": "put", "m": 1.0, "stop": "", "idx": "False", "tp": "0.8", "net": 640, "n": 140}, {"s": "put", "m": 1.0, "stop": "", "idx": "False", "tp": "", "net": 587, "n": 140}, {"s": "put", "m": 1.0, "stop": "", "idx": "True", "tp": "0.5", "net": -1084, "n": 139}, {"s": "put", "m": 1.0, "stop": "", "idx": "True", "tp": "0.7", "net": -714, "n": 140}, {"s": "put", "m": 1.0, "stop": "", "idx": "True", "tp": "0.8", "net": -776, "n": 140}, {"s": "put", "m": 1.0, "stop": "", "idx": "True", "tp": "", "net": -854, "n": 140}, {"s": "put", "m": 1.25, "stop": "2", "idx": "False", "tp": "0.5", "net": -288, "n": 146}, {"s": "put", "m": 1.25, "stop": "2", "idx": "False", "tp": "0.7", "net": -177, "n": 146}, {"s": "put", "m": 1.25, "stop": "2", "idx": "False", "tp": "0.8", "net": -151, "n": 146}, {"s": "put", "m": 1.25, "stop": "2", "idx": "False", "tp": "", "net": -215, "n": 146}, {"s": "put", "m": 1.25, "stop": "2", "idx": "True", "tp": "0.5", "net": -332, "n": 146}, {"s": "put", "m": 1.25, "stop": "2", "idx": "True", "tp": "0.7", "net": -231, "n": 146}, {"s": "put", "m": 1.25, "stop": "2", "idx": "True", "tp": "0.8", "net": -205, "n": 146}, {"s": "put", "m": 1.25, "stop": "2", "idx": "True", "tp": "", "net": -269, "n": 146}, {"s": "put", "m": 1.25, "stop": "3", "idx": "False", "tp": "0.5", "net": -304, "n": 146}, {"s": "put", "m": 1.25, "stop": "3", "idx": "False", "tp": "0.7", "net": -305, "n": 146}, {"s": "put", "m": 1.25, "stop": "3", "idx": "False", "tp": "0.8", "net": -179, "n": 146}, {"s": "put", "m": 1.25, "stop": "3", "idx": "False", "tp": "", "net": -222, "n": 146}, {"s": "put", "m": 1.25, "stop": "3", "idx": "True", "tp": "0.5", "net": -384, "n": 146}, {"s": "put", "m": 1.25, "stop": "3", "idx": "True", "tp": "0.7", "net": -394, "n": 146}, {"s": "put", "m": 1.25, "stop": "3", "idx": "True", "tp": "0.8", "net": -286, "n": 146}, {"s": "put", "m": 1.25, "stop": "3", "idx": "True", "tp": "", "net": -330, "n": 146}, {"s": "put", "m": 1.25, "stop": "", "idx": "False", "tp": "0.5", "net": 254, "n": 146}, {"s": "put", "m": 1.25, "stop": "", "idx": "False", "tp": "0.7", "net": 360, "n": 146}, {"s": "put", "m": 1.25, "stop": "", "idx": "False", "tp": "0.8", "net": 490, "n": 146}, {"s": "put", "m": 1.25, "stop": "", "idx": "False", "tp": "", "net": 464, "n": 146}, {"s": "put", "m": 1.25, "stop": "", "idx": "True", "tp": "0.5", "net": -1178, "n": 146}, {"s": "put", "m": 1.25, "stop": "", "idx": "True", "tp": "0.7", "net": -1194, "n": 146}, {"s": "put", "m": 1.25, "stop": "", "idx": "True", "tp": "0.8", "net": -1086, "n": 146}, {"s": "put", "m": 1.25, "stop": "", "idx": "True", "tp": "", "net": -1125, "n": 146}, {"s": "put", "m": 1.5, "stop": "2", "idx": "False", "tp": "0.5", "net": -486, "n": 142}, {"s": "put", "m": 1.5, "stop": "2", "idx": "False", "tp": "0.7", "net": -298, "n": 142}, {"s": "put", "m": 1.5, "stop": "2", "idx": "False", "tp": "0.8", "net": -414, "n": 143}, {"s": "put", "m": 1.5, "stop": "2", "idx": "False", "tp": "", "net": -430, "n": 143}, {"s": "put", "m": 1.5, "stop": "2", "idx": "True", "tp": "0.5", "net": -501, "n": 142}, {"s": "put", "m": 1.5, "stop": "2", "idx": "True", "tp": "0.7", "net": -312, "n": 142}, {"s": "put", "m": 1.5, "stop": "2", "idx": "True", "tp": "0.8", "net": -428, "n": 143}, {"s": "put", "m": 1.5, "stop": "2", "idx": "True", "tp": "", "net": -445, "n": 143}, {"s": "put", "m": 1.5, "stop": "3", "idx": "False", "tp": "0.5", "net": -438, "n": 142}, {"s": "put", "m": 1.5, "stop": "3", "idx": "False", "tp": "0.7", "net": -239, "n": 142}, {"s": "put", "m": 1.5, "stop": "3", "idx": "False", "tp": "0.8", "net": -278, "n": 143}, {"s": "put", "m": 1.5, "stop": "3", "idx": "False", "tp": "", "net": -281, "n": 143}, {"s": "put", "m": 1.5, "stop": "3", "idx": "True", "tp": "0.5", "net": -453, "n": 142}, {"s": "put", "m": 1.5, "stop": "3", "idx": "True", "tp": "0.7", "net": -254, "n": 142}, {"s": "put", "m": 1.5, "stop": "3", "idx": "True", "tp": "0.8", "net": -292, "n": 143}, {"s": "put", "m": 1.5, "stop": "3", "idx": "True", "tp": "", "net": -297, "n": 143}, {"s": "put", "m": 1.5, "stop": "", "idx": "False", "tp": "0.5", "net": -864, "n": 141}, {"s": "put", "m": 1.5, "stop": "", "idx": "False", "tp": "0.7", "net": -661, "n": 141}, {"s": "put", "m": 1.5, "stop": "", "idx": "False", "tp": "0.8", "net": -609, "n": 142}, {"s": "put", "m": 1.5, "stop": "", "idx": "False", "tp": "", "net": -581, "n": 143}, {"s": "put", "m": 1.5, "stop": "", "idx": "True", "tp": "0.5", "net": -540, "n": 141}, {"s": "put", "m": 1.5, "stop": "", "idx": "True", "tp": "0.7", "net": -338, "n": 141}, {"s": "put", "m": 1.5, "stop": "", "idx": "True", "tp": "0.8", "net": -466, "n": 142}, {"s": "put", "m": 1.5, "stop": "", "idx": "True", "tp": "", "net": -442, "n": 143}, {"s": "put", "m": 1.75, "stop": "2", "idx": "False", "tp": "0.5", "net": -261, "n": 143}, {"s": "put", "m": 1.75, "stop": "2", "idx": "False", "tp": "0.7", "net": -56, "n": 143}, {"s": "put", "m": 1.75, "stop": "2", "idx": "False", "tp": "0.8", "net": 43, "n": 143}, {"s": "put", "m": 1.75, "stop": "2", "idx": "False", "tp": "", "net": 57, "n": 143}, {"s": "put", "m": 1.75, "stop": "2", "idx": "True", "tp": "0.5", "net": -261, "n": 143}, {"s": "put", "m": 1.75, "stop": "2", "idx": "True", "tp": "0.7", "net": -56, "n": 143}, {"s": "put", "m": 1.75, "stop": "2", "idx": "True", "tp": "0.8", "net": 43, "n": 143}, {"s": "put", "m": 1.75, "stop": "2", "idx": "True", "tp": "", "net": 57, "n": 143}, {"s": "put", "m": 1.75, "stop": "3", "idx": "False", "tp": "0.5", "net": -456, "n": 143}, {"s": "put", "m": 1.75, "stop": "3", "idx": "False", "tp": "0.7", "net": -250, "n": 143}, {"s": "put", "m": 1.75, "stop": "3", "idx": "False", "tp": "0.8", "net": -120, "n": 143}, {"s": "put", "m": 1.75, "stop": "3", "idx": "False", "tp": "", "net": -123, "n": 143}, {"s": "put", "m": 1.75, "stop": "3", "idx": "True", "tp": "0.5", "net": -456, "n": 143}, {"s": "put", "m": 1.75, "stop": "3", "idx": "True", "tp": "0.7", "net": -250, "n": 143}, {"s": "put", "m": 1.75, "stop": "3", "idx": "True", "tp": "0.8", "net": -120, "n": 143}, {"s": "put", "m": 1.75, "stop": "3", "idx": "True", "tp": "", "net": -123, "n": 143}, {"s": "put", "m": 1.75, "stop": "", "idx": "False", "tp": "0.5", "net": -2, "n": 143}, {"s": "put", "m": 1.75, "stop": "", "idx": "False", "tp": "0.7", "net": 220, "n": 142}, {"s": "put", "m": 1.75, "stop": "", "idx": "False", "tp": "0.8", "net": 350, "n": 142}, {"s": "put", "m": 1.75, "stop": "", "idx": "False", "tp": "", "net": 435, "n": 143}, {"s": "put", "m": 1.75, "stop": "", "idx": "True", "tp": "0.5", "net": -1210, "n": 143}, {"s": "put", "m": 1.75, "stop": "", "idx": "True", "tp": "0.7", "net": -1006, "n": 142}, {"s": "put", "m": 1.75, "stop": "", "idx": "True", "tp": "0.8", "net": -875, "n": 142}, {"s": "put", "m": 1.75, "stop": "", "idx": "True", "tp": "", "net": -783, "n": 143}, {"s": "put", "m": 2.0, "stop": "2", "idx": "False", "tp": "0.5", "net": -83, "n": 143}, {"s": "put", "m": 2.0, "stop": "2", "idx": "False", "tp": "0.7", "net": 18, "n": 143}, {"s": "put", "m": 2.0, "stop": "2", "idx": "False", "tp": "0.8", "net": -15, "n": 143}, {"s": "put", "m": 2.0, "stop": "2", "idx": "False", "tp": "", "net": 63, "n": 144}, {"s": "put", "m": 2.0, "stop": "2", "idx": "True", "tp": "0.5", "net": -83, "n": 143}, {"s": "put", "m": 2.0, "stop": "2", "idx": "True", "tp": "0.7", "net": 18, "n": 143}, {"s": "put", "m": 2.0, "stop": "2", "idx": "True", "tp": "0.8", "net": -15, "n": 143}, {"s": "put", "m": 2.0, "stop": "2", "idx": "True", "tp": "", "net": 63, "n": 144}, {"s": "put", "m": 2.0, "stop": "3", "idx": "False", "tp": "0.5", "net": -4, "n": 143}, {"s": "put", "m": 2.0, "stop": "3", "idx": "False", "tp": "0.7", "net": 105, "n": 143}, {"s": "put", "m": 2.0, "stop": "3", "idx": "False", "tp": "0.8", "net": 57, "n": 143}, {"s": "put", "m": 2.0, "stop": "3", "idx": "False", "tp": "", "net": 179, "n": 144}, {"s": "put", "m": 2.0, "stop": "3", "idx": "True", "tp": "0.5", "net": -4, "n": 143}, {"s": "put", "m": 2.0, "stop": "3", "idx": "True", "tp": "0.7", "net": 105, "n": 143}, {"s": "put", "m": 2.0, "stop": "3", "idx": "True", "tp": "0.8", "net": 57, "n": 143}, {"s": "put", "m": 2.0, "stop": "3", "idx": "True", "tp": "", "net": 179, "n": 144}, {"s": "put", "m": 2.0, "stop": "", "idx": "False", "tp": "0.5", "net": 127, "n": 143}, {"s": "put", "m": 2.0, "stop": "", "idx": "False", "tp": "0.7", "net": 250, "n": 143}, {"s": "put", "m": 2.0, "stop": "", "idx": "False", "tp": "0.8", "net": 330, "n": 143}, {"s": "put", "m": 2.0, "stop": "", "idx": "False", "tp": "", "net": 453, "n": 144}, {"s": "put", "m": 2.0, "stop": "", "idx": "True", "tp": "0.5", "net": -864, "n": 143}, {"s": "put", "m": 2.0, "stop": "", "idx": "True", "tp": "0.7", "net": -741, "n": 143}, {"s": "put", "m": 2.0, "stop": "", "idx": "True", "tp": "0.8", "net": -661, "n": 143}, {"s": "put", "m": 2.0, "stop": "", "idx": "True", "tp": "", "net": -530, "n": 144}, {"s": "call", "m": 1.0, "stop": "2", "idx": "False", "tp": "0.5", "net": -773, "n": 145}, {"s": "call", "m": 1.0, "stop": "2", "idx": "False", "tp": "0.7", "net": -999, "n": 145}, {"s": "call", "m": 1.0, "stop": "2", "idx": "False", "tp": "0.8", "net": -1187, "n": 145}, {"s": "call", "m": 1.0, "stop": "2", "idx": "False", "tp": "", "net": -1194, "n": 145}, {"s": "call", "m": 1.0, "stop": "2", "idx": "True", "tp": "0.5", "net": -671, "n": 145}, {"s": "call", "m": 1.0, "stop": "2", "idx": "True", "tp": "0.7", "net": -897, "n": 145}, {"s": "call", "m": 1.0, "stop": "2", "idx": "True", "tp": "0.8", "net": -1085, "n": 145}, {"s": "call", "m": 1.0, "stop": "2", "idx": "True", "tp": "", "net": -1093, "n": 145}, {"s": "call", "m": 1.0, "stop": "3", "idx": "False", "tp": "0.5", "net": -912, "n": 145}, {"s": "call", "m": 1.0, "stop": "3", "idx": "False", "tp": "0.7", "net": -1092, "n": 145}, {"s": "call", "m": 1.0, "stop": "3", "idx": "False", "tp": "0.8", "net": -1247, "n": 145}, {"s": "call", "m": 1.0, "stop": "3", "idx": "False", "tp": "", "net": -1331, "n": 145}, {"s": "call", "m": 1.0, "stop": "3", "idx": "True", "tp": "0.5", "net": -804, "n": 145}, {"s": "call", "m": 1.0, "stop": "3", "idx": "True", "tp": "0.7", "net": -1004, "n": 145}, {"s": "call", "m": 1.0, "stop": "3", "idx": "True", "tp": "0.8", "net": -1200, "n": 145}, {"s": "call", "m": 1.0, "stop": "3", "idx": "True", "tp": "", "net": -1283, "n": 145}, {"s": "call", "m": 1.0, "stop": "", "idx": "False", "tp": "0.5", "net": -2825, "n": 145}, {"s": "call", "m": 1.0, "stop": "", "idx": "False", "tp": "0.7", "net": -3005, "n": 145}, {"s": "call", "m": 1.0, "stop": "", "idx": "False", "tp": "0.8", "net": -3100, "n": 145}, {"s": "call", "m": 1.0, "stop": "", "idx": "False", "tp": "", "net": -2911, "n": 145}, {"s": "call", "m": 1.0, "stop": "", "idx": "True", "tp": "0.5", "net": -1473, "n": 145}, {"s": "call", "m": 1.0, "stop": "", "idx": "True", "tp": "0.7", "net": -1673, "n": 145}, {"s": "call", "m": 1.0, "stop": "", "idx": "True", "tp": "0.8", "net": -1820, "n": 145}, {"s": "call", "m": 1.0, "stop": "", "idx": "True", "tp": "", "net": -1633, "n": 145}, {"s": "call", "m": 1.25, "stop": "2", "idx": "False", "tp": "0.5", "net": -57, "n": 151}, {"s": "call", "m": 1.25, "stop": "2", "idx": "False", "tp": "0.7", "net": -70, "n": 150}, {"s": "call", "m": 1.25, "stop": "2", "idx": "False", "tp": "0.8", "net": -291, "n": 149}, {"s": "call", "m": 1.25, "stop": "2", "idx": "False", "tp": "", "net": -258, "n": 151}, {"s": "call", "m": 1.25, "stop": "2", "idx": "True", "tp": "0.5", "net": -57, "n": 151}, {"s": "call", "m": 1.25, "stop": "2", "idx": "True", "tp": "0.7", "net": -70, "n": 150}, {"s": "call", "m": 1.25, "stop": "2", "idx": "True", "tp": "0.8", "net": -291, "n": 149}, {"s": "call", "m": 1.25, "stop": "2", "idx": "True", "tp": "", "net": -320, "n": 151}, {"s": "call", "m": 1.25, "stop": "3", "idx": "False", "tp": "0.5", "net": -127, "n": 151}, {"s": "call", "m": 1.25, "stop": "3", "idx": "False", "tp": "0.7", "net": -141, "n": 150}, {"s": "call", "m": 1.25, "stop": "3", "idx": "False", "tp": "0.8", "net": -359, "n": 149}, {"s": "call", "m": 1.25, "stop": "3", "idx": "False", "tp": "", "net": -380, "n": 151}, {"s": "call", "m": 1.25, "stop": "3", "idx": "True", "tp": "0.5", "net": -77, "n": 151}, {"s": "call", "m": 1.25, "stop": "3", "idx": "True", "tp": "0.7", "net": -106, "n": 150}, {"s": "call", "m": 1.25, "stop": "3", "idx": "True", "tp": "0.8", "net": -324, "n": 149}, {"s": "call", "m": 1.25, "stop": "3", "idx": "True", "tp": "", "net": -407, "n": 151}, {"s": "call", "m": 1.25, "stop": "", "idx": "False", "tp": "0.5", "net": -1145, "n": 151}, {"s": "call", "m": 1.25, "stop": "", "idx": "False", "tp": "0.7", "net": -1379, "n": 150}, {"s": "call", "m": 1.25, "stop": "", "idx": "False", "tp": "0.8", "net": -1567, "n": 149}, {"s": "call", "m": 1.25, "stop": "", "idx": "False", "tp": "", "net": -1375, "n": 151}, {"s": "call", "m": 1.25, "stop": "", "idx": "True", "tp": "0.5", "net": -943, "n": 151}, {"s": "call", "m": 1.25, "stop": "", "idx": "True", "tp": "0.7", "net": -1069, "n": 150}, {"s": "call", "m": 1.25, "stop": "", "idx": "True", "tp": "0.8", "net": -1259, "n": 149}, {"s": "call", "m": 1.25, "stop": "", "idx": "True", "tp": "", "net": -1135, "n": 151}, {"s": "call", "m": 1.5, "stop": "2", "idx": "False", "tp": "0.5", "net": -104, "n": 147}, {"s": "call", "m": 1.5, "stop": "2", "idx": "False", "tp": "0.7", "net": -127, "n": 147}, {"s": "call", "m": 1.5, "stop": "2", "idx": "False", "tp": "0.8", "net": -91, "n": 148}, {"s": "call", "m": 1.5, "stop": "2", "idx": "False", "tp": "", "net": -207, "n": 148}, {"s": "call", "m": 1.5, "stop": "2", "idx": "True", "tp": "0.5", "net": -104, "n": 147}, {"s": "call", "m": 1.5, "stop": "2", "idx": "True", "tp": "0.7", "net": -127, "n": 147}, {"s": "call", "m": 1.5, "stop": "2", "idx": "True", "tp": "0.8", "net": -91, "n": 148}, {"s": "call", "m": 1.5, "stop": "2", "idx": "True", "tp": "", "net": -207, "n": 148}, {"s": "call", "m": 1.5, "stop": "3", "idx": "False", "tp": "0.5", "net": -246, "n": 147}, {"s": "call", "m": 1.5, "stop": "3", "idx": "False", "tp": "0.7", "net": -257, "n": 147}, {"s": "call", "m": 1.5, "stop": "3", "idx": "False", "tp": "0.8", "net": -218, "n": 148}, {"s": "call", "m": 1.5, "stop": "3", "idx": "False", "tp": "", "net": -242, "n": 148}, {"s": "call", "m": 1.5, "stop": "3", "idx": "True", "tp": "0.5", "net": -246, "n": 147}, {"s": "call", "m": 1.5, "stop": "3", "idx": "True", "tp": "0.7", "net": -257, "n": 147}, {"s": "call", "m": 1.5, "stop": "3", "idx": "True", "tp": "0.8", "net": -218, "n": 148}, {"s": "call", "m": 1.5, "stop": "3", "idx": "True", "tp": "", "net": -242, "n": 148}, {"s": "call", "m": 1.5, "stop": "", "idx": "False", "tp": "0.5", "net": -545, "n": 147}, {"s": "call", "m": 1.5, "stop": "", "idx": "False", "tp": "0.7", "net": -523, "n": 147}, {"s": "call", "m": 1.5, "stop": "", "idx": "False", "tp": "0.8", "net": -639, "n": 148}, {"s": "call", "m": 1.5, "stop": "", "idx": "False", "tp": "", "net": -659, "n": 148}, {"s": "call", "m": 1.5, "stop": "", "idx": "True", "tp": "0.5", "net": -711, "n": 147}, {"s": "call", "m": 1.5, "stop": "", "idx": "True", "tp": "0.7", "net": -696, "n": 147}, {"s": "call", "m": 1.5, "stop": "", "idx": "True", "tp": "0.8", "net": -668, "n": 148}, {"s": "call", "m": 1.5, "stop": "", "idx": "True", "tp": "", "net": -688, "n": 148}, {"s": "call", "m": 1.75, "stop": "2", "idx": "False", "tp": "0.5", "net": -204, "n": 148}, {"s": "call", "m": 1.75, "stop": "2", "idx": "False", "tp": "0.7", "net": -184, "n": 148}, {"s": "call", "m": 1.75, "stop": "2", "idx": "False", "tp": "0.8", "net": -194, "n": 148}, {"s": "call", "m": 1.75, "stop": "2", "idx": "False", "tp": "", "net": -206, "n": 148}, {"s": "call", "m": 1.75, "stop": "2", "idx": "True", "tp": "0.5", "net": -204, "n": 148}, {"s": "call", "m": 1.75, "stop": "2", "idx": "True", "tp": "0.7", "net": -184, "n": 148}, {"s": "call", "m": 1.75, "stop": "2", "idx": "True", "tp": "0.8", "net": -194, "n": 148}, {"s": "call", "m": 1.75, "stop": "2", "idx": "True", "tp": "", "net": -206, "n": 148}, {"s": "call", "m": 1.75, "stop": "3", "idx": "False", "tp": "0.5", "net": -246, "n": 148}, {"s": "call", "m": 1.75, "stop": "3", "idx": "False", "tp": "0.7", "net": -223, "n": 148}, {"s": "call", "m": 1.75, "stop": "3", "idx": "False", "tp": "0.8", "net": -243, "n": 147}, {"s": "call", "m": 1.75, "stop": "3", "idx": "False", "tp": "", "net": -265, "n": 148}, {"s": "call", "m": 1.75, "stop": "3", "idx": "True", "tp": "0.5", "net": -246, "n": 148}, {"s": "call", "m": 1.75, "stop": "3", "idx": "True", "tp": "0.7", "net": -223, "n": 148}, {"s": "call", "m": 1.75, "stop": "3", "idx": "True", "tp": "0.8", "net": -243, "n": 147}, {"s": "call", "m": 1.75, "stop": "3", "idx": "True", "tp": "", "net": -265, "n": 148}, {"s": "call", "m": 1.75, "stop": "", "idx": "False", "tp": "0.5", "net": -679, "n": 148}, {"s": "call", "m": 1.75, "stop": "", "idx": "False", "tp": "0.7", "net": -617, "n": 148}, {"s": "call", "m": 1.75, "stop": "", "idx": "False", "tp": "0.8", "net": -599, "n": 147}, {"s": "call", "m": 1.75, "stop": "", "idx": "False", "tp": "", "net": -544, "n": 148}, {"s": "call", "m": 1.75, "stop": "", "idx": "True", "tp": "0.5", "net": -657, "n": 148}, {"s": "call", "m": 1.75, "stop": "", "idx": "True", "tp": "0.7", "net": -595, "n": 148}, {"s": "call", "m": 1.75, "stop": "", "idx": "True", "tp": "0.8", "net": -577, "n": 147}, {"s": "call", "m": 1.75, "stop": "", "idx": "True", "tp": "", "net": -522, "n": 148}, {"s": "call", "m": 2.0, "stop": "2", "idx": "False", "tp": "0.5", "net": 32, "n": 144}, {"s": "call", "m": 2.0, "stop": "2", "idx": "False", "tp": "0.7", "net": 36, "n": 143}, {"s": "call", "m": 2.0, "stop": "2", "idx": "False", "tp": "0.8", "net": 27, "n": 139}, {"s": "call", "m": 2.0, "stop": "2", "idx": "False", "tp": "", "net": 78, "n": 149}, {"s": "call", "m": 2.0, "stop": "2", "idx": "True", "tp": "0.5", "net": 32, "n": 144}, {"s": "call", "m": 2.0, "stop": "2", "idx": "True", "tp": "0.7", "net": 36, "n": 143}, {"s": "call", "m": 2.0, "stop": "2", "idx": "True", "tp": "0.8", "net": 27, "n": 139}, {"s": "call", "m": 2.0, "stop": "2", "idx": "True", "tp": "", "net": 78, "n": 149}, {"s": "call", "m": 2.0, "stop": "3", "idx": "False", "tp": "0.5", "net": -8, "n": 144}, {"s": "call", "m": 2.0, "stop": "3", "idx": "False", "tp": "0.7", "net": 8, "n": 143}, {"s": "call", "m": 2.0, "stop": "3", "idx": "False", "tp": "0.8", "net": -1, "n": 139}, {"s": "call", "m": 2.0, "stop": "3", "idx": "False", "tp": "", "net": 85, "n": 149}, {"s": "call", "m": 2.0, "stop": "3", "idx": "True", "tp": "0.5", "net": -8, "n": 144}, {"s": "call", "m": 2.0, "stop": "3", "idx": "True", "tp": "0.7", "net": 8, "n": 143}, {"s": "call", "m": 2.0, "stop": "3", "idx": "True", "tp": "0.8", "net": -1, "n": 139}, {"s": "call", "m": 2.0, "stop": "3", "idx": "True", "tp": "", "net": 85, "n": 149}, {"s": "call", "m": 2.0, "stop": "", "idx": "False", "tp": "0.5", "net": -296, "n": 143}, {"s": "call", "m": 2.0, "stop": "", "idx": "False", "tp": "0.7", "net": -256, "n": 142}, {"s": "call", "m": 2.0, "stop": "", "idx": "False", "tp": "0.8", "net": -267, "n": 139}, {"s": "call", "m": 2.0, "stop": "", "idx": "False", "tp": "", "net": -147, "n": 149}, {"s": "call", "m": 2.0, "stop": "", "idx": "True", "tp": "0.5", "net": -314, "n": 143}, {"s": "call", "m": 2.0, "stop": "", "idx": "True", "tp": "0.7", "net": -274, "n": 142}, {"s": "call", "m": 2.0, "stop": "", "idx": "True", "tp": "0.8", "net": -285, "n": 139}, {"s": "call", "m": 2.0, "stop": "", "idx": "True", "tp": "", "net": -165, "n": 149}, {"s": "strangle", "m": 1.0, "stop": "2", "idx": "False", "tp": "0.5", "net": -2420, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "2", "idx": "False", "tp": "0.7", "net": -2295, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "2", "idx": "False", "tp": "0.8", "net": -2263, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "2", "idx": "False", "tp": "", "net": -2479, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "2", "idx": "True", "tp": "0.5", "net": -1884, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "2", "idx": "True", "tp": "0.7", "net": -2077, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "2", "idx": "True", "tp": "0.8", "net": -2030, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "2", "idx": "True", "tp": "", "net": -2255, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "3", "idx": "False", "tp": "0.5", "net": -3521, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "3", "idx": "False", "tp": "0.7", "net": -3416, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "3", "idx": "False", "tp": "0.8", "net": -3377, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "3", "idx": "False", "tp": "", "net": -3563, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "3", "idx": "True", "tp": "0.5", "net": -2352, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "3", "idx": "True", "tp": "0.7", "net": -2478, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "3", "idx": "True", "tp": "0.8", "net": -2424, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "3", "idx": "True", "tp": "", "net": -2642, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "", "idx": "False", "tp": "0.5", "net": -2193, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "", "idx": "False", "tp": "0.7", "net": -2232, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "", "idx": "False", "tp": "0.8", "net": -2193, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "", "idx": "False", "tp": "", "net": -2371, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "", "idx": "True", "tp": "0.5", "net": -2060, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "", "idx": "True", "tp": "0.7", "net": -2186, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "", "idx": "True", "tp": "0.8", "net": -2132, "n": 132}, {"s": "strangle", "m": 1.0, "stop": "", "idx": "True", "tp": "", "net": -2351, "n": 132}, {"s": "strangle", "m": 1.25, "stop": "2", "idx": "False", "tp": "0.5", "net": -1061, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "2", "idx": "False", "tp": "0.7", "net": -1374, "n": 143}, {"s": "strangle", "m": 1.25, "stop": "2", "idx": "False", "tp": "0.8", "net": -1110, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "2", "idx": "False", "tp": "", "net": -1437, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "2", "idx": "True", "tp": "0.5", "net": -1010, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "2", "idx": "True", "tp": "0.7", "net": -1041, "n": 143}, {"s": "strangle", "m": 1.25, "stop": "2", "idx": "True", "tp": "0.8", "net": -890, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "2", "idx": "True", "tp": "", "net": -1275, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "3", "idx": "False", "tp": "0.5", "net": -2372, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "3", "idx": "False", "tp": "0.7", "net": -2634, "n": 143}, {"s": "strangle", "m": 1.25, "stop": "3", "idx": "False", "tp": "0.8", "net": -2347, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "3", "idx": "False", "tp": "", "net": -2668, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "3", "idx": "True", "tp": "0.5", "net": -2122, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "3", "idx": "True", "tp": "0.7", "net": -2111, "n": 143}, {"s": "strangle", "m": 1.25, "stop": "3", "idx": "True", "tp": "0.8", "net": -1938, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "3", "idx": "True", "tp": "", "net": -2317, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "", "idx": "False", "tp": "0.5", "net": -807, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "", "idx": "False", "tp": "0.7", "net": -1164, "n": 143}, {"s": "strangle", "m": 1.25, "stop": "", "idx": "False", "tp": "0.8", "net": -888, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "", "idx": "False", "tp": "", "net": -1178, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "", "idx": "True", "tp": "0.5", "net": -2456, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "", "idx": "True", "tp": "0.7", "net": -2446, "n": 143}, {"s": "strangle", "m": 1.25, "stop": "", "idx": "True", "tp": "0.8", "net": -2271, "n": 144}, {"s": "strangle", "m": 1.25, "stop": "", "idx": "True", "tp": "", "net": -2650, "n": 144}, {"s": "strangle", "m": 1.5, "stop": "2", "idx": "False", "tp": "0.5", "net": -1333, "n": 138}, {"s": "strangle", "m": 1.5, "stop": "2", "idx": "False", "tp": "0.7", "net": -1480, "n": 138}, {"s": "strangle", "m": 1.5, "stop": "2", "idx": "False", "tp": "0.8", "net": -1428, "n": 138}, {"s": "strangle", "m": 1.5, "stop": "2", "idx": "False", "tp": "", "net": -1597, "n": 139}, {"s": "strangle", "m": 1.5, "stop": "2", "idx": "True", "tp": "0.5", "net": -1155, "n": 138}, {"s": "strangle", "m": 1.5, "stop": "2", "idx": "True", "tp": "0.7", "net": -1154, "n": 138}, {"s": "strangle", "m": 1.5, "stop": "2", "idx": "True", "tp": "0.8", "net": -1102, "n": 138}, {"s": "strangle", "m": 1.5, "stop": "2", "idx": "True", "tp": "", "net": -1282, "n": 139}, {"s": "strangle", "m": 1.5, "stop": "3", "idx": "False", "tp": "0.5", "net": -1798, "n": 138}, {"s": "strangle", "m": 1.5, "stop": "3", "idx": "False", "tp": "0.7", "net": -1918, "n": 138}, {"s": "strangle", "m": 1.5, "stop": "3", "idx": "False", "tp": "0.8", "net": -1891, "n": 137}, {"s": "strangle", "m": 1.5, "stop": "3", "idx": "False", "tp": "", "net": -1993, "n": 139}, {"s": "strangle", "m": 1.5, "stop": "3", "idx": "True", "tp": "0.5", "net": -1295, "n": 138}, {"s": "strangle", "m": 1.5, "stop": "3", "idx": "True", "tp": "0.7", "net": -1267, "n": 138}, {"s": "strangle", "m": 1.5, "stop": "3", "idx": "True", "tp": "0.8", "net": -1244, "n": 137}, {"s": "strangle", "m": 1.5, "stop": "3", "idx": "True", "tp": "", "net": -1364, "n": 139}, {"s": "strangle", "m": 1.5, "stop": "", "idx": "False", "tp": "0.5", "net": -1278, "n": 138}, {"s": "strangle", "m": 1.5, "stop": "", "idx": "False", "tp": "0.7", "net": -1456, "n": 138}, {"s": "strangle", "m": 1.5, "stop": "", "idx": "False", "tp": "0.8", "net": -1424, "n": 137}, {"s": "strangle", "m": 1.5, "stop": "", "idx": "False", "tp": "", "net": -1520, "n": 139}, {"s": "strangle", "m": 1.5, "stop": "", "idx": "True", "tp": "0.5", "net": -1409, "n": 138}, {"s": "strangle", "m": 1.5, "stop": "", "idx": "True", "tp": "0.7", "net": -1370, "n": 138}, {"s": "strangle", "m": 1.5, "stop": "", "idx": "True", "tp": "0.8", "net": -1346, "n": 137}, {"s": "strangle", "m": 1.5, "stop": "", "idx": "True", "tp": "", "net": -1460, "n": 139}, {"s": "strangle", "m": 1.75, "stop": "2", "idx": "False", "tp": "0.5", "net": -39, "n": 140}, {"s": "strangle", "m": 1.75, "stop": "2", "idx": "False", "tp": "0.7", "net": -165, "n": 138}, {"s": "strangle", "m": 1.75, "stop": "2", "idx": "False", "tp": "0.8", "net": -79, "n": 138}, {"s": "strangle", "m": 1.75, "stop": "2", "idx": "False", "tp": "", "net": -71, "n": 140}, {"s": "strangle", "m": 1.75, "stop": "2", "idx": "True", "tp": "0.5", "net": -39, "n": 140}, {"s": "strangle", "m": 1.75, "stop": "2", "idx": "True", "tp": "0.7", "net": -165, "n": 138}, {"s": "strangle", "m": 1.75, "stop": "2", "idx": "True", "tp": "0.8", "net": -79, "n": 138}, {"s": "strangle", "m": 1.75, "stop": "2", "idx": "True", "tp": "", "net": -71, "n": 140}, {"s": "strangle", "m": 1.75, "stop": "3", "idx": "False", "tp": "0.5", "net": -366, "n": 140}, {"s": "strangle", "m": 1.75, "stop": "3", "idx": "False", "tp": "0.7", "net": -422, "n": 138}, {"s": "strangle", "m": 1.75, "stop": "3", "idx": "False", "tp": "0.8", "net": -344, "n": 137}, {"s": "strangle", "m": 1.75, "stop": "3", "idx": "False", "tp": "", "net": -216, "n": 140}, {"s": "strangle", "m": 1.75, "stop": "3", "idx": "True", "tp": "0.5", "net": -408, "n": 140}, {"s": "strangle", "m": 1.75, "stop": "3", "idx": "True", "tp": "0.7", "net": -464, "n": 138}, {"s": "strangle", "m": 1.75, "stop": "3", "idx": "True", "tp": "0.8", "net": -387, "n": 137}, {"s": "strangle", "m": 1.75, "stop": "3", "idx": "True", "tp": "", "net": -258, "n": 140}, {"s": "strangle", "m": 1.75, "stop": "", "idx": "False", "tp": "0.5", "net": 250, "n": 139}, {"s": "strangle", "m": 1.75, "stop": "", "idx": "False", "tp": "0.7", "net": 179, "n": 137}, {"s": "strangle", "m": 1.75, "stop": "", "idx": "False", "tp": "0.8", "net": 262, "n": 136}, {"s": "strangle", "m": 1.75, "stop": "", "idx": "False", "tp": "", "net": 392, "n": 140}, {"s": "strangle", "m": 1.75, "stop": "", "idx": "True", "tp": "0.5", "net": -813, "n": 140}, {"s": "strangle", "m": 1.75, "stop": "", "idx": "True", "tp": "0.7", "net": -770, "n": 137}, {"s": "strangle", "m": 1.75, "stop": "", "idx": "True", "tp": "0.8", "net": -695, "n": 136}, {"s": "strangle", "m": 1.75, "stop": "", "idx": "True", "tp": "", "net": -537, "n": 140}, {"s": "strangle", "m": 2.0, "stop": "2", "idx": "False", "tp": "0.5", "net": -191, "n": 137}, {"s": "strangle", "m": 2.0, "stop": "2", "idx": "False", "tp": "0.7", "net": -118, "n": 136}, {"s": "strangle", "m": 2.0, "stop": "2", "idx": "False", "tp": "0.8", "net": -192, "n": 133}, {"s": "strangle", "m": 2.0, "stop": "2", "idx": "False", "tp": "", "net": 63, "n": 141}, {"s": "strangle", "m": 2.0, "stop": "2", "idx": "True", "tp": "0.5", "net": -191, "n": 137}, {"s": "strangle", "m": 2.0, "stop": "2", "idx": "True", "tp": "0.7", "net": -118, "n": 136}, {"s": "strangle", "m": 2.0, "stop": "2", "idx": "True", "tp": "0.8", "net": -192, "n": 133}, {"s": "strangle", "m": 2.0, "stop": "2", "idx": "True", "tp": "", "net": 63, "n": 141}, {"s": "strangle", "m": 2.0, "stop": "3", "idx": "False", "tp": "0.5", "net": -252, "n": 137}, {"s": "strangle", "m": 2.0, "stop": "3", "idx": "False", "tp": "0.7", "net": -141, "n": 136}, {"s": "strangle", "m": 2.0, "stop": "3", "idx": "False", "tp": "0.8", "net": -191, "n": 133}, {"s": "strangle", "m": 2.0, "stop": "3", "idx": "False", "tp": "", "net": 82, "n": 141}, {"s": "strangle", "m": 2.0, "stop": "3", "idx": "True", "tp": "0.5", "net": -252, "n": 137}, {"s": "strangle", "m": 2.0, "stop": "3", "idx": "True", "tp": "0.7", "net": -141, "n": 136}, {"s": "strangle", "m": 2.0, "stop": "3", "idx": "True", "tp": "0.8", "net": -191, "n": 133}, {"s": "strangle", "m": 2.0, "stop": "3", "idx": "True", "tp": "", "net": 82, "n": 141}, {"s": "strangle", "m": 2.0, "stop": "", "idx": "False", "tp": "0.5", "net": -47, "n": 133}, {"s": "strangle", "m": 2.0, "stop": "", "idx": "False", "tp": "0.7", "net": 146, "n": 135}, {"s": "strangle", "m": 2.0, "stop": "", "idx": "False", "tp": "0.8", "net": 105, "n": 133}, {"s": "strangle", "m": 2.0, "stop": "", "idx": "False", "tp": "", "net": 380, "n": 141}, {"s": "strangle", "m": 2.0, "stop": "", "idx": "True", "tp": "0.5", "net": -1035, "n": 136}, {"s": "strangle", "m": 2.0, "stop": "", "idx": "True", "tp": "0.7", "net": -928, "n": 135}, {"s": "strangle", "m": 2.0, "stop": "", "idx": "True", "tp": "0.8", "net": -985, "n": 133}, {"s": "strangle", "m": 2.0, "stop": "", "idx": "True", "tp": "", "net": -648, "n": 141}], "equity": [{"date": "2023-11-22", "net": 1430, "why": "profit"}, {"date": "2023-11-29", "net": 803, "why": "profit"}, {"date": "2023-12-06", "net": 1059, "why": "profit"}, {"date": "2023-12-13", "net": 1028, "why": "profit"}, {"date": "2023-12-20", "net": 963, "why": "expiry"}, {"date": "2023-12-27", "net": 990, "why": "profit"}, {"date": "2024-01-03", "net": 808, "why": "profit"}, {"date": "2024-01-10", "net": 1332, "why": "profit"}, {"date": "2024-01-17", "net": 2349, "why": "profit"}, {"date": "2024-01-24", "net": 1540, "why": "profit"}, {"date": "2024-01-31", "net": 1572, "why": "profit"}, {"date": "2024-02-15", "net": 2274, "why": "expiry"}, {"date": "2024-02-21", "net": 1232, "why": "profit"}, {"date": "2024-02-29", "net": 1355, "why": "profit"}, {"date": "2024-03-06", "net": 1178, "why": "profit"}, {"date": "2024-03-13", "net": 1954, "why": "profit"}, {"date": "2024-03-20", "net": 1499, "why": "profit"}, {"date": "2024-03-27", "net": 1139, "why": "profit"}, {"date": "2024-04-03", "net": 972, "why": "profit"}, {"date": "2024-04-10", "net": 940, "why": "profit"}, {"date": "2024-04-17", "net": -11371, "why": "expiry"}, {"date": "2024-04-24", "net": 3036, "why": "expiry"}, {"date": "2024-05-02", "net": 2778, "why": "profit"}, {"date": "2024-05-08", "net": 1966, "why": "profit"}, {"date": "2024-05-15", "net": 2406, "why": "profit"}, {"date": "2024-05-22", "net": 1586, "why": "profit"}, {"date": "2024-05-29", "net": 2304, "why": "profit"}, {"date": "2024-06-05", "net": 2508, "why": "profit"}, {"date": "2024-06-12", "net": 2168, "why": "profit"}, {"date": "2024-06-19", "net": 1773, "why": "profit"}, {"date": "2024-06-26", "net": -4037, "why": "expiry"}, {"date": "2024-07-03", "net": 2760, "why": "profit"}, {"date": "2024-07-10", "net": 2363, "why": "profit"}, {"date": "2024-07-17", "net": -5113, "why": "expiry"}, {"date": "2024-07-26", "net": -31938, "why": "expiry"}, {"date": "2024-07-31", "net": 3186, "why": "expiry"}, {"date": "2024-08-07", "net": -41636, "why": "expiry"}, {"date": "2024-08-14", "net": 5254, "why": "profit"}, {"date": "2024-08-21", "net": 3808, "why": "profit"}, {"date": "2024-08-28", "net": 2897, "why": "profit"}, {"date": "2024-09-04", "net": 2534, "why": "profit"}, {"date": "2024-09-11", "net": 6807, "why": "expiry"}, {"date": "2024-09-18", "net": 4121, "why": "profit"}, {"date": "2024-09-25", "net": 2978, "why": "profit"}, {"date": "2024-10-04", "net": -10436, "why": "expiry"}, {"date": "2024-10-09", "net": 2437, "why": "expiry"}, {"date": "2024-10-16", "net": 2553, "why": "profit"}, {"date": "2024-10-23", "net": 3783, "why": "profit"}, {"date": "2024-10-30", "net": 3935, "why": "expiry"}, {"date": "2024-11-06", "net": 3834, "why": "profit"}, {"date": "2024-11-13", "net": 3071, "why": "profit"}, {"date": "2024-11-20", "net": 4669, "why": "profit"}, {"date": "2024-11-27", "net": 3297, "why": "profit"}, {"date": "2024-12-04", "net": 3152, "why": "profit"}, {"date": "2024-12-11", "net": 3560, "why": "expiry"}, {"date": "2024-12-18", "net": 2286, "why": "profit"}, {"date": "2024-12-25", "net": 3467, "why": "profit"}, {"date": "2025-01-02", "net": -8461, "why": "expiry"}, {"date": "2025-01-08", "net": 2291, "why": "profit"}, {"date": "2025-01-15", "net": -2937, "why": "expiry"}, {"date": "2025-01-22", "net": 3009, "why": "profit"}, {"date": "2025-02-05", "net": 1925, "why": "expiry"}, {"date": "2025-02-12", "net": 3045, "why": "profit"}, {"date": "2025-02-19", "net": 2385, "why": "profit"}, {"date": "2025-02-26", "net": 2936, "why": "expiry"}, {"date": "2025-03-05", "net": 3386, "why": "expiry"}, {"date": "2025-03-12", "net": 3837, "why": "expiry"}, {"date": "2025-03-19", "net": 4808, "why": "profit"}, {"date": "2025-03-26", "net": 2528, "why": "profit"}, {"date": "2025-04-02", "net": -7111, "why": "expiry"}, {"date": "2025-04-16", "net": 4187, "why": "profit"}, {"date": "2025-04-23", "net": 7257, "why": "expiry"}, {"date": "2025-04-30", "net": 4533, "why": "profit"}, {"date": "2025-05-07", "net": 4734, "why": "expiry"}, {"date": "2025-05-14", "net": 6377, "why": "profit"}, {"date": "2025-05-21", "net": 3621, "why": "profit"}, {"date": "2025-05-28", "net": 4160, "why": "expiry"}, {"date": "2025-06-04", "net": 4584, "why": "expiry"}, {"date": "2025-06-11", "net": 2922, "why": "profit"}, {"date": "2025-06-18", "net": 2697, "why": "profit"}, {"date": "2025-06-25", "net": 4669, "why": "profit"}, {"date": "2025-07-02", "net": 3127, "why": "profit"}, {"date": "2025-07-09", "net": 4310, "why": "expiry"}, {"date": "2025-07-16", "net": 3880, "why": "profit"}, {"date": "2025-07-23", "net": 2995, "why": "profit"}, {"date": "2025-07-30", "net": 2511, "why": "expiry"}, {"date": "2025-08-06", "net": 3927, "why": "profit"}, {"date": "2025-08-13", "net": 2680, "why": "profit"}, {"date": "2025-08-20", "net": 2536, "why": "profit"}, {"date": "2025-08-27", "net": 3690, "why": "profit"}, {"date": "2025-09-03", "net": 3485, "why": "expiry"}, {"date": "2025-09-10", "net": 2709, "why": "profit"}, {"date": "2025-09-17", "net": 3247, "why": "profit"}, {"date": "2025-09-24", "net": 2248, "why": "profit"}, {"date": "2025-10-01", "net": 2185, "why": "profit"}, {"date": "2025-10-08", "net": 4125, "why": "profit"}, {"date": "2025-10-15", "net": 3785, "why": "expiry"}, {"date": "2025-10-22", "net": 1948, "why": "profit"}, {"date": "2025-10-29", "net": 5328, "why": "profit"}, {"date": "2025-11-05", "net": 2858, "why": "profit"}, {"date": "2025-11-12", "net": 5458, "why": "expiry"}, {"date": "2025-11-19", "net": -36942, "why": "expiry"}, {"date": "2025-11-26", "net": 4759, "why": "expiry"}, {"date": "2025-12-03", "net": 3272, "why": "profit"}, {"date": "2025-12-10", "net": 3552, "why": "profit"}, {"date": "2025-12-17", "net": 3046, "why": "profit"}, {"date": "2025-12-24", "net": 5313, "why": "profit"}, {"date": "2025-12-31", "net": 2108, "why": "profit"}, {"date": "2026-01-07", "net": 2863, "why": "profit"}, {"date": "2026-01-14", "net": 3471, "why": "profit"}, {"date": "2026-01-21", "net": 2609, "why": "profit"}, {"date": "2026-01-28", "net": 3734, "why": "profit"}, {"date": "2026-02-04", "net": 4410, "why": "expiry"}, {"date": "2026-02-11", "net": 2936, "why": "profit"}, {"date": "2026-02-25", "net": 2811, "why": "expiry"}, {"date": "2026-03-04", "net": -82725, "why": "expiry"}, {"date": "2026-03-11", "net": 9804, "why": "expiry"}, {"date": "2026-03-18", "net": 11389, "why": "profit"}, {"date": "2026-04-15", "net": 5581, "why": "profit"}, {"date": "2026-04-22", "net": 3357, "why": "profit"}, {"date": "2026-04-29", "net": 5254, "why": "profit"}, {"date": "2026-05-06", "net": 3317, "why": "profit"}, {"date": "2026-05-13", "net": 6008, "why": "expiry"}, {"date": "2026-05-20", "net": -11733, "why": "expiry"}, {"date": "2026-06-03", "net": 5345, "why": "profit"}, {"date": "2026-06-10", "net": -56289, "why": "expiry"}, {"date": "2026-06-17", "net": 11754, "why": "profit"}, {"date": "2026-07-01", "net": 10587, "why": "profit"}, {"date": "2026-07-15", "net": 13401, "why": "expiry"}, {"date": "2026-07-22", "net": 7681, "why": "expiry"}, {"date": "2026-08-05", "net": 8042, "why": "profit"}, {"date": "2026-09-02", "net": 7327, "why": "profit"}, {"date": "2026-09-09", "net": 7116, "why": "profit"}, {"date": "2026-09-16", "net": 6684, "why": "expiry"}, {"date": "2026-09-23", "net": 4806, "why": "profit"}, {"date": "2026-10-14", "net": 8231, "why": "expiry"}, {"date": "2026-11-04", "net": -102538, "why": "expiry"}, {"date": "2026-11-11", "net": 6556, "why": "profit"}, {"date": "2026-11-25", "net": 25288, "why": "profit"}, {"date": "2026-12-02", "net": 21866, "why": "profit"}], "ext1": [["不過濾（前 4 期基準）", 141, -320, 69, -19039], ["高於前 4 期 5%", 70, -1064, 66, -24597], ["高於前 4 期 10%", 62, -1181, 66, -28569], ["不過濾（前 8 期基準）", 129, -429, 68, -20595], ["高於前 8 期 5%", 59, -998, 71, -28569], ["高於前 8 期 10%", 51, -1308, 71, -28569]], "ext2": [["全部", 528, -442, 53], ["到期日當天", 109, -937, 42], ["距到期 1 天", 146, -386, 55], ["距到期 2 天", 147, -323, 60], ["距到期 3 天", 123, -228, 53], ["前一天價平和偏高", 185, -807, 47], ["不設停損", 528, -610, 60]]}</script>
+<script>
+function drawCharts(){
+  "use strict";
+  var D = JSON.parse(document.getElementById("data").textContent);
+  [].forEach.call(document.querySelectorAll(".chart svg"), function(svg){ svg.remove(); });
+  var cs = getComputedStyle(document.documentElement);
+  function tok(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  var NS = "http://www.w3.org/2000/svg";
+
+  function el(n, a){ var e = document.createElementNS(NS, n);
+    for(var k in a){ if(a[k]!==null&&a[k]!==undefined) e.setAttribute(k, a[k]); } return e; }
+  function fmt(v, d){ return v.toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
+
+  // ---- shared tooltip plumbing --------------------------------------------
+  function attachTip(host, svg){
+    var tip = host.querySelector(".tip");
+    function show(html, cx, cy){
+      tip.innerHTML = html; tip.style.opacity = 1;
+      var hb = host.getBoundingClientRect(), tb = tip.getBoundingClientRect();
+      var x = cx - hb.left + 14, y = cy - hb.top - tb.height - 10;
+      if(x + tb.width > hb.width) x = cx - hb.left - tb.width - 14;
+      if(y < 0) y = cy - hb.top + 16;
+      tip.style.left = Math.max(0, x) + "px"; tip.style.top = y + "px";
+    }
+    function hide(){ tip.style.opacity = 0; }
+    svg.addEventListener("mouseleave", hide);
+    return {show:show, hide:hide};
+  }
+
+    var MONO = "IBM Plex Mono, monospace";
+  function txt(svg, x, y, s, o){ var a = {x:x, y:y, "font-size":10.5, fill:tok("--ink-3"), "font-family":MONO};
+    for(var k in (o||{})) a[k] = o[k]; var t = el("text", a); t.textContent = s; svg.appendChild(t); return t; }
+  function sgn(v){ return (v>0?"+":v<0?"−":"") + fmt(Math.abs(v)); }
+  var SCOL = {put:"--s1", call:"--s2", strangle:"--s3"};
+  var SNAME = {put:"只賣 Put", call:"只賣 Call", strangle:"賣勒式"};
+  function yesno(v){ return v==="True" ? "開" : "關"; }
+  function pct(v){ return v==="" || v==="None" ? "不停利" : "剩 "+Math.round((1-parseFloat(v))*100)+"% 停利"; }
+  function stopName(v){ return v==="" || v==="None" ? "不停損" : v+" 倍停損"; }
+
+  // ---- 1. 360 cells sorted ----------------------------------------------
+  (function(){
+    var host = document.getElementById("c-cells"); if(!host) return;
+    var d = D.cells.slice().sort(function(a,b){ return a.net-b.net; });
+    var W = 760, H = 312, PL = 56, PR = 12, PT = 26, PB = 24, ih = H-PT-PB, iw = W-PL-PR;
+    var lo = -3000, hi = 1000;
+    var y = function(v){ var c = Math.max(lo, Math.min(hi, v)); return PT + (hi-c)/(hi-lo)*ih; };
+    var svg = el("svg", {viewBox:"0 0 "+W+" "+H, role:"img", "aria-label":"360 組週選賣方參數的平均淨損益，由低到高排序；僅最右側 52 組為正"});
+    [-3000,-2000,-1000,0,1000].forEach(function(v){
+      svg.appendChild(el("line",{x1:PL,x2:W-PR,y1:y(v),y2:y(v),stroke: v===0?tok("--rule-strong"):tok("--grid"),"stroke-width":1}));
+      txt(svg, PL-8, y(v)+4, sgn(v), {"text-anchor":"end"});
+    });
+    txt(svg, PL-8, PT-14, "元", {"text-anchor":"end", "font-size":10});
+    var bw = iw/d.length, tips = attachTip(host, svg);
+    d.forEach(function(c, i){
+      var x = PL + bw*i, y0 = y(0), yv = y(c.net);
+      svg.appendChild(el("rect",{x:x+0.15, y:Math.min(y0,yv), width:Math.max(0.6,bw-0.3), height:Math.max(1,Math.abs(y0-yv)), fill:tok(SCOL[c.s])}));
+      if(c.net < lo) txt(svg, x+bw/2, PT+ih+2, "▼", {"text-anchor":"middle","font-size":7,fill:tok(SCOL[c.s])});
+      var hit = el("rect",{x:x, y:PT, width:bw, height:ih, fill:"transparent"});
+      hit.addEventListener("mousemove", function(ev){
+        tips.show("<b>"+SNAME[c.s]+"・m="+c.m+"</b><i>停損</i>"+stopName(c.stop)+"<br><i>指數停損</i>"+yesno(c.idx)+"<br><i>停利</i>"+pct(c.tp)+"<br><i>平均</i>"+sgn(c.net)+" 元<br><i>樣本</i>"+c.n+" 期", ev.clientX, ev.clientY);
+      });
+      svg.appendChild(hit);
+    });
+    var pos = d.filter(function(c){ return c.net>0; }).length;
+    txt(svg, W-PR, PT+ih+16, "平均為正 "+pos+" 組 →", {"text-anchor":"end", fill:tok("--ink-2")});
+    txt(svg, PL, PT+ih+16, "← 最差（低於 −3,000 以 ▼ 標示）", {"text-anchor":"start"});
+    host.appendChild(svg);
+  })();
+
+  // ---- 2. equity curve ----------------------------------------------------
+  (function(){
+    var host = document.getElementById("c-equity"); if(!host) return;
+    var d = D.equity, cum = 0, pts = d.map(function(e){ cum += e.net; return {date:e.date, net:e.net, cum:cum, why:e.why}; });
+    var W = 760, H = 280, PL = 62, PR = 14, PT = 14, PB = 26, ih = H-PT-PB, iw = W-PL-PR;
+    var mn = Math.min(0, Math.min.apply(null, pts.map(function(p){return p.cum;})));
+    var mx = Math.max.apply(null, pts.map(function(p){return p.cum;}));
+    var lo = Math.floor(mn/50000)*50000, hi = Math.ceil(mx/50000)*50000;
+    var x = function(i){ return PL + i/(pts.length-1)*iw; };
+    var y = function(v){ return PT + (hi-v)/(hi-lo)*ih; };
+    var svg = el("svg", {viewBox:"0 0 "+W+" "+H, role:"img", "aria-label":"最佳賣 Put 組合逐期累計損益，最高約 20 萬元，2026 年回落"});
+    for(var v=lo; v<=hi; v+=50000){
+      svg.appendChild(el("line",{x1:PL,x2:W-PR,y1:y(v),y2:y(v),stroke: v===0?tok("--rule-strong"):tok("--grid"),"stroke-width":1}));
+      txt(svg, PL-8, y(v)+4, (v/10000)+"萬", {"text-anchor":"end"});
+    }
+    var lastY = "", lastX = -99;
+    pts.forEach(function(p, i){
+      var yr = p.date.slice(0,4);
+      if(yr !== lastY && x(i) - lastX > 40){ lastY = yr; lastX = x(i);
+        svg.appendChild(el("line",{x1:x(i),x2:x(i),y1:PT,y2:PT+ih,stroke:tok("--grid"),"stroke-dasharray":"3 3"}));
+        txt(svg, x(i)+4, H-8, yr, {"text-anchor":"start"}); }
+    });
+    var dpath = pts.map(function(p,i){ return (i?"L":"M")+x(i).toFixed(1)+" "+y(p.cum).toFixed(1); }).join(" ");
+    svg.appendChild(el("path",{d:dpath, fill:"none", stroke:tok("--s1"), "stroke-width":2, "stroke-linejoin":"round"}));
+    pts.forEach(function(p,i){ if(p.net < -20000) svg.appendChild(el("circle",{cx:x(i), cy:y(p.cum), r:4, fill:tok("--down"), stroke:tok("--surface"), "stroke-width":1.5})); });
+    var tips = attachTip(host, svg), step = iw/(pts.length-1);
+    pts.forEach(function(p,i){
+      var hit = el("rect",{x:x(i)-step/2, y:PT, width:step, height:ih, fill:"transparent"});
+      hit.addEventListener("mousemove", function(ev){
+        tips.show("<b>"+p.date+" 結算</b><i>本期</i>"+sgn(p.net)+" 元<br><i>累計</i>"+sgn(p.cum)+" 元", ev.clientX, ev.clientY);
+      });
+      svg.appendChild(hit);
+    });
+    host.appendChild(svg);
+  })();
+
+  // ---- 3/4. horizontal bars ----------------------------------------------
+  function hbars(id, rows, label, extra){
+    var host = document.getElementById(id); if(!host) return;
+    var W = 760, RH = 30, PT = 8, PL = 200, PR = 70, H = PT + rows.length*RH + 22, iw = W-PL-PR;
+    var lo = -1500, hi = 0;
+    var x = function(v){ return PL + (v-lo)/(hi-lo)*iw; };
+    var svg = el("svg", {viewBox:"0 0 "+W+" "+H, role:"img", "aria-label":label});
+    [-1500,-1000,-500,0].forEach(function(v){
+      svg.appendChild(el("line",{x1:x(v),x2:x(v),y1:PT,y2:H-22,stroke: v===0?tok("--rule-strong"):tok("--grid"),"stroke-width":1}));
+      txt(svg, x(v), H-8, sgn(v), {"text-anchor":"middle"});
+    });
+    var tips = attachTip(host, svg);
+    rows.forEach(function(r, i){
+      var cy = PT + i*RH + RH/2, base = i===0 || (extra && extra.base && extra.base.indexOf(i)>=0);
+      txt(svg, PL-10, cy+4, r[0], {"text-anchor":"end", "font-size":12, fill:tok("--ink-2"), "font-family":"inherit"});
+      svg.appendChild(el("rect",{x:x(r[2]), y:cy-9, width:Math.max(2, x(0)-x(r[2])), height:18, rx:3,
+        fill: base ? tok("--ink-3") : tok("--down"), opacity: base ? 0.55 : 1}));
+      txt(svg, x(r[2])-6, cy+4, sgn(r[2]), {"text-anchor":"end", fill:tok("--ink")});
+      var hit = el("rect",{x:0, y:cy-RH/2, width:W, height:RH, fill:"transparent"});
+      hit.addEventListener("mousemove", function(ev){
+        tips.show("<b>"+r[0]+"</b><i>樣本</i>"+r[1]+"<br><i>平均</i>"+sgn(r[2])+" 元<br><i>勝率</i>"+r[3]+"%"+(r[4]!==undefined?"<br><i>最差 5%</i>"+sgn(r[4])+" 元":""), ev.clientX, ev.clientY);
+      });
+      svg.appendChild(hit);
+    });
+    host.appendChild(svg);
+  }
+  hbars("c-ext1", D.ext1, "價平和過濾後的 SC 平均淨損益，六種條件全部為負，過濾後更差", {base:[0,3]});
+  hbars("c-ext2", D.ext2, "SC 當沖日線近似的平均淨損益，七種條件全部為負", {base:[0]});
+}
+window.redrawCharts = drawCharts;
+drawCharts();
+
+</script>
+<script>
+(function(){
+  "use strict";
+  var button=document.getElementById("theme-toggle");
+  if(!button) return;
+  var modes=["system","light","dark"],labels={system:"跟隨系統",light:"淺色",dark:"深色"};
+  var mode="system";
+  try{
+    var saved=localStorage.getItem("wos-theme");
+    if(modes.indexOf(saved)!==-1) mode=saved;
+  }catch(e){}
+  function updateButton(){
+    button.textContent="主題："+labels[mode];
+    button.setAttribute("aria-label","目前為"+labels[mode]+"；按下切換主題");
+    button.title="目前為"+labels[mode]+"；按下切換主題";
+  }
+  function apply(next,persist){
+    mode=next;
+    if(mode==="system") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme",mode);
+    if(persist){try{localStorage.setItem("wos-theme",mode);}catch(e){}}
+    updateButton();
+    if(window.redrawCharts) window.redrawCharts();
+  }
+  button.addEventListener("click",function(){
+    apply(modes[(modes.indexOf(mode)+1)%modes.length],true);
+  });
+  var systemDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)");
+  if(systemDark){
+    var onSystemChange=function(){if(mode==="system"&&window.redrawCharts) window.redrawCharts();};
+    if(systemDark.addEventListener) systemDark.addEventListener("change",onSystemChange);
+    else if(systemDark.addListener) systemDark.addListener(onSystemChange);
+  }
+  updateButton();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  // 目前所在區段高亮
+  var links = [].slice.call(document.querySelectorAll("nav.toc a"));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  var nav   = document.querySelector(".toc");
+  // Imported viewers may inject a <base> that redirects fragment links off-site.
+  if (window.self !== window.top) {
+    links.forEach(function(a, i){
+      a.addEventListener("click", function(event){
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !secs[i]) return;
+        event.preventDefault();
+        secs[i].scrollIntoView({ block: "start" });
+      });
+    });
+  }
+  function spy(){
+    var y = window.pageYOffset + 80, idx = -1;
+    for (var i = 0; i < secs.length; i++){
+      if (secs[i] && secs[i].offsetTop <= y) idx = i;
+    }
+    // 捲到底時一律點亮最後一節，避免短區段永遠亮不起來
+    if (window.innerHeight + window.pageYOffset >= document.body.scrollHeight - 4) idx = secs.length - 1;
+    links.forEach(function(a, i){
+      var on = (i === idx);
+      a.classList.toggle("on", on);
+      if (on && nav && nav.scrollWidth > nav.clientWidth){
+        var l = a.offsetLeft, r = l + a.offsetWidth;
+        if (l < nav.scrollLeft) nav.scrollLeft = l - 8;
+        else if (r > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = r - nav.clientWidth + 8;
+      }
+    });
+  }
+
+  // 回到頂端
+  var bt = document.getElementById("totop");
+  function toggleBt(){ if (bt) bt.classList.toggle("show", window.pageYOffset > 560); }
+  if (bt) bt.addEventListener("click", function(){
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); }
+    catch(e){ window.scrollTo(0, 0); }
+    // 讓鍵盤與螢幕閱讀器的焦點也真的回到頁首，但不要再觸發一次捲動
+    var t = document.getElementById("pagetop");
+    if (t) { try { t.focus({ preventScroll: true }); } catch(e){ t.focus(); } }
+  });
+
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){ spy(); toggleBt(); ticking = false; });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  spy(); toggleBt();
+})();
+</script>
+</body></html>

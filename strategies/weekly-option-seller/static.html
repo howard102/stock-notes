@@ -1,0 +1,503 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>台指週選賣方回測</title>
+<meta name="robots" content="noindex,nofollow">
+
+<style>
+
+:root{
+  color-scheme:light;
+  --bg:#f1f4f6; --surface:#fdfdfe; --surface-2:#f7f9fa; --sunken:#eaeef1;
+  --ink:#0f1418; --ink-2:#4a5560; --ink-3:#78838e;
+  --rule:#dce2e7; --rule-strong:#c3ccd4;
+  --accent:#a8620a; --accent-soft:#f6ecdc;
+  --up:#d1382f; --down:#128a5e;
+  --up-soft:#fbe9e7; --down-soft:#e2f3ec;
+  --s1:#1b5e8f; --s2:#c8790c; --s3:#cf5b8e;
+  --grid:#e4e9ed;
+  --shadow:0 1px 2px rgba(15,20,24,.05),0 8px 24px -16px rgba(15,20,24,.28);
+  --verdict:#5b4ba8; --verdict-soft:#eeebf8;
+}
+@media not all{
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0d1014; --surface:#15181d; --surface-2:#1a1e24; --sunken:#101317;
+    --ink:#eef2f5; --ink-2:#a3aeb8; --ink-3:#6f7a85;
+    --rule:#252b32; --rule-strong:#39424b;
+    --accent:#d9a24a; --accent-soft:#2a2318;
+    --up:#ef5b4c; --down:#2eab77;
+    --up-soft:#2c1a19; --down-soft:#12241d;
+    --s1:#4d9ad0; --s2:#c08420; --s3:#c9628f;
+    --grid:#232930;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+    --verdict:#a99ae8; --verdict-soft:#1d1930;
+  }
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="never"]{
+  color-scheme:dark;
+  --bg:#0d1014; --surface:#15181d; --surface-2:#1a1e24; --sunken:#101317;
+  --ink:#eef2f5; --ink-2:#a3aeb8; --ink-3:#6f7a85;
+  --rule:#252b32; --rule-strong:#39424b;
+  --accent:#d9a24a; --accent-soft:#2a2318;
+  --up:#ef5b4c; --down:#2eab77;
+  --up-soft:#2c1a19; --down-soft:#12241d;
+  --s1:#4d9ad0; --s2:#c08420; --s3:#c9628f;
+  --grid:#232930;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+  --verdict:#a99ae8; --verdict-soft:#1d1930;
+}
+body{margin:0;background:var(--bg);color:var(--ink)}
+
+
+
+*{box-sizing:border-box}
+.research-card{
+  background:var(--bg); color:var(--ink);
+  font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:15px; line-height:1.75; margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 88px}
+
+/* ---------- masthead ---------- */
+.masthead{
+  border-bottom:1px solid var(--rule); background:var(--surface);
+  margin-bottom:32px;
+}
+.masthead-in{max-width:1120px;margin:0 auto;padding:34px 24px 26px;
+  display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between}
+.id-block{min-width:0;flex:1 1 380px}
+.eyebrow{
+  font-family:monospace;font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px
+}
+h1{
+  outline:none;
+  font-family:Georgia,serif;font-weight:700;
+  font-size:clamp(30px,4.4vw,42px);line-height:1.18;margin:0;text-wrap:balance;
+  letter-spacing:-.01em;
+}
+h1 .code{font-family:monospace;font-weight:500;color:var(--ink-3);font-size:.62em;margin-left:.5em;letter-spacing:0}
+.tagline{color:var(--ink-2);margin:12px 0 0;max-width:56ch;font-size:15px}
+.quote-block{text-align:right;flex:0 0 auto}
+.px{font-family:monospace;font-size:46px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.chg{display:inline-flex;align-items:baseline;gap:8px;margin-top:10px;padding:4px 11px;border-radius:3px;
+  font-family:monospace;font-size:14px;font-weight:600}
+.chg.up{color:var(--up);background:var(--up-soft)}
+.chg.down{color:var(--down);background:var(--down-soft)}
+.asof{color:var(--ink-3);font-size:12px;margin-top:9px;font-family:monospace}
+
+/* ---------- kpi strip ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-bottom:44px}
+.kpi{background:var(--surface);padding:15px 16px 14px}
+.kpi dt{font-size:11.5px;color:var(--ink-3);letter-spacing:.04em;margin:0 0 6px}
+.kpi dd{margin:0;font-family:monospace;font-size:20px;font-weight:500;letter-spacing:-.01em}
+.kpi dd small{font-size:12px;color:var(--ink-3);font-weight:400;margin-left:3px}
+
+/* ---------- sections ---------- */
+section{margin-bottom:52px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);
+  padding-bottom:9px;margin-bottom:8px}
+.sec-head h2{font-family:Georgia,serif;font-size:22px;font-weight:700;margin:0;letter-spacing:.01em}
+.sec-head .tag{font-family:monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);margin-left:auto}
+.sec-note{color:var(--ink-3);font-size:13px;margin:0 0 24px}
+
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:22px 24px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
+
+h3{font-family:sans-serif;font-size:14px;font-weight:700;margin:0 0 4px;letter-spacing:.02em}
+.h3sub{color:var(--ink-3);font-size:12px;margin:0 0 16px;font-family:monospace}
+
+/* ---------- definition list ---------- */
+.dl{display:grid;grid-template-columns:auto 1fr;gap:0 22px;margin:0;font-size:14px}
+.dl dt{color:var(--ink-3);padding:7px 0;border-bottom:1px solid var(--rule);white-space:normal}
+.dl dd{margin:0;padding:7px 0;border-bottom:1px solid var(--rule);text-align:right;
+  font-family:monospace;font-variant-numeric:tabular-nums}
+.dl dt:last-of-type,.dl dd:last-of-type{border-bottom:0}
+.dl dd.txt{font-family:sans-serif;text-align:right}
+
+/* ---------- tables ---------- */
+/* Figure wrappers keep imported readers from expanding table containers. */
+.tw{margin:0;max-width:100%;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;table-layout:fixed}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--rule);white-space:normal}
+th{font-size:11.5px;color:var(--ink-3);font-weight:500;letter-spacing:.05em;
+  border-bottom:1px solid var(--rule-strong);text-transform:uppercase}
+td:first-child,th:first-child{text-align:left;padding-left:2px}
+td:last-child,th:last-child{padding-right:2px}
+tbody td{font-family:monospace;font-variant-numeric:tabular-nums}
+tbody td:first-child{font-family:sans-serif}
+tbody tr:last-child td{border-bottom:0}
+tr.emph td{font-weight:600}
+tr.emph td:first-child{font-weight:700}
+.pos{color:var(--up)} .neg{color:var(--down)}
+
+/* ---------- charts ---------- */
+.chart{margin:6px 0 0;min-width:0}
+.chart svg{display:block;width:100%;height:auto;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:2px 0 12px;font-size:12px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:14px;height:3px;border-radius:2px;display:inline-block}
+.swatch.sq{width:10px;height:10px;border-radius:2px}
+/* ---------- timeline ---------- */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{border-left:2px solid var(--rule-strong);padding:0 0 26px 22px;position:relative}
+.tl li:last-child{padding-bottom:0;border-left-color:transparent}
+.tl li::before{content:"";position:absolute;left:-5px;top:7px;width:8px;height:8px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--surface)}
+.tl .when{font-family:monospace;font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.03em}
+.tl .src{font-family:monospace;font-size:11px;color:var(--ink-3);margin-left:10px}
+.tl p{margin:5px 0 0;font-size:14.5px;max-width:68ch}
+.tl .scope{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--rule-strong);color:var(--ink-3);border-radius:2px;padding:1px 6px;margin-left:8px;
+  font-family:monospace;vertical-align:1px}
+
+/* ---------- callouts ---------- */
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:13px 18px;font-size:13.5px;border-radius:0 3px 3px 0;color:var(--ink-2)}
+.note b{color:var(--ink)}
+.derived{font-size:11px;font-family:monospace;color:var(--ink-3);
+  border:1px dashed var(--rule-strong);border-radius:2px;padding:0 5px;margin-left:6px;white-space:normal}
+
+.srcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 28px;font-size:13px}
+.srcgrid h4{margin:0 0 5px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+  font-family:monospace}
+.srcgrid p{margin:0;color:var(--ink-2);font-size:13px;line-height:1.65}
+.srcgrid code{font-family:monospace;font-size:11.5px;color:var(--ink-3);word-break:break-all}
+
+/* ---------- evidence chips ---------- */
+.ev{display:inline-block;font-family:monospace;font-size:10px;letter-spacing:.06em;
+  padding:1px 6px;border-radius:2px;vertical-align:1px;margin-left:6px;white-space:normal;border:1px solid}
+.ev-f{color:var(--down);border-color:var(--down);background:var(--down-soft)}      /* 財報公告 */
+.ev-r{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}/* 研調預估 */
+.ev-w{color:var(--s1);border-color:var(--s1);background:transparent}               /* 原廠白皮書 */
+.ev-m{color:var(--ink-3);border-color:var(--rule-strong);background:transparent}   /* 媒體轉述 */
+.ev-u{color:var(--ink-3);border-color:var(--rule-strong);background:var(--sunken)} /* 未知 */
+
+/* ---------- bull / bear ---------- */
+.debate{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+.side{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+  padding:20px 22px;box-shadow:var(--shadow);border-top:3px solid}
+.side.bull{border-top-color:var(--up)}
+.side.bear{border-top-color:var(--down)}
+.side h3{font-size:15px;margin-bottom:2px}
+.side.bull h3{color:var(--up)} .side.bear h3{color:var(--down)}
+.side ol{margin:14px 0 0;padding:0 0 0 4px;list-style:none;counter-reset:cl}
+.side li{counter-increment:cl;position:relative;padding:0 0 15px 30px;font-size:13.5px;line-height:1.7}
+.side li:last-child{padding-bottom:0}
+.side li::before{content:counter(cl);position:absolute;left:0;top:1px;width:19px;height:19px;
+  border-radius:50%;font-family:monospace;font-size:10.5px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;color:var(--ink-3);border:1px solid var(--rule-strong)}
+.side li b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+
+/* ---------- the three questions ---------- */
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.q{background:var(--surface);padding:20px 22px}
+.q .n{font-family:monospace;font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.1em}
+.q h4{margin:8px 0 8px;font-size:14.5px;line-height:1.5;font-family:Georgia,serif}
+.q p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.7}
+
+/* ---------- spec ladder ---------- */
+.ladder{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.rung{background:var(--surface);display:grid;grid-template-columns:88px 1fr;gap:18px;padding:15px 20px;align-items:start}
+.rung .kw{font-family:monospace;font-size:21px;font-weight:600;color:var(--accent);line-height:1.1}
+.rung .kw small{display:block;font-size:10.5px;color:var(--ink-3);font-weight:400;letter-spacing:.05em;margin-top:3px}
+.rung .desc{font-size:13.5px;line-height:1.7}
+.rung .desc > b:first-child{display:block;margin-bottom:3px}
+@media (max-width:520px){.rung{grid-template-columns:1fr;gap:6px}}
+
+footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:var(--ink-3);font-size:12.5px}
+
+@media (max-width:640px){
+  .masthead-in{padding:26px 20px 22px}
+  .quote-block{text-align:left}
+  .wrap{padding:0 20px 64px}
+  .px{font-size:38px}
+}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+
+/* ---------- 判斷區（我的判斷）：與事實層刻意區隔 ---------- */
+#verdict .sec-head{border-bottom-color:var(--verdict)}
+#verdict .sec-head h2{color:var(--verdict)}
+#verdict .panel{border-left:3px solid var(--verdict)}
+#verdict .note{border-left-color:var(--verdict);background:var(--verdict-soft)}
+#verdict .note.warn{border-left-color:var(--up);background:var(--up-soft)}
+#verdict .tl li::before{background:var(--verdict)}
+#verdict .tl .when{color:var(--verdict)}
+#verdict td.wc{text-align:left;font-family:sans-serif;white-space:normal}
+.badge{display:inline-block;font-family:monospace;font-size:10px;letter-spacing:.06em;
+  padding:1px 6px;border-radius:2px;vertical-align:1px;margin-left:6px;white-space:normal;border:1px solid}
+.b-live{color:var(--up);border-color:var(--up);background:var(--up-soft)}
+.b-wait{color:var(--ink-3);border-color:var(--rule-strong);background:var(--sunken)}
+
+/* Static article layout: no floating UI, horizontal table scrolling, or runtime drawing. */
+.research-card{margin:0;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+.research-card *{box-sizing:border-box;min-width:0}
+.research-card .sec-head{flex-wrap:wrap}
+.research-card .tw table{width:100%;max-width:100%;min-width:0;table-layout:fixed}
+.research-card .tw th,.research-card .tw td{white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+.research-card .price-levels{margin:16px 0}
+.research-card .dl dd,.research-card .srcgrid code{font-family:system-ui,sans-serif}
+@media (max-width:640px){
+  .research-card .wrap{padding:0 12px 40px}
+  .research-card .masthead-in{padding:24px 12px}
+  .research-card .panel,.research-card .side{padding:18px 14px}
+  .research-card .grid2,.research-card .grid3,.research-card .debate{grid-template-columns:1fr}
+  .research-card .dl{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 12px}
+  .research-card .tw table,.research-card .tw tbody{display:block}
+  .research-card .tw thead{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden}
+  .research-card .tw tr{display:block;margin:0 0 14px;padding:8px 0;border-bottom:1px solid var(--rule-strong)}
+  .research-card .tw td{display:block;text-align:left;padding:7px 0}
+  .research-card .tw td::before{content:attr(data-label);display:block;font:500 12px/1.75 system-ui,sans-serif;color:var(--ink-2)}
+}
+
+
+section{scroll-margin-top:72px}
+.chart{position:relative}
+.chart svg{overflow:visible}
+.tip{
+  position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;
+  padding:9px 12px;font-size:12px;box-shadow:var(--shadow);z-index:9;min-width:130px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.65;
+}
+.tip b{font-weight:600;display:block;margin-bottom:4px;color:var(--ink)}
+.tip i{font-style:normal;color:var(--ink-3);margin-right:8px}
+.tocwrap{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0;margin:-24px 0 24px}
+.toc{display:flex;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;
+  overflow-x:auto;overflow-y:hidden;margin:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:1 0 auto;text-align:center;background:var(--surface);color:var(--ink-2);text-decoration:none;
+  padding:10px 14px 8px;font-size:12.5px;white-space:nowrap;border-bottom:2px solid transparent;
+  transition:background .12s,color .12s,border-color .12s}
+.toc a:hover{background:var(--accent-soft);color:var(--ink)}
+.toc a.on{background:var(--accent-soft);color:var(--ink);font-weight:500;border-bottom-color:var(--accent)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:40;width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;background:var(--surface);
+  color:var(--ink-2);border:1px solid var(--rule-strong);box-shadow:var(--shadow);opacity:0;visibility:hidden;
+  transform:translateY(8px);transition:opacity .18s,transform .18s,visibility .18s,background .15s,color .15s,border-color .15s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.theme-toggle{margin:0 0 12px auto;padding:6px 10px;border:1px solid var(--rule-strong);border-radius:4px;
+  background:var(--surface-2);color:var(--ink-2);font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+  cursor:pointer;display:block}
+.theme-toggle:hover{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.reading-note{margin:0 0 44px}
+.panel-gap{margin-bottom:20px}
+.customer-concentration{margin-top:20px}
+.concentration-grid + .concentration-grid{margin-top:20px}
+.metric-label{font-size:11.5px;color:var(--ink-3);margin-bottom:4px}
+.metric-value{font-size:30px;font-weight:600;line-height:1.1}
+.metric-unit{font-size:14px;color:var(--ink-3);font-weight:400}
+.metric-detail{font-size:12.5px;margin-top:4px;color:var(--ink-3)}
+.body-copy{font-size:13.5px;color:var(--ink-2);margin:14px 0 0;line-height:1.75}
+.compact-copy{font-size:13px;color:var(--ink-2);margin:14px 0 0;line-height:1.7}
+.breadth-panel .tw{background:var(--surface)}
+.verdict-addendum{margin-top:0}
+.known-limits{margin-top:24px}
+.data-cutoff{margin:0}
+.noscript-note{margin:0 0 24px}
+@media (max-width:640px){
+  .totop{right:14px;bottom:14px;width:40px;height:40px}
+  .theme-toggle{margin-left:0}
+}
+@media (prefers-reduced-motion:no-preference){:root{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+</head><body>
+<main class="research-card">
+
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="id-block">
+      <p class="eyebrow">策略研究 · 台指選擇權 · 賣方回測</p>
+      <h1 id="pagetop">每週賣週選收租，三年下來真的有賺嗎？</h1>
+      <p class="tagline">用期交所 TXO 日行情與官方最後結算價，回測 2023-11 到 2026-12 每週機械式賣出週三週選。360 組參數全部扣完手續費與稅，看平均每口到底賺多少。</p>
+    </div>
+    <div class="quote-block">
+      
+      <div class="px mono">0<small style="font-size:18px;color:var(--ink-3)">／360</small></div>
+      <div class="chg mono"><span>站得住的參數組合</span></div>
+      <div class="asof">樣本 2023-11-16 → 2026-12-04 · 155 期</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <dl class="kpis">
+    <div class="kpi"><dt>週三週選＋月選到期週</dt><dd>155<small>期</small></dd></div>
+    <div class="kpi"><dt>參數組合</dt><dd>360<small>組</small></dd></div>
+    <div class="kpi"><dt>平均為正</dt><dd>52<small>組</small></dd></div>
+    <div class="kpi"><dt>通過鄰格檢查</dt><dd>0<small>組</small></dd></div>
+    <div class="kpi"><dt>最佳組合晚一天進場</dt><dd>−49<small>元</small></dd></div>
+    <div class="kpi"><dt>最佳組合 2026 最大回撤</dt><dd>11.8<small>萬</small></dd></div>
+  </dl>
+
+  <div class="note reading-note">
+    <b>怎麼讀這一頁。</b>研究各節是回測數字，判斷標準在跑之前就寫好了：<span class="ev ev-f">事先登記</span>代表正式回測的結果；<span class="ev ev-m">探索性</span>代表看完主結果才加測的延伸題，沒有事先登記，只能當方向參考。最後一節「給狼友的三個提醒」是我的個人看法，用紫色區隔。金額都是<b>每口</b>、已扣手續費與期交稅。
+  </div>
+
+  <div class="tocwrap">
+    <nav class="toc" aria-label="章節導覽">
+      <a href="#summary">結論</a><a href="#method">怎麼測</a><a href="#result">主結果</a>
+      <a href="#tail">高勝率的陷阱</a><a href="#ext">延伸測試</a><a href="#limits">限制</a><a href="#verdict">三個提醒</a>
+    </nav>
+  </div>
+  
+
+  <!-- ============ 結論 ============ -->
+  <section id="summary">
+    <div class="sec-head"><h2>一句話結論</h2><span class="tag">Summary</span></div>
+    <div class="panel">
+      <p class="body-copy">在 360 組週三週選賣方參數裡，<b>沒有一組站得住</b>。有 52 組平均是正的，但它們都是孤立點：參數挪一格、或晚一天進場，正報酬就消失。勝率八、九成很常見，賺錢的平均卻被少數幾週的大虧吃掉。<span class="ev ev-f">事先登記</span></p>
+    </div>
+  </section>
+
+  <!-- ============ 方法 ============ -->
+  <section id="method">
+    <div class="sec-head"><h2>怎麼測</h2><span class="tag">Method</span></div>
+    <p class="sec-note">「每週賣價外選擇權收權利金」是很多人在用的方法。這裡只問一件事：每週機械式地賣，扣掉成本之後，平均每口是賺還是賠？</p>
+    <div class="grid2">
+      <div class="panel">
+        <h3>規則</h3>
+        <figure class="tw"><table>
+          <tbody><tr><th>項目</th><th>設定</th></tr>
+          <tr><td>樣本</td><td>2023-11-16 → 2026-12-04；週三週選 120 期＋月選到期週 35 期</td></tr>
+          <tr><td>進場</td><td>上一期結算後第一個完整交易日（通常週四）收盤</td></tr>
+          <tr><td>選約</td><td>由價平 Call＋Put 算出「價平和」，往外推 m 倍價平和；m＝1、1.25、1.5、1.75、2</td></tr>
+          <tr><td>結構</td><td>只賣 Put／只賣 Call／賣勒式</td></tr>
+          <tr><td>權利金停損</td><td>2 倍／3 倍／不停損</td></tr>
+          <tr><td>指數停損</td><td>台指期碰到履約價就出場：開／關</td></tr>
+          <tr><td>停利</td><td>剩 50%／70%／80% 時回補，或不停利</td></tr>
+          <tr><td>成本</td><td>手續費每口每邊 18 元；期交稅 0.1%；到期另計結算稅；進場再扣半個買賣價差</td></tr>
+        </tbody></table></figure>
+      </div>
+      <div class="panel">
+        <h3>事先講好的判定標準</h3>
+        <p class="body-copy">最佳組合的平均要大於 0，<b>而且</b>所有相鄰參數（每個參數各移一格）也要是正的、至少有最佳值的一半。只在一個點上賺錢不算數。</p>
+        <p class="body-copy">報價覆蓋率不到 80% 的格子不出結論。週五週選因此全部排除，只看週三週選。</p>
+        <p class="body-copy">另外把進場日往後挪一天（T+1）再跑一次，檢查結果是不是碰巧落在某一天。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 主結果 ============ -->
+  <section id="result">
+    <div class="sec-head"><h2>主結果</h2><span class="tag">Results</span></div>
+    <p class="sec-note">360 組參數由差到好排開，每一根柱子是一組參數的平均淨損益。</p>
+    <div class="panel" style="margin-bottom:20px">
+      <h3>360 組參數的平均淨損益<span class="ev ev-f">事先登記</span></h3>
+      <p class="h3sub">每口每週・元・由低到高排序</p>
+      <div class="legend">
+        <span><i class="swatch sq" style="background:var(--s1)"></i>只賣 Put</span>
+        <span><i class="swatch sq" style="background:var(--s2)"></i>只賣 Call</span>
+        <span><i class="swatch sq" style="background:var(--s3)"></i>賣勒式</span>
+      </div>
+      <figure class="chart" id="c-cells"><svg viewBox="0 0 760 312" role="img" aria-label="360 組週選賣方參數的平均淨損益，由低到高排序；僅最右側 52 組為正" style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><line x1="56" x2="748" y1="288" y2="288" stroke="#e4e9ed" stroke-width="1"></line><text x="48" y="292" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="end">−3,000</text><line x1="56" x2="748" y1="222.5" y2="222.5" stroke="#e4e9ed" stroke-width="1"></line><text x="48" y="226.5" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="end">−2,000</text><line x1="56" x2="748" y1="157" y2="157" stroke="#e4e9ed" stroke-width="1"></line><text x="48" y="161" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="end">−1,000</text><line x1="56" x2="748" y1="91.5" y2="91.5" stroke="#c3ccd4" stroke-width="1"></line><text x="48" y="95.5" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="end">0</text><line x1="56" x2="748" y1="26" y2="26" stroke="#e4e9ed" stroke-width="1"></line><text x="48" y="30" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="end">+1,000</text><text x="48" y="12" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="end">元</text><rect x="56.15" y="91.5" width="1.6222222222222222" height="196.5" fill="#cf5b8e"></rect><text x="56.96111111111111" y="290" font-size="7" fill="#cf5b8e" font-family="IBM Plex Mono, monospace" text-anchor="middle">▼</text><rect x="58.07222222222222" y="91.5" width="1.6222222222222222" height="196.5" fill="#cf5b8e"></rect><text x="58.88333333333333" y="290" font-size="7" fill="#cf5b8e" font-family="IBM Plex Mono, monospace" text-anchor="middle">▼</text><rect x="59.99444444444444" y="91.5" width="1.6222222222222222" height="196.5" fill="#cf5b8e"></rect><text x="60.80555555555555" y="290" font-size="7" fill="#cf5b8e" font-family="IBM Plex Mono, monospace" text-anchor="middle">▼</text><rect x="61.916666666666664" y="91.5" width="1.6222222222222222" height="196.5" fill="#cf5b8e"></rect><text x="62.727777777777774" y="290" font-size="7" fill="#cf5b8e" font-family="IBM Plex Mono, monospace" text-anchor="middle">▼</text><rect x="63.83888888888889" y="91.5" width="1.6222222222222222" height="196.5" fill="#c8790c"></rect><text x="64.65" y="290" font-size="7" fill="#c8790c" font-family="IBM Plex Mono, monospace" text-anchor="middle">▼</text><rect x="65.76111111111112" y="91.5" width="1.6222222222222222" height="196.5" fill="#c8790c"></rect><text x="66.57222222222222" y="290" font-size="7" fill="#c8790c" font-family="IBM Plex Mono, monospace" text-anchor="middle">▼</text><rect x="67.68333333333334" y="91.5" width="1.6222222222222222" height="190.6705" fill="#c8790c"></rect><rect x="69.60555555555555" y="91.5" width="1.6222222222222222" height="185.03750000000002" fill="#c8790c"></rect><rect x="71.52777777777779" y="91.5" width="1.6222222222222222" height="174.75400000000002" fill="#cf5b8e"></rect><rect x="73.45" y="91.5" width="1.6222222222222222" height="173.575" fill="#cf5b8e"></rect><rect x="75.37222222222223" y="91.5" width="1.6222222222222222" height="173.051" fill="#cf5b8e"></rect><rect x="77.29444444444445" y="91.5" width="1.6222222222222222" height="172.527" fill="#cf5b8e"></rect><rect x="79.21666666666667" y="91.5" width="1.6222222222222222" height="162.3745" fill="#cf5b8e"></rect><rect x="81.1388888888889" y="91.5" width="1.6222222222222222" height="162.30900000000003" fill="#cf5b8e"></rect><rect x="83.06111111111112" y="91.5" width="1.6222222222222222" height="160.868" fill="#cf5b8e"></rect><rect x="84.98333333333335" y="91.5" width="1.6222222222222222" height="160.21300000000002" fill="#cf5b8e"></rect><rect x="86.90555555555557" y="91.5" width="1.6222222222222222" height="158.772" fill="#cf5b8e"></rect><rect x="88.82777777777778" y="91.5" width="1.6222222222222222" height="158.51" fill="#cf5b8e"></rect><rect x="90.75" y="91.5" width="1.6222222222222222" height="155.36599999999999" fill="#cf5b8e"></rect><rect x="92.67222222222223" y="91.5" width="1.6222222222222222" height="155.3005" fill="#cf5b8e"></rect><rect x="94.59444444444445" y="91.5" width="1.6222222222222222" height="154.05599999999998" fill="#cf5b8e"></rect><rect x="96.51666666666668" y="91.5" width="1.6222222222222222" height="153.9905" fill="#cf5b8e"></rect><rect x="98.4388888888889" y="91.5" width="1.6222222222222222" height="153.7285" fill="#cf5b8e"></rect><rect x="100.36111111111111" y="91.5" width="1.6222222222222222" height="151.76350000000002" fill="#cf5b8e"></rect><rect x="102.28333333333333" y="91.5" width="1.6222222222222222" height="150.3225" fill="#cf5b8e"></rect><rect x="104.20555555555556" y="91.5" width="1.6222222222222222" height="148.7505" fill="#cf5b8e"></rect><rect x="106.1277777777778" y="91.5" width="1.6222222222222222" height="148.2265" fill="#cf5b8e"></rect><rect x="108.05000000000001" y="91.5" width="1.6222222222222222" height="147.7025" fill="#cf5b8e"></rect><rect x="109.97222222222223" y="91.5" width="1.6222222222222222" height="146.19600000000003" fill="#cf5b8e"></rect><rect x="111.89444444444445" y="91.5" width="1.6222222222222222" height="143.6415" fill="#cf5b8e"></rect><rect x="113.81666666666668" y="91.5" width="1.6222222222222222" height="143.6415" fill="#cf5b8e"></rect><rect x="115.7388888888889" y="91.5" width="1.6222222222222222" height="143.183" fill="#cf5b8e"></rect><rect x="117.66111111111113" y="91.5" width="1.6222222222222222" height="139.64600000000002" fill="#cf5b8e"></rect><rect x="119.58333333333334" y="91.5" width="1.6222222222222222" height="138.99099999999999" fill="#cf5b8e"></rect><rect x="121.50555555555556" y="91.5" width="1.6222222222222222" height="138.27050000000003" fill="#cf5b8e"></rect><rect x="123.42777777777779" y="91.5" width="1.6222222222222222" height="136.0435" fill="#cf5b8e"></rect><rect x="125.35000000000001" y="91.5" width="1.6222222222222222" height="134.93" fill="#cf5b8e"></rect><rect x="127.27222222222223" y="91.5" width="1.6222222222222222" height="132.96499999999997" fill="#cf5b8e"></rect><rect x="129.19444444444446" y="91.5" width="1.6222222222222222" height="130.54149999999998" fill="#cf5b8e"></rect><rect x="131.11666666666667" y="91.5" width="1.6222222222222222" height="126.93900000000002" fill="#cf5b8e"></rect><rect x="133.0388888888889" y="91.5" width="1.6222222222222222" height="125.62900000000002" fill="#cf5b8e"></rect><rect x="134.96111111111114" y="91.5" width="1.6222222222222222" height="123.8605" fill="#cf5b8e"></rect><rect x="136.88333333333335" y="91.5" width="1.6222222222222222" height="123.40199999999999" fill="#cf5b8e"></rect><rect x="138.80555555555557" y="91.5" width="1.6222222222222222" height="119.20999999999998" fill="#c8790c"></rect><rect x="140.7277777777778" y="91.5" width="1.6222222222222222" height="117.769" fill="#cf5b8e"></rect><rect x="142.65" y="91.5" width="1.6222222222222222" height="109.5815" fill="#c8790c"></rect><rect x="144.57222222222222" y="91.5" width="1.6222222222222222" height="106.9615" fill="#c8790c"></rect><rect x="146.49444444444444" y="91.5" width="1.6222222222222222" height="104.6035" fill="#cf5b8e"></rect><rect x="148.41666666666666" y="91.5" width="1.6222222222222222" height="103.22800000000001" fill="#1b5e8f"></rect><rect x="150.3388888888889" y="91.5" width="1.6222222222222222" height="102.63850000000002" fill="#c8790c"></rect><rect x="152.26111111111112" y="91.5" width="1.6222222222222222" height="99.95299999999997" fill="#1b5e8f"></rect><rect x="154.18333333333334" y="91.5" width="1.6222222222222222" height="99.56" fill="#cf5b8e"></rect><rect x="156.10555555555558" y="91.5" width="1.6222222222222222" height="96.94" fill="#cf5b8e"></rect><rect x="158.0277777777778" y="91.5" width="1.6222222222222222" height="96.48149999999998" fill="#c8790c"></rect><rect x="159.95000000000002" y="91.5" width="1.6222222222222222" height="95.63" fill="#cf5b8e"></rect><rect x="161.87222222222223" y="91.5" width="1.6222222222222222" height="95.368" fill="#cf5b8e"></rect><rect x="163.79444444444445" y="91.5" width="1.6222222222222222" height="94.12349999999998" fill="#cf5b8e"></rect><rect x="165.71666666666667" y="91.5" width="1.6222222222222222" height="93.53399999999999" fill="#cf5b8e"></rect><rect x="167.63888888888889" y="91.5" width="1.6222222222222222" height="93.40300000000002" fill="#1b5e8f"></rect><rect x="169.5611111111111" y="91.5" width="1.6222222222222222" height="93.27199999999999" fill="#cf5b8e"></rect><rect x="171.48333333333335" y="91.5" width="1.6222222222222222" height="92.28949999999998" fill="#cf5b8e"></rect><rect x="173.40555555555557" y="91.5" width="1.6222222222222222" height="90.3245" fill="#c8790c"></rect><rect x="175.32777777777778" y="91.5" width="1.6222222222222222" height="90.0625" fill="#c8790c"></rect><rect x="177.25000000000003" y="91.5" width="1.6222222222222222" height="89.99700000000001" fill="#cf5b8e"></rect><rect x="179.17222222222225" y="91.5" width="1.6222222222222222" height="89.73500000000001" fill="#cf5b8e"></rect><rect x="181.09444444444446" y="91.5" width="1.6222222222222222" height="89.66950000000003" fill="#1b5e8f"></rect><rect x="183.01666666666668" y="91.5" width="1.6222222222222222" height="89.34199999999998" fill="#cf5b8e"></rect><rect x="184.9388888888889" y="91.5" width="1.6222222222222222" height="88.16300000000001" fill="#cf5b8e"></rect><rect x="186.86111111111111" y="91.5" width="1.6222222222222222" height="87.31150000000002" fill="#cf5b8e"></rect><rect x="188.78333333333333" y="91.5" width="1.6222222222222222" height="87.1805" fill="#c8790c"></rect><rect x="190.70555555555558" y="91.5" width="1.6222222222222222" height="85.543" fill="#1b5e8f"></rect><rect x="192.6277777777778" y="91.5" width="1.6222222222222222" height="84.82249999999999" fill="#cf5b8e"></rect><rect x="194.55" y="91.5" width="1.6222222222222222" height="84.29849999999999" fill="#1b5e8f"></rect><rect x="196.47222222222223" y="91.5" width="1.6222222222222222" height="84.03649999999999" fill="#c8790c"></rect><rect x="198.39444444444445" y="91.5" width="1.6222222222222222" height="83.971" fill="#cf5b8e"></rect><rect x="200.31666666666666" y="91.5" width="1.6222222222222222" height="83.709" fill="#cf5b8e"></rect><rect x="202.2388888888889" y="91.5" width="1.6222222222222222" height="83.51249999999999" fill="#cf5b8e"></rect><rect x="204.16111111111113" y="91.5" width="1.6222222222222222" height="82.98849999999999" fill="#cf5b8e"></rect><rect x="206.08333333333334" y="91.5" width="1.6222222222222222" height="82.46449999999999" fill="#c8790c"></rect><rect x="208.00555555555556" y="91.5" width="1.6222222222222222" height="81.67849999999999" fill="#c8790c"></rect><rect x="209.92777777777778" y="91.5" width="1.6222222222222222" height="81.48200000000003" fill="#cf5b8e"></rect><rect x="211.85000000000002" y="91.5" width="1.6222222222222222" height="79.84449999999998" fill="#1b5e8f"></rect><rect x="213.77222222222224" y="91.5" width="1.6222222222222222" height="79.255" fill="#1b5e8f"></rect><rect x="215.69444444444446" y="91.5" width="1.6222222222222222" height="78.60000000000002" fill="#c8790c"></rect><rect x="217.61666666666667" y="91.5" width="1.6222222222222222" height="78.207" fill="#1b5e8f"></rect><rect x="219.5388888888889" y="91.5" width="1.6222222222222222" height="78.207" fill="#c8790c"></rect><rect x="221.4611111111111" y="91.5" width="1.6222222222222222" height="77.87950000000001" fill="#1b5e8f"></rect><rect x="223.38333333333335" y="91.5" width="1.6222222222222222" height="77.74849999999998" fill="#c8790c"></rect><rect x="225.30555555555557" y="91.5" width="1.6222222222222222" height="77.15899999999999" fill="#1b5e8f"></rect><rect x="227.2277777777778" y="91.5" width="1.6222222222222222" height="77.15899999999999" fill="#cf5b8e"></rect><rect x="229.15" y="91.5" width="1.6222222222222222" height="76.24200000000002" fill="#cf5b8e"></rect><rect x="231.07222222222222" y="91.5" width="1.6222222222222222" height="75.84899999999999" fill="#1b5e8f"></rect><rect x="232.99444444444447" y="91.5" width="1.6222222222222222" height="75.7835" fill="#1b5e8f"></rect><rect x="234.91666666666669" y="91.5" width="1.6222222222222222" height="75.65249999999997" fill="#cf5b8e"></rect><rect x="236.8388888888889" y="91.5" width="1.6222222222222222" height="75.58699999999999" fill="#cf5b8e"></rect><rect x="238.76111111111112" y="91.5" width="1.6222222222222222" height="74.9975" fill="#c8790c"></rect><rect x="240.68333333333334" y="91.5" width="1.6222222222222222" height="74.34249999999997" fill="#c8790c"></rect><rect x="242.60555555555555" y="91.5" width="1.6222222222222222" height="73.6875" fill="#1b5e8f"></rect><rect x="244.5277777777778" y="91.5" width="1.6222222222222222" height="72.70499999999998" fill="#cf5b8e"></rect><rect x="246.45000000000002" y="91.5" width="1.6222222222222222" height="72.24650000000003" fill="#1b5e8f"></rect><rect x="248.37222222222223" y="91.5" width="1.6222222222222222" height="72.18099999999998" fill="#cf5b8e"></rect><rect x="250.29444444444445" y="91.5" width="1.6222222222222222" height="71.5915" fill="#c8790c"></rect><rect x="252.21666666666667" y="91.5" width="1.6222222222222222" height="71.52600000000001" fill="#c8790c"></rect><rect x="254.1388888888889" y="91.5" width="1.6222222222222222" height="71.13299999999998" fill="#1b5e8f"></rect><rect x="256.06111111111113" y="91.5" width="1.6222222222222222" height="71.0675" fill="#c8790c"></rect><rect x="257.98333333333335" y="91.5" width="1.6222222222222222" height="71.00200000000001" fill="#1b5e8f"></rect><rect x="259.90555555555557" y="91.5" width="1.6222222222222222" height="70.0195" fill="#c8790c"></rect><rect x="261.8277777777778" y="91.5" width="1.6222222222222222" height="69.49549999999999" fill="#1b5e8f"></rect><rect x="263.75" y="91.5" width="1.6222222222222222" height="69.49549999999999" fill="#cf5b8e"></rect><rect x="265.6722222222222" y="91.5" width="1.6222222222222222" height="68.18549999999999" fill="#cf5b8e"></rect><rect x="267.59444444444443" y="91.5" width="1.6222222222222222" height="68.05450000000002" fill="#1b5e8f"></rect><rect x="269.51666666666665" y="91.5" width="1.6222222222222222" height="67.79250000000002" fill="#cf5b8e"></rect><rect x="271.43888888888887" y="91.5" width="1.6222222222222222" height="66.15499999999997" fill="#cf5b8e"></rect><rect x="273.3611111111111" y="91.5" width="1.6222222222222222" height="65.89299999999997" fill="#1b5e8f"></rect><rect x="275.2833333333333" y="91.5" width="1.6222222222222222" height="65.762" fill="#c8790c"></rect><rect x="277.2055555555555" y="91.5" width="1.6222222222222222" height="65.43450000000001" fill="#c8790c"></rect><rect x="279.12777777777774" y="91.5" width="1.6222222222222222" height="64.51750000000001" fill="#cf5b8e"></rect><rect x="281.04999999999995" y="91.5" width="1.6222222222222222" height="63.797" fill="#1b5e8f"></rect><rect x="282.9722222222222" y="91.5" width="1.6222222222222222" height="62.617999999999995" fill="#1b5e8f"></rect><rect x="284.8944444444444" y="91.5" width="1.6222222222222222" height="61.76650000000001" fill="#c8790c"></rect><rect x="286.81666666666666" y="91.5" width="1.6222222222222222" height="61.24250000000001" fill="#1b5e8f"></rect><rect x="288.7388888888889" y="91.5" width="1.6222222222222222" height="60.78399999999999" fill="#cf5b8e"></rect><rect x="290.6611111111111" y="91.5" width="1.6222222222222222" height="59.73599999999999" fill="#c8790c"></rect><rect x="292.5833333333333" y="91.5" width="1.6222222222222222" height="58.7535" fill="#c8790c"></rect><rect x="294.50555555555553" y="91.5" width="1.6222222222222222" height="58.29499999999999" fill="#cf5b8e"></rect><rect x="296.42777777777775" y="91.5" width="1.6222222222222222" height="58.16399999999999" fill="#cf5b8e"></rect><rect x="298.35" y="91.5" width="1.6222222222222222" height="57.3125" fill="#1b5e8f"></rect><rect x="300.27222222222224" y="91.5" width="1.6222222222222222" height="56.59200000000001" fill="#1b5e8f"></rect><rect x="302.19444444444446" y="91.5" width="1.6222222222222222" height="56.59200000000001" fill="#1b5e8f"></rect><rect x="304.1166666666667" y="91.5" width="1.6222222222222222" height="55.93700000000001" fill="#1b5e8f"></rect><rect x="306.0388888888889" y="91.5" width="1.6222222222222222" height="53.25149999999999" fill="#cf5b8e"></rect><rect x="307.9611111111111" y="91.5" width="1.6222222222222222" height="52.85849999999999" fill="#cf5b8e"></rect><rect x="309.8833333333333" y="91.5" width="1.6222222222222222" height="52.662000000000006" fill="#c8790c"></rect><rect x="311.80555555555554" y="91.5" width="1.6222222222222222" height="51.28649999999999" fill="#1b5e8f"></rect><rect x="313.72777777777776" y="91.5" width="1.6222222222222222" height="50.828" fill="#1b5e8f"></rect><rect x="315.65" y="91.5" width="1.6222222222222222" height="50.63149999999999" fill="#c8790c"></rect><rect x="317.5722222222222" y="91.5" width="1.6222222222222222" height="50.435" fill="#cf5b8e"></rect><rect x="319.4944444444444" y="91.5" width="1.6222222222222222" height="48.53550000000001" fill="#1b5e8f"></rect><rect x="321.41666666666663" y="91.5" width="1.6222222222222222" height="46.766999999999996" fill="#1b5e8f"></rect><rect x="323.33888888888885" y="91.5" width="1.6222222222222222" height="46.57050000000001" fill="#c8790c"></rect><rect x="325.2611111111111" y="91.5" width="1.6222222222222222" height="45.587999999999994" fill="#c8790c"></rect><rect x="327.18333333333334" y="91.5" width="1.6222222222222222" height="45.52250000000001" fill="#cf5b8e"></rect><rect x="329.10555555555555" y="91.5" width="1.6222222222222222" height="45.06399999999999" fill="#c8790c"></rect><rect x="331.02777777777777" y="91.5" width="1.6222222222222222" height="44.474500000000006" fill="#c8790c"></rect><rect x="332.95" y="91.5" width="1.6222222222222222" height="43.950500000000005" fill="#c8790c"></rect><rect x="334.8722222222222" y="91.5" width="1.6222222222222222" height="43.75399999999999" fill="#c8790c"></rect><rect x="336.7944444444444" y="91.5" width="1.6222222222222222" height="43.295500000000004" fill="#1b5e8f"></rect><rect x="338.71666666666664" y="91.5" width="1.6222222222222222" height="43.295500000000004" fill="#1b5e8f"></rect><rect x="340.63888888888886" y="91.5" width="1.6222222222222222" height="43.164500000000004" fill="#c8790c"></rect><rect x="342.5611111111111" y="91.5" width="1.6222222222222222" height="43.033500000000004" fill="#c8790c"></rect><rect x="344.4833333333333" y="91.5" width="1.6222222222222222" height="42.44399999999999" fill="#cf5b8e"></rect><rect x="346.40555555555557" y="91.5" width="1.6222222222222222" height="41.8545" fill="#c8790c"></rect><rect x="348.3277777777778" y="91.5" width="1.6222222222222222" height="40.4135" fill="#c8790c"></rect><rect x="350.25" y="91.5" width="1.6222222222222222" height="39.8895" fill="#1b5e8f"></rect><rect x="352.1722222222222" y="91.5" width="1.6222222222222222" height="39.2345" fill="#c8790c"></rect><rect x="354.09444444444443" y="91.5" width="1.6222222222222222" height="38.9725" fill="#c8790c"></rect><rect x="356.01666666666665" y="91.5" width="1.6222222222222222" height="38.055499999999995" fill="#1b5e8f"></rect><rect x="357.93888888888887" y="91.5" width="1.6222222222222222" height="37.793499999999995" fill="#c8790c"></rect><rect x="359.8611111111111" y="91.5" width="1.6222222222222222" height="35.69749999999999" fill="#c8790c"></rect><rect x="361.7833333333333" y="91.5" width="1.6222222222222222" height="35.632000000000005" fill="#c8790c"></rect><rect x="363.7055555555555" y="91.5" width="1.6222222222222222" height="35.370000000000005" fill="#1b5e8f"></rect><rect x="365.62777777777774" y="91.5" width="1.6222222222222222" height="35.17349999999999" fill="#cf5b8e"></rect><rect x="367.55" y="91.5" width="1.6222222222222222" height="34.715" fill="#1b5e8f"></rect><rect x="369.47222222222223" y="91.5" width="1.6222222222222222" height="34.25649999999999" fill="#c8790c"></rect><rect x="371.39444444444445" y="91.5" width="1.6222222222222222" height="34.191" fill="#c8790c"></rect><rect x="373.31666666666666" y="91.5" width="1.6222222222222222" height="32.815499999999986" fill="#1b5e8f"></rect><rect x="375.2388888888889" y="91.5" width="1.6222222222222222" height="31.833" fill="#1b5e8f"></rect><rect x="377.1611111111111" y="91.5" width="1.6222222222222222" height="30.522999999999996" fill="#1b5e8f"></rect><rect x="379.0833333333333" y="91.5" width="1.6222222222222222" height="30.391999999999996" fill="#cf5b8e"></rect><rect x="381.00555555555553" y="91.5" width="1.6222222222222222" height="29.867999999999995" fill="#1b5e8f"></rect><rect x="382.92777777777775" y="91.5" width="1.6222222222222222" height="29.867999999999995" fill="#1b5e8f"></rect><rect x="384.84999999999997" y="91.5" width="1.6222222222222222" height="29.67150000000001" fill="#1b5e8f"></rect><rect x="386.7722222222222" y="91.5" width="1.6222222222222222" height="29.147500000000008" fill="#1b5e8f"></rect><rect x="388.69444444444446" y="91.5" width="1.6222222222222222" height="28.950999999999993" fill="#1b5e8f"></rect><rect x="390.6166666666667" y="91.5" width="1.6222222222222222" height="28.688999999999993" fill="#1b5e8f"></rect><rect x="392.5388888888889" y="91.5" width="1.6222222222222222" height="28.164999999999992" fill="#1b5e8f"></rect><rect x="394.4611111111111" y="91.5" width="1.6222222222222222" height="28.033999999999992" fill="#1b5e8f"></rect><rect x="396.3833333333333" y="91.5" width="1.6222222222222222" height="27.64099999999999" fill="#cf5b8e"></rect><rect x="398.30555555555554" y="91.5" width="1.6222222222222222" height="27.11699999999999" fill="#1b5e8f"></rect><rect x="400.22777777777776" y="91.5" width="1.6222222222222222" height="26.72399999999999" fill="#cf5b8e"></rect><rect x="402.15" y="91.5" width="1.6222222222222222" height="26.658500000000004" fill="#c8790c"></rect><rect x="404.0722222222222" y="91.5" width="1.6222222222222222" height="25.806999999999988" fill="#1b5e8f"></rect><rect x="405.9944444444444" y="91.5" width="1.6222222222222222" height="25.3485" fill="#cf5b8e"></rect><rect x="407.91666666666663" y="91.5" width="1.6222222222222222" height="25.151999999999987" fill="#1b5e8f"></rect><rect x="409.8388888888889" y="91.5" width="1.6222222222222222" height="24.889999999999986" fill="#c8790c"></rect><rect x="411.7611111111111" y="91.5" width="1.6222222222222222" height="23.973000000000013" fill="#cf5b8e"></rect><rect x="413.68333333333334" y="91.5" width="1.6222222222222222" height="23.514499999999998" fill="#c8790c"></rect><rect x="415.60555555555555" y="91.5" width="1.6222222222222222" height="22.53200000000001" fill="#cf5b8e"></rect><rect x="417.52777777777777" y="91.5" width="1.6222222222222222" height="22.13900000000001" fill="#1b5e8f"></rect><rect x="419.45" y="91.5" width="1.6222222222222222" height="21.74600000000001" fill="#1b5e8f"></rect><rect x="421.3722222222222" y="91.5" width="1.6222222222222222" height="21.61500000000001" fill="#1b5e8f"></rect><rect x="423.2944444444444" y="91.5" width="1.6222222222222222" height="21.22200000000001" fill="#c8790c"></rect><rect x="425.21666666666664" y="91.5" width="1.6222222222222222" height="20.960000000000008" fill="#c8790c"></rect><rect x="427.13888888888886" y="91.5" width="1.6222222222222222" height="20.567000000000007" fill="#c8790c"></rect><rect x="429.0611111111111" y="91.5" width="1.6222222222222222" height="20.436000000000007" fill="#1b5e8f"></rect><rect x="430.98333333333335" y="91.5" width="1.6222222222222222" height="19.977499999999992" fill="#1b5e8f"></rect><rect x="432.90555555555557" y="91.5" width="1.6222222222222222" height="19.912000000000006" fill="#1b5e8f"></rect><rect x="434.8277777777778" y="91.5" width="1.6222222222222222" height="19.519000000000005" fill="#1b5e8f"></rect><rect x="436.75" y="91.5" width="1.6222222222222222" height="19.45349999999999" fill="#1b5e8f"></rect><rect x="438.6722222222222" y="91.5" width="1.6222222222222222" height="19.388000000000005" fill="#c8790c"></rect><rect x="440.59444444444443" y="91.5" width="1.6222222222222222" height="19.126000000000005" fill="#1b5e8f"></rect><rect x="442.51666666666665" y="91.5" width="1.6222222222222222" height="19.06049999999999" fill="#c8790c"></rect><rect x="444.43888888888887" y="91.5" width="1.6222222222222222" height="19.06049999999999" fill="#c8790c"></rect><rect x="446.3611111111111" y="91.5" width="1.6222222222222222" height="18.864000000000004" fill="#1b5e8f"></rect><rect x="448.2833333333333" y="91.5" width="1.6222222222222222" height="18.733000000000004" fill="#1b5e8f"></rect><rect x="450.2055555555555" y="91.5" width="1.6222222222222222" height="18.66749999999999" fill="#c8790c"></rect><rect x="452.1277777777778" y="91.5" width="1.6222222222222222" height="18.40549999999999" fill="#1b5e8f"></rect><rect x="454.05" y="91.5" width="1.6222222222222222" height="18.209000000000003" fill="#1b5e8f"></rect><rect x="455.97222222222223" y="91.5" width="1.6222222222222222" height="17.947000000000003" fill="#c8790c"></rect><rect x="457.89444444444445" y="91.5" width="1.6222222222222222" height="17.619499999999988" fill="#1b5e8f"></rect><rect x="459.81666666666666" y="91.5" width="1.6222222222222222" height="17.488499999999988" fill="#c8790c"></rect><rect x="461.7388888888889" y="91.5" width="1.6222222222222222" height="17.357499999999987" fill="#c8790c"></rect><rect x="463.6611111111111" y="91.5" width="1.6222222222222222" height="17.357499999999987" fill="#c8790c"></rect><rect x="465.5833333333333" y="91.5" width="1.6222222222222222" height="17.095499999999987" fill="#1b5e8f"></rect><rect x="467.50555555555553" y="91.5" width="1.6222222222222222" height="17.095499999999987" fill="#1b5e8f"></rect><rect x="469.42777777777775" y="91.5" width="1.6222222222222222" height="16.899" fill="#c8790c"></rect><rect x="471.34999999999997" y="91.5" width="1.6222222222222222" height="16.899" fill="#cf5b8e"></rect><rect x="473.2722222222222" y="91.5" width="1.6222222222222222" height="16.833499999999987" fill="#c8790c"></rect><rect x="475.19444444444446" y="91.5" width="1.6222222222222222" height="16.833499999999987" fill="#c8790c"></rect><rect x="477.1166666666667" y="91.5" width="1.6222222222222222" height="16.768" fill="#c8790c"></rect><rect x="479.0388888888889" y="91.5" width="1.6222222222222222" height="16.637" fill="#1b5e8f"></rect><rect x="480.9611111111111" y="91.5" width="1.6222222222222222" height="16.506" fill="#cf5b8e"></rect><rect x="482.8833333333333" y="91.5" width="1.6222222222222222" height="16.506" fill="#cf5b8e"></rect><rect x="484.80555555555554" y="91.5" width="1.6222222222222222" height="16.375" fill="#1b5e8f"></rect><rect x="486.72777777777776" y="91.5" width="1.6222222222222222" height="16.375" fill="#1b5e8f"></rect><rect x="488.65" y="91.5" width="1.6222222222222222" height="16.113" fill="#c8790c"></rect><rect x="490.5722222222222" y="91.5" width="1.6222222222222222" height="16.113" fill="#c8790c"></rect><rect x="492.4944444444444" y="91.5" width="1.6222222222222222" height="16.113" fill="#c8790c"></rect><rect x="494.41666666666663" y="91.5" width="1.6222222222222222" height="16.113" fill="#c8790c"></rect><rect x="496.3388888888889" y="91.5" width="1.6222222222222222" height="15.916500000000013" fill="#c8790c"></rect><rect x="498.2611111111111" y="91.5" width="1.6222222222222222" height="15.916500000000013" fill="#c8790c"></rect><rect x="500.18333333333334" y="91.5" width="1.6222222222222222" height="15.850999999999999" fill="#c8790c"></rect><rect x="502.10555555555555" y="91.5" width="1.6222222222222222" height="15.850999999999999" fill="#c8790c"></rect><rect x="504.02777777777777" y="91.5" width="1.6222222222222222" height="15.654500000000013" fill="#1b5e8f"></rect><rect x="505.95" y="91.5" width="1.6222222222222222" height="15.130500000000012" fill="#1b5e8f"></rect><rect x="507.8722222222222" y="91.5" width="1.6222222222222222" height="14.606500000000011" fill="#c8790c"></rect><rect x="509.7944444444444" y="91.5" width="1.6222222222222222" height="14.606500000000011" fill="#c8790c"></rect><rect x="511.71666666666664" y="91.5" width="1.6222222222222222" height="14.540999999999997" fill="#1b5e8f"></rect><rect x="513.6388888888888" y="91.5" width="1.6222222222222222" height="14.278999999999996" fill="#c8790c"></rect><rect x="515.561111111111" y="91.5" width="1.6222222222222222" height="14.278999999999996" fill="#c8790c"></rect><rect x="517.4833333333333" y="91.5" width="1.6222222222222222" height="14.147999999999996" fill="#cf5b8e"></rect><rect x="519.4055555555556" y="91.5" width="1.6222222222222222" height="14.08250000000001" fill="#1b5e8f"></rect><rect x="521.3277777777778" y="91.5" width="1.6222222222222222" height="13.55850000000001" fill="#c8790c"></rect><rect x="523.25" y="91.5" width="1.6222222222222222" height="13.55850000000001" fill="#c8790c"></rect><rect x="525.1722222222222" y="91.5" width="1.6222222222222222" height="13.492999999999995" fill="#c8790c"></rect><rect x="527.0944444444444" y="91.5" width="1.6222222222222222" height="13.492999999999995" fill="#c8790c"></rect><rect x="529.0166666666667" y="91.5" width="1.6222222222222222" height="13.427500000000009" fill="#1b5e8f"></rect><rect x="530.9388888888889" y="91.5" width="1.6222222222222222" height="13.361999999999995" fill="#c8790c"></rect><rect x="532.8611111111111" y="91.5" width="1.6222222222222222" height="13.361999999999995" fill="#c8790c"></rect><rect x="534.7833333333333" y="91.5" width="1.6222222222222222" height="12.706999999999994" fill="#c8790c"></rect><rect x="536.7055555555555" y="91.5" width="1.6222222222222222" height="12.706999999999994" fill="#c8790c"></rect><rect x="538.6277777777779" y="91.5" width="1.6222222222222222" height="12.575999999999993" fill="#cf5b8e"></rect><rect x="540.5500000000001" y="91.5" width="1.6222222222222222" height="12.575999999999993" fill="#cf5b8e"></rect><rect x="542.4722222222223" y="91.5" width="1.6222222222222222" height="12.510500000000008" fill="#cf5b8e"></rect><rect x="544.3944444444445" y="91.5" width="1.6222222222222222" height="12.510500000000008" fill="#cf5b8e"></rect><rect x="546.3166666666667" y="91.5" width="1.6222222222222222" height="12.510500000000008" fill="#cf5b8e"></rect><rect x="548.2388888888889" y="91.5" width="1.6222222222222222" height="12.510500000000008" fill="#cf5b8e"></rect><rect x="550.1611111111112" y="91.5" width="1.6222222222222222" height="12.051999999999992" fill="#c8790c"></rect><rect x="552.0833333333334" y="91.5" width="1.6222222222222222" height="12.051999999999992" fill="#c8790c"></rect><rect x="554.0055555555556" y="91.5" width="1.6222222222222222" height="11.724500000000006" fill="#1b5e8f"></rect><rect x="555.9277777777778" y="91.5" width="1.6222222222222222" height="11.593500000000006" fill="#1b5e8f"></rect><rect x="557.85" y="91.5" width="1.6222222222222222" height="10.807500000000005" fill="#c8790c"></rect><rect x="559.7722222222222" y="91.5" width="1.6222222222222222" height="10.807500000000005" fill="#cf5b8e"></rect><rect x="561.6944444444445" y="91.5" width="1.6222222222222222" height="10.807500000000005" fill="#cf5b8e"></rect><rect x="563.6166666666667" y="91.5" width="1.6222222222222222" height="9.890500000000003" fill="#1b5e8f"></rect><rect x="565.5388888888889" y="91.5" width="1.6222222222222222" height="9.628500000000003" fill="#c8790c"></rect><rect x="567.4611111111111" y="91.5" width="1.6222222222222222" height="9.235500000000002" fill="#c8790c"></rect><rect x="569.3833333333333" y="91.5" width="1.6222222222222222" height="9.235500000000002" fill="#cf5b8e"></rect><rect x="571.3055555555555" y="91.5" width="1.6222222222222222" height="9.235500000000002" fill="#cf5b8e"></rect><rect x="573.2277777777778" y="91.5" width="1.6222222222222222" height="8.3185" fill="#c8790c"></rect><rect x="575.15" y="91.5" width="1.6222222222222222" height="8.3185" fill="#c8790c"></rect><rect x="577.0722222222222" y="91.5" width="1.6222222222222222" height="8.3185" fill="#c8790c"></rect><rect x="578.9944444444444" y="91.5" width="1.6222222222222222" height="8.0565" fill="#1b5e8f"></rect><rect x="580.9166666666666" y="91.5" width="1.6222222222222222" height="8.0565" fill="#1b5e8f"></rect><rect x="582.8388888888888" y="91.5" width="1.6222222222222222" height="7.860000000000014" fill="#1b5e8f"></rect><rect x="584.7611111111111" y="91.5" width="1.6222222222222222" height="7.860000000000014" fill="#1b5e8f"></rect><rect x="586.6833333333333" y="91.5" width="1.6222222222222222" height="7.729000000000013" fill="#cf5b8e"></rect><rect x="588.6055555555555" y="91.5" width="1.6222222222222222" height="7.729000000000013" fill="#cf5b8e"></rect><rect x="590.5277777777777" y="91.5" width="1.6222222222222222" height="6.943000000000012" fill="#c8790c"></rect><rect x="592.45" y="91.5" width="1.6222222222222222" height="6.812000000000012" fill="#c8790c"></rect><rect x="594.3722222222223" y="91.5" width="1.6222222222222222" height="6.812000000000012" fill="#c8790c"></rect><rect x="596.2944444444445" y="91.5" width="1.6222222222222222" height="5.960499999999996" fill="#c8790c"></rect><rect x="598.2166666666667" y="91.5" width="1.6222222222222222" height="5.960499999999996" fill="#c8790c"></rect><rect x="600.1388888888889" y="91.5" width="1.6222222222222222" height="5.436499999999995" fill="#1b5e8f"></rect><rect x="602.0611111111111" y="91.5" width="1.6222222222222222" height="5.436499999999995" fill="#1b5e8f"></rect><rect x="603.9833333333333" y="91.5" width="1.6222222222222222" height="5.174499999999995" fill="#cf5b8e"></rect><rect x="605.9055555555556" y="91.5" width="1.6222222222222222" height="5.174499999999995" fill="#cf5b8e"></rect><rect x="607.8277777777778" y="91.5" width="1.6222222222222222" height="5.0434999999999945" fill="#c8790c"></rect><rect x="609.75" y="91.5" width="1.6222222222222222" height="4.650499999999994" fill="#cf5b8e"></rect><rect x="611.6722222222222" y="91.5" width="1.6222222222222222" height="4.650499999999994" fill="#cf5b8e"></rect><rect x="613.5944444444444" y="91.5" width="1.6222222222222222" height="4.585000000000008" fill="#c8790c"></rect><rect x="615.5166666666667" y="91.5" width="1.6222222222222222" height="4.585000000000008" fill="#c8790c"></rect><rect x="617.4388888888889" y="91.5" width="1.6222222222222222" height="3.7334999999999923" fill="#c8790c"></rect><rect x="619.3611111111111" y="91.5" width="1.6222222222222222" height="3.7334999999999923" fill="#c8790c"></rect><rect x="621.2833333333333" y="91.5" width="1.6222222222222222" height="3.6680000000000064" fill="#1b5e8f"></rect><rect x="623.2055555555555" y="91.5" width="1.6222222222222222" height="3.6680000000000064" fill="#1b5e8f"></rect><rect x="625.1277777777777" y="91.5" width="1.6222222222222222" height="3.078499999999991" fill="#cf5b8e"></rect><rect x="627.05" y="91.5" width="1.6222222222222222" height="2.5544999999999902" fill="#cf5b8e"></rect><rect x="628.9722222222222" y="91.5" width="1.6222222222222222" height="2.5544999999999902" fill="#cf5b8e"></rect><rect x="630.8944444444444" y="91.5" width="1.6222222222222222" height="1" fill="#1b5e8f"></rect><rect x="632.8166666666666" y="91.5" width="1.6222222222222222" height="1" fill="#1b5e8f"></rect><rect x="634.7388888888889" y="91.5" width="1.6222222222222222" height="1" fill="#c8790c"></rect><rect x="636.6611111111112" y="91.5" width="1.6222222222222222" height="1" fill="#c8790c"></rect><rect x="638.5833333333334" y="91.5" width="1.6222222222222222" height="1" fill="#1b5e8f"></rect><rect x="640.5055555555556" y="91.5" width="1.6222222222222222" height="1" fill="#1b5e8f"></rect><rect x="642.4277777777778" y="91.5" width="1.6222222222222222" height="1" fill="#1b5e8f"></rect><rect x="644.35" y="91.5" width="1.6222222222222222" height="1" fill="#c8790c"></rect><rect x="646.2722222222222" y="91.5" width="1.6222222222222222" height="1" fill="#c8790c"></rect><rect x="648.1944444444445" y="90.976" width="1.6222222222222222" height="1" fill="#c8790c"></rect><rect x="650.1166666666667" y="90.976" width="1.6222222222222222" height="1" fill="#c8790c"></rect><rect x="652.0388888888889" y="90.321" width="1.6222222222222222" height="1.179000000000002" fill="#1b5e8f"></rect><rect x="653.9611111111111" y="90.321" width="1.6222222222222222" height="1.179000000000002" fill="#1b5e8f"></rect><rect x="655.8833333333333" y="90.2555" width="1.6222222222222222" height="1.2445000000000022" fill="#1b5e8f"></rect><rect x="657.8055555555555" y="89.7315" width="1.6222222222222222" height="1.768500000000003" fill="#c8790c"></rect><rect x="659.7277777777778" y="89.7315" width="1.6222222222222222" height="1.768500000000003" fill="#c8790c"></rect><rect x="661.65" y="89.404" width="1.6222222222222222" height="2.0960000000000036" fill="#c8790c"></rect><rect x="663.5722222222222" y="89.404" width="1.6222222222222222" height="2.0960000000000036" fill="#c8790c"></rect><rect x="665.4944444444444" y="89.142" width="1.6222222222222222" height="2.358000000000004" fill="#c8790c"></rect><rect x="667.4166666666666" y="89.142" width="1.6222222222222222" height="2.358000000000004" fill="#c8790c"></rect><rect x="669.3388888888888" y="88.6835" width="1.6222222222222222" height="2.816500000000005" fill="#1b5e8f"></rect><rect x="671.2611111111111" y="88.6835" width="1.6222222222222222" height="2.816500000000005" fill="#1b5e8f"></rect><rect x="673.1833333333333" y="87.7665" width="1.6222222222222222" height="3.7335000000000065" fill="#1b5e8f"></rect><rect x="675.1055555555555" y="87.7665" width="1.6222222222222222" height="3.7335000000000065" fill="#1b5e8f"></rect><rect x="677.0277777777778" y="87.7665" width="1.6222222222222222" height="3.7335000000000065" fill="#1b5e8f"></rect><rect x="678.95" y="87.7665" width="1.6222222222222222" height="3.7335000000000065" fill="#1b5e8f"></rect><rect x="680.8722222222223" y="87.3735" width="1.6222222222222222" height="4.126499999999993" fill="#1b5e8f"></rect><rect x="682.7944444444445" y="87.3735" width="1.6222222222222222" height="4.126499999999993" fill="#1b5e8f"></rect><rect x="684.7166666666667" y="87.3735" width="1.6222222222222222" height="4.126499999999993" fill="#cf5b8e"></rect><rect x="686.6388888888889" y="87.3735" width="1.6222222222222222" height="4.126499999999993" fill="#cf5b8e"></rect><rect x="688.5611111111111" y="86.391" width="1.6222222222222222" height="5.108999999999995" fill="#c8790c"></rect><rect x="690.4833333333333" y="86.391" width="1.6222222222222222" height="5.108999999999995" fill="#c8790c"></rect><rect x="692.4055555555556" y="86.129" width="1.6222222222222222" height="5.370999999999995" fill="#cf5b8e"></rect><rect x="694.3277777777778" y="86.129" width="1.6222222222222222" height="5.370999999999995" fill="#cf5b8e"></rect><rect x="696.25" y="85.9325" width="1.6222222222222222" height="5.5674999999999955" fill="#c8790c"></rect><rect x="698.1722222222222" y="85.9325" width="1.6222222222222222" height="5.5674999999999955" fill="#c8790c"></rect><rect x="700.0944444444444" y="84.6225" width="1.6222222222222222" height="6.877499999999998" fill="#1b5e8f"></rect><rect x="702.0166666666667" y="84.6225" width="1.6222222222222222" height="6.877499999999998" fill="#1b5e8f"></rect><rect x="703.9388888888889" y="84.6225" width="1.6222222222222222" height="6.877499999999998" fill="#cf5b8e"></rect><rect x="705.8611111111111" y="83.1815" width="1.6222222222222222" height="8.3185" fill="#1b5e8f"></rect><rect x="707.7833333333333" y="81.937" width="1.6222222222222222" height="9.563000000000002" fill="#cf5b8e"></rect><rect x="709.7055555555555" y="79.7755" width="1.6222222222222222" height="11.724500000000006" fill="#1b5e8f"></rect><rect x="711.6277777777777" y="79.7755" width="1.6222222222222222" height="11.724500000000006" fill="#1b5e8f"></rect><rect x="713.55" y="79.7755" width="1.6222222222222222" height="11.724500000000006" fill="#cf5b8e"></rect><rect x="715.4722222222222" y="77.09" width="1.6222222222222222" height="14.409999999999997" fill="#1b5e8f"></rect><rect x="717.3944444444444" y="75.125" width="1.6222222222222222" height="16.375" fill="#1b5e8f"></rect><rect x="719.3166666666666" y="75.125" width="1.6222222222222222" height="16.375" fill="#cf5b8e"></rect><rect x="721.2388888888889" y="74.863" width="1.6222222222222222" height="16.637" fill="#1b5e8f"></rect><rect x="723.1611111111112" y="74.339" width="1.6222222222222222" height="17.161" fill="#cf5b8e"></rect><rect x="725.0833333333334" y="69.885" width="1.6222222222222222" height="21.614999999999995" fill="#1b5e8f"></rect><rect x="727.0055555555556" y="68.575" width="1.6222222222222222" height="22.924999999999997" fill="#1b5e8f"></rect><rect x="728.9277777777778" y="67.92" width="1.6222222222222222" height="23.58" fill="#1b5e8f"></rect><rect x="730.85" y="66.61" width="1.6222222222222222" height="24.89" fill="#cf5b8e"></rect><rect x="732.7722222222222" y="65.824" width="1.6222222222222222" height="25.676000000000002" fill="#cf5b8e"></rect><rect x="734.6944444444445" y="63.00749999999999" width="1.6222222222222222" height="28.492500000000007" fill="#1b5e8f"></rect><rect x="736.6166666666667" y="61.828500000000005" width="1.6222222222222222" height="29.671499999999995" fill="#1b5e8f"></rect><rect x="738.5388888888889" y="61.108000000000004" width="1.6222222222222222" height="30.391999999999996" fill="#1b5e8f"></rect><rect x="740.4611111111111" y="59.405" width="1.6222222222222222" height="32.095" fill="#1b5e8f"></rect><rect x="742.3833333333333" y="53.0515" width="1.6222222222222222" height="38.4485" fill="#1b5e8f"></rect><rect x="744.3055555555555" y="49.58" width="1.6222222222222222" height="41.92" fill="#1b5e8f"></rect><rect x="746.2277777777778" y="48.5975" width="1.6222222222222222" height="42.9025" fill="#1b5e8f"></rect><text x="748" y="304" font-size="10.5" fill="#4a5560" font-family="IBM Plex Mono, monospace" text-anchor="end">平均為正 52 組 →</text><text x="56" y="304" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="start">← 最差（低於 −3,000 以 ▼ 標示）</text></svg></figure>
+    </div>
+    <div class="panel" style="margin-bottom:20px">
+      <h3>大多數組合是賠的</h3>
+      <figure class="tw"><table>
+        <tbody><tr><th>結構</th><th>平均為正</th><th>全部組合平均</th></tr>
+        <tr><td>只賣 Put</td><td class="mono">29 / 120</td><td class="mono neg">約 −370 元</td></tr>
+        <tr><td>只賣 Call</td><td class="mono">12 / 120</td><td class="mono neg">約 −550 元</td></tr>
+        <tr><td>賣勒式</td><td class="mono">11 / 120</td><td class="mono neg">約 −1,210 元</td></tr>
+      </tbody></table></figure>
+    </div>
+    <div class="panel">
+      <h3>賺錢的組合都是孤立點</h3>
+      <figure class="tw"><table>
+        <tbody><tr><th>結構</th><th>m</th><th>權利金停損</th><th>指數停損</th><th>停利</th><th>平均</th><th>相鄰參數</th><th>晚一天進場</th></tr>
+        <tr><td>只賣 Put</td><td class="mono">1</td><td>不停損</td><td>關</td><td>剩 70%</td><td class="mono pos">+654</td><td>未通過</td><td class="mono neg">−49</td></tr>
+        <tr><td>只賣 Call</td><td class="mono">2</td><td>3 倍</td><td>關</td><td>不停利</td><td class="mono pos">+85</td><td>未通過</td><td class="mono neg">−328</td></tr>
+        <tr><td>賣勒式</td><td class="mono">1.75</td><td>不停損</td><td>關</td><td>不停利</td><td class="mono pos">+392</td><td>未通過</td><td class="mono pos">+342</td></tr>
+      </tbody></table></figure>
+      <p class="body-copy">賣 Put 最好那組晚一天進場就轉負；勒式晚一天還是正的，但相鄰參數撐不住。在 360 組裡挑最好的一組，本來就容易挑到運氣。</p>
+    </div>
+  </section>
+
+  <!-- ============ 尾端 ============ -->
+  <section id="tail">
+    <div class="sec-head"><h2>高勝率的陷阱</h2><span class="tag">Tail Risk</span></div>
+    <p class="sec-note">以表現最好的賣 Put 組合（m=1、不停損、指數停損關、剩 70% 停利）為例。</p>
+    <div class="panel" style="margin-bottom:20px">
+      <h3>逐期累計損益<span class="ev ev-f">事先登記</span></h3>
+      <p class="h3sub">每口・元・綠點為單期虧損超過 2 萬元</p>
+      <figure class="chart" id="c-equity"><svg viewBox="0 0 760 280" role="img" aria-label="最佳賣 Put 組合逐期累計損益，最高約 20 萬元，2026 年回落" style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><line x1="62" x2="746" y1="254" y2="254" stroke="#e4e9ed" stroke-width="1"></line><text x="54" y="258" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="end">-5萬</text><line x1="62" x2="746" y1="206" y2="206" stroke="#c3ccd4" stroke-width="1"></line><text x="54" y="210" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="end">0萬</text><line x1="62" x2="746" y1="158" y2="158" stroke="#e4e9ed" stroke-width="1"></line><text x="54" y="162" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="end">5萬</text><line x1="62" x2="746" y1="110" y2="110" stroke="#e4e9ed" stroke-width="1"></line><text x="54" y="114" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="end">10萬</text><line x1="62" x2="746" y1="62" y2="62" stroke="#e4e9ed" stroke-width="1"></line><text x="54" y="66" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="end">15萬</text><line x1="62" x2="746" y1="14" y2="14" stroke="#e4e9ed" stroke-width="1"></line><text x="54" y="18" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="end">20萬</text><line x1="62" x2="62" y1="14" y2="254" stroke="#e4e9ed" stroke-dasharray="3 3"></line><text x="66" y="272" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="start">2023</text><line x1="106.28776978417267" x2="106.28776978417267" y1="14" y2="254" stroke="#e4e9ed" stroke-dasharray="3 3"></line><text x="110.28776978417267" y="272" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="start">2024</text><line x1="342.48920863309354" x2="342.48920863309354" y1="14" y2="254" stroke="#e4e9ed" stroke-dasharray="3 3"></line><text x="346.48920863309354" y="272" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="start">2025</text><line x1="593.453237410072" x2="593.453237410072" y1="14" y2="254" stroke="#e4e9ed" stroke-dasharray="3 3"></line><text x="597.453237410072" y="272" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="start">2026</text><path d="M62.0 204.6 L66.9 203.9 L71.8 202.8 L76.8 201.9 L81.7 200.9 L86.6 200.0 L91.5 199.2 L96.4 197.9 L101.4 195.7 L106.3 194.2 L111.2 192.7 L116.1 190.5 L121.1 189.3 L126.0 188.0 L130.9 186.9 L135.8 185.0 L140.7 183.6 L145.7 182.5 L150.6 181.5 L155.5 180.6 L160.4 191.6 L165.3 188.6 L170.3 186.0 L175.2 184.1 L180.1 181.8 L185.0 180.3 L189.9 178.0 L194.9 175.6 L199.8 173.6 L204.7 171.9 L209.6 175.7 L214.5 173.1 L219.5 170.8 L224.4 175.7 L229.3 206.4 L234.2 203.3 L239.2 243.3 L244.1 238.2 L249.0 234.6 L253.9 231.8 L258.8 229.4 L263.8 222.8 L268.7 218.9 L273.6 216.0 L278.5 226.0 L283.4 223.7 L288.4 221.3 L293.3 217.6 L298.2 213.8 L303.1 210.2 L308.0 207.2 L313.0 202.7 L317.9 199.6 L322.8 196.5 L327.7 193.1 L332.6 190.9 L337.6 187.6 L342.5 195.7 L347.4 193.5 L352.3 196.3 L357.3 193.5 L362.2 191.6 L367.1 188.7 L372.0 186.4 L376.9 183.6 L381.9 180.3 L386.8 176.6 L391.7 172.0 L396.6 169.6 L401.5 176.4 L406.5 172.4 L411.4 165.4 L416.3 161.1 L421.2 156.5 L426.1 150.4 L431.1 146.9 L436.0 143.0 L440.9 138.6 L445.8 135.7 L450.7 133.2 L455.7 128.7 L460.6 125.7 L465.5 121.5 L470.4 117.8 L475.4 114.9 L480.3 112.5 L485.2 108.8 L490.1 106.2 L495.0 103.7 L500.0 100.2 L504.9 96.9 L509.8 94.3 L514.7 91.1 L519.6 89.0 L524.6 86.9 L529.5 82.9 L534.4 79.3 L539.3 77.4 L544.2 72.3 L549.2 69.6 L554.1 64.3 L559.0 99.8 L563.9 95.2 L568.8 92.1 L573.8 88.7 L578.7 85.7 L583.6 80.6 L588.5 78.6 L593.5 75.9 L598.4 72.5 L603.3 70.0 L608.2 66.5 L613.1 62.2 L618.1 59.4 L623.0 56.7 L627.9 136.1 L632.8 126.7 L637.7 115.8 L642.7 110.4 L647.6 107.2 L652.5 102.1 L657.4 99.0 L662.3 93.2 L667.3 104.5 L672.2 99.3 L677.1 153.4 L682.0 142.1 L686.9 131.9 L691.9 119.1 L696.8 111.7 L701.7 104.0 L706.6 96.9 L711.6 90.1 L716.5 83.7 L721.4 79.1 L726.3 71.2 L731.2 169.6 L736.2 163.3 L741.1 139.0 L746.0 118.0" fill="none" stroke="#1b5e8f" stroke-width="2" stroke-linejoin="round"></path><circle cx="229.30935251798562" cy="206.37823999999998" r="4" fill="#128a5e" stroke="#fdfdfe" stroke-width="1.5"></circle><circle cx="239.15107913669064" cy="243.29024" r="4" fill="#128a5e" stroke="#fdfdfe" stroke-width="1.5"></circle><circle cx="559.0071942446043" cy="99.7904" r="4" fill="#128a5e" stroke="#fdfdfe" stroke-width="1.5"></circle><circle cx="627.8992805755396" cy="136.11776000000003" r="4" fill="#128a5e" stroke="#fdfdfe" stroke-width="1.5"></circle><circle cx="677.1079136690647" cy="153.36608" r="4" fill="#128a5e" stroke="#fdfdfe" stroke-width="1.5"></circle><circle cx="731.2374100719425" cy="169.59872000000001" r="4" fill="#128a5e" stroke="#fdfdfe" stroke-width="1.5"></circle></svg></figure>
+    </div>
+    <div class="panel">
+      <h3>分年：勝率和中位數都好看，平均卻轉負</h3>
+      <figure class="tw"><table>
+        <tbody><tr><th>年份</th><th>期數</th><th>勝率</th><th>中位數</th><th>平均</th><th>最差 5% 平均</th><th>最大回撤</th></tr>
+        <tr><td>2024</td><td class="mono">51</td><td class="mono">88.2%</td><td class="mono pos">+2,349</td><td class="mono pos">+253</td><td class="mono neg">−28,315</td><td class="mono">75,501</td></tr>
+        <tr><td>2025</td><td class="mono">51</td><td class="mono">92.2%</td><td class="mono pos">+3,247</td><td class="mono pos">+2,226</td><td class="mono neg">−17,505</td><td class="mono">36,942</td></tr>
+        <tr><td>2026</td><td class="mono">32</td><td class="mono">87.5%</td><td class="mono pos">+5,463</td><td class="mono neg">−1,283</td><td class="mono neg">−92,631</td><td class="mono">117,600</td></tr>
+      </tbody></table></figure>
+      <p class="body-copy">2026 年十週裡有快九週是賺的，典型一週賺五千多。但最差的那幾週平均一口賠九萬多，前面累積的小賺一次吐回去。<b>勝率和中位數會騙人，要看平均和尾端。</b></p>
+      <p class="body-copy">停損也救不了：指數碰履約價就停損，賣 Put 的平均從約 −195 元惡化到約 −549 元；權利金 2 倍或 3 倍停損，跟不停損比沒有一致改善。可能的原因是停損常被盤中洗掉，這是推測，日線資料無法驗證。</p>
+    </div>
+  </section>
+
+  <!-- ============ 延伸 ============ -->
+  <section id="ext">
+    <div class="sec-head"><h2>延伸測試</h2><span class="tag">Exploratory</span></div>
+    <p class="sec-note">以下兩題是看完主結果才加測的，沒有事先登記，只能當方向參考。<span class="ev ev-m">探索性</span></p>
+    <div class="panel" style="margin-bottom:20px">
+      <h3>延伸一：等價平和變貴才賣 SC，會不會比較好？</h3>
+      <p class="h3sub">賣價外 Call・權利金 50～100 點・價平和高於前 N 期同一距到期天數平均才進場・跌一半或跌到 50 點以下停利・盤中 2 倍停損</p>
+      <figure class="chart" id="c-ext1"><svg viewBox="0 0 760 210" role="img" aria-label="價平和過濾後的 SC 平均淨損益，六種條件全部為負，過濾後更差" style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><line x1="200" x2="200" y1="8" y2="188" stroke="#e4e9ed" stroke-width="1"></line><text x="200" y="202" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="middle">−1,500</text><line x1="363.3333333333333" x2="363.3333333333333" y1="8" y2="188" stroke="#e4e9ed" stroke-width="1"></line><text x="363.3333333333333" y="202" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="middle">−1,000</text><line x1="526.6666666666666" x2="526.6666666666666" y1="8" y2="188" stroke="#e4e9ed" stroke-width="1"></line><text x="526.6666666666666" y="202" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="middle">−500</text><line x1="690" x2="690" y1="8" y2="188" stroke="#c3ccd4" stroke-width="1"></line><text x="690" y="202" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="middle">0</text><text x="190" y="27" font-size="12" fill="#4a5560" font-family="inherit" text-anchor="end">不過濾（前 4 期基準）</text><rect x="585.4666666666667" y="14" width="104.5333333333333" height="18" rx="3" fill="#78838e" opacity="0.55"></rect><text x="579.4666666666667" y="27" font-size="10.5" fill="#0f1418" font-family="IBM Plex Mono, monospace" text-anchor="end">−320</text><text x="190" y="57" font-size="12" fill="#4a5560" font-family="inherit" text-anchor="end">高於前 4 期 5%</text><rect x="342.4266666666667" y="44" width="347.5733333333333" height="18" rx="3" fill="#128a5e" opacity="1"></rect><text x="336.4266666666667" y="57" font-size="10.5" fill="#0f1418" font-family="IBM Plex Mono, monospace" text-anchor="end">−1,064</text><text x="190" y="87" font-size="12" fill="#4a5560" font-family="inherit" text-anchor="end">高於前 4 期 10%</text><rect x="304.20666666666665" y="74" width="385.79333333333335" height="18" rx="3" fill="#128a5e" opacity="1"></rect><text x="298.20666666666665" y="87" font-size="10.5" fill="#0f1418" font-family="IBM Plex Mono, monospace" text-anchor="end">−1,181</text><text x="190" y="117" font-size="12" fill="#4a5560" font-family="inherit" text-anchor="end">不過濾（前 8 期基準）</text><rect x="549.8599999999999" y="104" width="140.1400000000001" height="18" rx="3" fill="#78838e" opacity="0.55"></rect><text x="543.8599999999999" y="117" font-size="10.5" fill="#0f1418" font-family="IBM Plex Mono, monospace" text-anchor="end">−429</text><text x="190" y="147" font-size="12" fill="#4a5560" font-family="inherit" text-anchor="end">高於前 8 期 5%</text><rect x="363.9866666666667" y="134" width="326.0133333333333" height="18" rx="3" fill="#128a5e" opacity="1"></rect><text x="357.9866666666667" y="147" font-size="10.5" fill="#0f1418" font-family="IBM Plex Mono, monospace" text-anchor="end">−998</text><text x="190" y="177" font-size="12" fill="#4a5560" font-family="inherit" text-anchor="end">高於前 8 期 10%</text><rect x="262.72" y="164" width="427.28" height="18" rx="3" fill="#128a5e" opacity="1"></rect><text x="256.72" y="177" font-size="10.5" fill="#0f1418" font-family="IBM Plex Mono, monospace" text-anchor="end">−1,308</text></svg></figure>
+      <p class="body-copy"><b>過濾之後反而更差</b>，四種定義的方向一致。勝率幾乎沒變，差在尾端：價平和變貴的那幾天，後面大漲打到停損的機會沒有變少，賠的金額更大。一個可能的解釋是權利金變貴時，市場已經預期要大動。這是推測，資料沒有直接驗證。</p>
+    </div>
+    <div class="panel">
+      <h3>延伸二：改做 SC 當沖呢？</h3>
+      <p class="h3sub">只有日線可用：開盤賣、收盤買回、盤中最高價碰 2 倍就停損・履約價取前一天權利金 50～100 點・進場扣 1 檔滑價</p>
+      <figure class="chart" id="c-ext2"><svg viewBox="0 0 760 240" role="img" aria-label="SC 當沖日線近似的平均淨損益，七種條件全部為負" style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><line x1="200" x2="200" y1="8" y2="218" stroke="#e4e9ed" stroke-width="1"></line><text x="200" y="232" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="middle">−1,500</text><line x1="363.3333333333333" x2="363.3333333333333" y1="8" y2="218" stroke="#e4e9ed" stroke-width="1"></line><text x="363.3333333333333" y="232" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="middle">−1,000</text><line x1="526.6666666666666" x2="526.6666666666666" y1="8" y2="218" stroke="#e4e9ed" stroke-width="1"></line><text x="526.6666666666666" y="232" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="middle">−500</text><line x1="690" x2="690" y1="8" y2="218" stroke="#c3ccd4" stroke-width="1"></line><text x="690" y="232" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace" text-anchor="middle">0</text><text x="190" y="27" font-size="12" fill="#4a5560" font-family="inherit" text-anchor="end">全部</text><rect x="545.6133333333333" y="14" width="144.38666666666666" height="18" rx="3" fill="#78838e" opacity="0.55"></rect><text x="539.6133333333333" y="27" font-size="10.5" fill="#0f1418" font-family="IBM Plex Mono, monospace" text-anchor="end">−442</text><text x="190" y="57" font-size="12" fill="#4a5560" font-family="inherit" text-anchor="end">到期日當天</text><rect x="383.91333333333336" y="44" width="306.08666666666664" height="18" rx="3" fill="#128a5e" opacity="1"></rect><text x="377.91333333333336" y="57" font-size="10.5" fill="#0f1418" font-family="IBM Plex Mono, monospace" text-anchor="end">−937</text><text x="190" y="87" font-size="12" fill="#4a5560" font-family="inherit" text-anchor="end">距到期 1 天</text><rect x="563.9066666666668" y="74" width="126.09333333333325" height="18" rx="3" fill="#128a5e" opacity="1"></rect><text x="557.9066666666668" y="87" font-size="10.5" fill="#0f1418" font-family="IBM Plex Mono, monospace" text-anchor="end">−386</text><text x="190" y="117" font-size="12" fill="#4a5560" font-family="inherit" text-anchor="end">距到期 2 天</text><rect x="584.4866666666667" y="104" width="105.51333333333332" height="18" rx="3" fill="#128a5e" opacity="1"></rect><text x="578.4866666666667" y="117" font-size="10.5" fill="#0f1418" font-family="IBM Plex Mono, monospace" text-anchor="end">−323</text><text x="190" y="147" font-size="12" fill="#4a5560" font-family="inherit" text-anchor="end">距到期 3 天</text><rect x="615.52" y="134" width="74.48000000000002" height="18" rx="3" fill="#128a5e" opacity="1"></rect><text x="609.52" y="147" font-size="10.5" fill="#0f1418" font-family="IBM Plex Mono, monospace" text-anchor="end">−228</text><text x="190" y="177" font-size="12" fill="#4a5560" font-family="inherit" text-anchor="end">前一天價平和偏高</text><rect x="426.38" y="164" width="263.62" height="18" rx="3" fill="#128a5e" opacity="1"></rect><text x="420.38" y="177" font-size="10.5" fill="#0f1418" font-family="IBM Plex Mono, monospace" text-anchor="end">−807</text><text x="190" y="207" font-size="12" fill="#4a5560" font-family="inherit" text-anchor="end">不設停損</text><rect x="490.73333333333335" y="194" width="199.26666666666665" height="18" rx="3" fill="#128a5e" opacity="1"></rect><text x="484.73333333333335" y="207" font-size="10.5" fill="#0f1418" font-family="IBM Plex Mono, monospace" text-anchor="end">−610</text></svg></figure>
+      <p class="body-copy">沒有任何條件是正的。到期日當天最差，離到期越遠賠越少；前一天價平和偏高同樣更差。2 倍停損有幫助，拿掉之後最差 5% 從約 −1.1 萬加深到 −1.6 萬。</p>
+      <p class="body-copy">這個近似看不出盤中幾點進場比較好，也分不出同一天先碰停損還是停利。要回答「盤中挑時機能不能賺」，需要選擇權分 K 資料，目前正在想辦法累積。</p>
+    </div>
+  </section>
+
+  <!-- ============ 限制 ============ -->
+  <section id="limits">
+    <div class="sec-head"><h2>這份研究不能說明什麼</h2><span class="tag">Limits</span></div>
+    <div class="panel known-limits">
+      <p class="body-copy">① 它<b>不是說</b>賣方一定賠，而是說這三年、這些機械規則，找不到穩定賺錢的設定。</p>
+      <p class="body-copy">② 用的是日線資料。盤中先停損還是先停利看不出來，停損停利都是保守近似。</p>
+      <p class="body-copy">③ 沒有計算保證金成本、資金使用率，也沒有考慮大單成交不到的問題。</p>
+      <p class="body-copy">④ 只有 155 期，2026 年有幾週出現單週大虧。樣本期間不同，結果可能不同。</p>
+      <p class="body-copy">⑤ 週五週選報價覆蓋率不足，不出結論。</p>
+    </div>
+  </section>
+
+  <!-- ============ 判斷 ============ -->
+  <section id="verdict">
+    <div class="sec-head"><h2>給狼友的三個提醒</h2><span class="tag">My View · Not Research</span></div>
+    <p class="sec-note">上面是回測數字。這一節是我自己的讀法，不構成任何人的投資建議。</p>
+    <div class="panel">
+      <p class="body-copy"><b>1. 看平均和最差 5%，不要看勝率。</b>賣方本來就是高勝率、低賠率的生意。</p>
+      <p class="body-copy"><b>2. 一組參數賺錢不算數。</b>要看相鄰參數、換一天進場還賺不賺，不然多半是挑到運氣。</p>
+      <p class="body-copy"><b>3. 獲利要來自規則以外的判斷。</b>如果要做賣方，例如何時不賣、部位大小、事件週避開。單靠每週機械式地賣，這三年的資料不支持。</p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="data-cutoff">資料來源：臺灣期貨交易所 TXO 每日行情、官方最後結算價、台指期近月日行情。回測程式與完整試驗紀錄在個人研究 repo（xq-strategies/research/weekly-option-seller）。本頁為個人研究紀錄，僅供討論，不構成投資建議。資料截止 2026-12-04。</p>
+  </footer>
+</div>
+</main>
+
+
+
+
+
+
+
+</body></html>
