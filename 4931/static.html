@@ -3,19 +3,26 @@
 </head><body>
 <main class="research-card">
 <style>
+
 .research-card{
-  color-scheme: light;
+  color-scheme:light;
   --bg:#f1f4f6; --surface:#fdfdfe; --surface-2:#f7f9fa; --sunken:#eaeef1;
   --ink:#0f1418; --ink-2:#4a5560; --ink-3:#78838e;
   --rule:#dce2e7; --rule-strong:#c3ccd4;
-  --accent:#a8620a;            /* 電流琥珀 */
-  --accent-soft:#f6ecdc;
-  --up:#d1382f; --down:#128a5e;   /* 台股慣例：紅漲綠跌 */
+  --accent:#a8620a; --accent-soft:#f6ecdc;
+  --up:#d1382f; --down:#128a5e;
   --up-soft:#fbe9e7; --down-soft:#e2f3ec;
   --s1:#1b5e8f; --s2:#c8790c; --s3:#cf5b8e;
   --grid:#e4e9ed;
-  --shadow:0 1px 2px rgba(15,20,24,.05), 0 8px 24px -16px rgba(15,20,24,.28);
+  --shadow:0 1px 2px rgba(15,20,24,.05),0 8px 24px -16px rgba(15,20,24,.28);
+  --verdict:#5b4ba8; --verdict-soft:#eeebf8;
 }
+
+
+
+
+
+
 
 *{box-sizing:border-box}
 .research-card{
@@ -188,12 +195,9 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
 }
 
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-</style>
 
-<style>
+
 /* ---------- 判斷區（我的判斷）：與事實層刻意區隔 ---------- */
-.research-card{ --verdict:#5b4ba8; --verdict-soft:#eeebf8; }
-
 #verdict .sec-head{border-bottom-color:var(--verdict)}
 #verdict .sec-head h2{color:var(--verdict)}
 #verdict .panel{border-left:3px solid var(--verdict)}
@@ -227,7 +231,62 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
   .research-card .tw td{display:block;text-align:left;padding:7px 0}
   .research-card .tw td::before{content:attr(data-label);display:block;font:500 12px/1.75 system-ui,sans-serif;color:var(--ink-2)}
 }
+
+
+section{scroll-margin-top:72px}
+.chart{position:relative}
+.chart svg{overflow:visible}
+.tip{
+  position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;
+  padding:9px 12px;font-size:12px;box-shadow:var(--shadow);z-index:9;min-width:130px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.65;
+}
+.tip b{font-weight:600;display:block;margin-bottom:4px;color:var(--ink)}
+.tip i{font-style:normal;color:var(--ink-3);margin-right:8px}
+.tocwrap{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0;margin:-24px 0 24px}
+.toc{display:flex;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;
+  overflow-x:auto;overflow-y:hidden;margin:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:1 0 auto;text-align:center;background:var(--surface);color:var(--ink-2);text-decoration:none;
+  padding:10px 14px 8px;font-size:12.5px;white-space:nowrap;border-bottom:2px solid transparent;
+  transition:background .12s,color .12s,border-color .12s}
+.toc a:hover{background:var(--accent-soft);color:var(--ink)}
+.toc a.on{background:var(--accent-soft);color:var(--ink);font-weight:500;border-bottom-color:var(--accent)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:40;width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;background:var(--surface);
+  color:var(--ink-2);border:1px solid var(--rule-strong);box-shadow:var(--shadow);opacity:0;visibility:hidden;
+  transform:translateY(8px);transition:opacity .18s,transform .18s,visibility .18s,background .15s,color .15s,border-color .15s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.theme-toggle{margin:0 0 12px auto;padding:6px 10px;border:1px solid var(--rule-strong);border-radius:4px;
+  background:var(--surface-2);color:var(--ink-2);font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+  cursor:pointer;display:block}
+.theme-toggle:hover{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.reading-note{margin:0 0 44px}
+.panel-gap{margin-bottom:20px}
+.customer-concentration{margin-top:20px}
+.concentration-grid + .concentration-grid{margin-top:20px}
+.metric-label{font-size:11.5px;color:var(--ink-3);margin-bottom:4px}
+.metric-value{font-size:30px;font-weight:600;line-height:1.1}
+.metric-unit{font-size:14px;color:var(--ink-3);font-weight:400}
+.metric-detail{font-size:12.5px;margin-top:4px;color:var(--ink-3)}
+.body-copy{font-size:13.5px;color:var(--ink-2);margin:14px 0 0;line-height:1.75}
+.compact-copy{font-size:13px;color:var(--ink-2);margin:14px 0 0;line-height:1.7}
+.breadth-panel .tw{background:var(--surface)}
+.verdict-addendum{margin-top:0}
+.known-limits{margin-top:24px}
+.data-cutoff{margin:0}
+.noscript-note{margin:0 0 24px}
+@media (max-width:640px){
+  .totop{right:14px;bottom:14px;width:40px;height:40px}
+  .theme-toggle{margin-left:0}
+}
+@media (prefers-reduced-motion:no-preference){.research-card{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
 </style>
+
 
 <header class="masthead">
   <div class="masthead-in">
@@ -237,9 +296,10 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
       <p class="tagline">AI 伺服器 BBU（Backup Battery Unit，機櫃停電時頂住運算負載的備援電池模組）製造商。與台系電源廠共同開發高功率規格，17KW 已導入 Google TPU 機櫃。</p>
     </div>
     <div class="quote-block">
-      <div class="px mono" id="px">241.50</div>
-      <div class="chg up mono"><span>+3.00</span><span>+1.26%</span></div>
-      <div class="asof">收盤 2026-09-24 · 成交 1,314 張</div>
+      
+      <div class="px mono" id="px">145.50</div>
+      <div class="chg down mono"><span>−2.50</span><span>−1.69%</span></div>
+      <div class="asof">收盤 2026-12-09 · 成交 2,242 張</div>
     </div>
   </div>
 </header>
@@ -247,63 +307,72 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
 <div class="wrap">
 
   <dl class="kpis">
-    <div class="kpi"><dt>市值</dt><dd>158.3<small>億</small></dd></div>
-    <div class="kpi"><dt>本益比</dt><dd>40.52<small>倍</small></dd></div>
-    <div class="kpi"><dt>股價淨值比</dt><dd>9.83<small>倍</small></dd></div>
-    <div class="kpi"><dt>每股淨值</dt><dd>24.57<small>元</small></dd></div>
-    <div class="kpi"><dt>現金殖利率</dt><dd>1.04<small>%</small></dd></div>
-    <div class="kpi"><dt>外資持股</dt><dd>17.48<small>%</small></dd></div>
+    <div class="kpi"><dt>市值</dt><dd>95.4<small>億</small></dd></div>
+    <div class="kpi"><dt>本益比</dt><dd>18.97<small>倍</small></dd></div>
+    <div class="kpi"><dt>股價淨值比</dt><dd>5.44<small>倍</small></dd></div>
+    <div class="kpi"><dt>每股淨值</dt><dd>26.75<small>元</small></dd></div>
+    <div class="kpi"><dt>現金殖利率</dt><dd>1.69<small>%</small></dd></div>
+    <div class="kpi"><dt>外資持股</dt><dd>23.01<small>%</small></dd></div>
   </dl>
 
-  <div class="note" style="margin:0 0 44px">
+  <div class="note reading-note">
     <b>怎麼讀這一頁。</b>每一項主張後面的標記代表證據強度：<span class="ev ev-f">財報公告</span>已由公開資訊觀測站或財報證實；<span class="ev ev-r">研調預估</span>來自訂閱制研調機構的財測與訪查，付費、有具名財測，但依你的要求不具名呈現；<span class="ev ev-w">原廠白皮書</span>取自 NVIDIA《800 VDC Architecture for Next-Generation AI Infrastructure》全文；<span class="ev ev-m">媒體轉述</span>是媒體轉述的法人估算，未經公司確認；<span class="ev ev-u">未知</span>代表查不到，不臆測。<b>沒有標記的段落是頁面自己的計算或整理。</b>
   </div>
 
+  <div class="tocwrap">
+    
+  </div>
+  
+
   <!-- ============ 我的判斷 ============ -->
   <section id="verdict">
-    <div class="sec-head"><h2>我的判斷</h2><span class="tag">My Position &middot; Not Research</span></div>
-    <p class="sec-note">下方研究各節是事實與整理。這一節不是——它是我自己的部位決策規則，只寫給自己看，不構成任何人的參考。條件讀數更新至 2026-09-24 收盤 241.50 元。</p>
+    <div class="sec-head"><h2>我的判斷</h2><span class="tag">My Position · Not Research</span></div>
+    <p class="sec-note">下方研究各節是事實與整理。這一節不是——它是我自己的部位決策規則，只寫給自己看，不構成任何人的參考。條件讀數更新至 2026-12-09 收盤 145.50 元。</p>
 
     <div class="note" style="margin-bottom:24px">
       <b>這一節與下方研究內容的性質不同。</b>下方研究內容的每一項主張都有證據標記，可以被外部資料檢驗。這一節的內容<b>不能</b>——它是「在什麼情況下我要做什麼」的事前承諾，唯一的檢驗方式是事後回頭看我有沒有照做。<b>它會錯，而且錯了是我的錯，不是資料的錯。</b>
     </div>
 
-    <div class="panel" style="margin-bottom:20px">
-      <h3>現況</h3>
-      <p class="h3sub">position &middot; 部位紀錄停在 2026-09-07</p>
-      <dl class="kpis" style="margin-bottom:18px">
-        <div class="kpi"><dt>底單</dt><dd>2<small>成</small></dd></div>
-        <div class="kpi"><dt>機動倉</dt><dd>0<small>成</small></dd></div>
-        <div class="kpi"><dt>成本區間</dt><dd>210&ndash;240</dd></div>
-        <div class="kpi"><dt>混合 EPS 讀數</dt><dd>15.73<small>倍</small></dd></div>
-      </dl>
-      <p style="font-size:13.5px;color:var(--ink-2);margin:0;line-height:1.75">機動倉已於 8 月下旬至 9 月初依減碼規則清空，目前僅持有底單。沒有機動倉可減，而底單只有基本面證偽才會出；本節只記錄各條件成立或未成立，不下動作結論。混合 EPS 讀數為（2026 研調 9.28 ＋ 2027 研調 21.43）÷ 2 ＝ 15.36 元，現價對應 15.73 倍，僅供判斷貴賤時參考，<b>不觸發任何動作</b>。<br><b>部位數字停在 09-07，未隨本次資料更新。</b></p>
+    <div class="note warn" style="margin-bottom:24px">
+      <b>規則時間窗已於 2026 年 11 月結束，整套規則待重新檢討。</b>原約定是「時間窗結束後整套規則重新檢討，不自動延長」。下方的加碼、減碼與證偽規則保留 09-24 版原文，只用來回測 09-24 → 12-09 這段期間；重新檢討完成前，本節不依這些規則推導任何新動作。
     </div>
 
     <div class="panel" style="margin-bottom:20px">
-      <h3>季線回測條件：三項條件同時成立<span class="badge b-live">2026-09-24</span></h3>
-      <p class="h3sub">現價 241.50 &middot; 季線 234.96 &middot; 十日線 235.70 &middot; 月線 243.75 &middot; 52 週高 288.00</p>
+      <h3>現況</h3>
+      <p class="h3sub">position · 部位紀錄更新至 2026-12-09（自述）</p>
+      <dl class="kpis" style="margin-bottom:18px">
+        <div class="kpi"><dt>部位</dt><dd>約 1<small>成</small></dd></div>
+        <div class="kpi"><dt>成本</dt><dd>約 155</dd></div>
+        <div class="kpi"><dt>現價</dt><dd>145.50</dd></div>
+        <div class="kpi"><dt>混合 EPS 讀數</dt><dd>9.48<small>倍</small></dd></div>
+      </dl>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:0;line-height:1.75">09-07 的紀錄是底單 2 成、機動倉 0 成、成本 210–240。之後我曾停損出場，再以較低價格買回；目前部位約占總部位 1 成，成本約 155 元。<b>原規則的底單只認四項公司層證偽出場，而這段期間四項證偽都沒有成立，所以這次停損與買回不在原規則之內。</b>這是規則與實際行為的差異，照實記錄，留待重新檢討時處理。混合 EPS 讀數沿用（2026 研調 9.28 ＋ 2027 研調 21.43）÷ 2 ＝ 15.36 元，現價對應 9.48 倍；兩個研調數字未隨本次更新，<b>不觸發任何動作</b>。</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:20px">
+      <h3>季線條件：10-13 跌破後未收復<span class="badge b-wait">2026-12-09</span></h3>
+      <p class="h3sub">現價 145.50 · 季線 196.76 · 十日線 148.70 · 月線 148.80 · 52 週高 288.00</p>
       <dl class="dl price-levels">
-        <dt>季線條件帶</dt><dd>234.96–246.71</dd>
-        <dt>現價</dt><dd>241.50</dd>
-        <dt>十日線</dt><dd>235.70</dd>
-        <dt>月線</dt><dd>243.75</dd>
+        <dt>季線條件帶</dt><dd>196.76–206.60</dd>
+        <dt>現價</dt><dd>145.50</dd>
+        <dt>十日線</dt><dd>148.70</dd>
+        <dt>月線</dt><dd>148.80</dd>
         <dt>52 週高</dt><dd>288.00</dd>
       </dl>
-      <p style="font-size:13.5px;color:var(--ink-2);margin:14px 0 0;line-height:1.75"><b>09-24 收盤 241.50 元在季線上方 2.78%，落在 234.96&ndash;246.71 的季線帶內。</b>09-18 起連續 5 個交易日，季線帶內、市場寬度閘門通過、四項基本面證偽均未成立，三項條件同時成立。</p>
-      <p style="font-size:13.5px;color:var(--ink-2);margin:14px 0 0;line-height:1.75"><b>09-08～09-24 時間序列：</b>09-08 帶內；09-09 帶外（上）；09-10 帶內；09-11、09-14、09-15 跌破季線；09-16 回到帶內；09-17 再度跌破；09-18、09-21、09-22、09-23、09-24 均在帶內。09-21 首次收盤站上十日線，十日線回測條件從「需先站回線上」變為可觀察；09-24 尚低於月線 0.92%，月線回測條件未成立。</p>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:14px 0 0;line-height:1.75"><b>12-09 收盤 145.50 元在季線下方 26.05%，季線條件不成立。</b>10-13 跌破季線後，到 12-09 共 39 個交易日都沒有收復季線。</p>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:14px 0 0;line-height:1.75"><b>09-24～12-09 時間序列：</b>09-24、09-29 在季線帶內，09-29 市場寬度閘門通過、四項證偽均未成立，三項條件同時成立；09-30～10-07 在帶外（上）；10-08 回到帶內但收盤跌破十日線；10-12 仍在帶內；<b>10-13 收盤 228.50 元（−5.38%）跌破季線</b>，當日 20 日新低家數 282 家，寬度閘門也擋下。之後股價一路走低，11-19 跌停，11-23 盤中觸及 115.00 元的 52 週低點。</p>
     </div>
 
     <div class="panel" style="margin-bottom:20px">
       <h3>加碼條件</h3>
-      <p class="h3sub">機動倉上限 8 成 &middot; 每次觸發加 2 成 &middot; 目前 0 成</p>
+      <p class="h3sub">機動倉上限 8 成 · 每次觸發加 2 成 · 09-24 版原規則，時間窗已到期</p>
       <figure class="tw"><table>
         <thead><tr><th scope="col">觸發</th><th scope="col">價位</th><th scope="col">現況</th><th scope="col">說明</th></tr></thead>
         <tbody>
-          <tr class="emph"><td data-label="觸發">回測季線<span class="badge b-live">條件成立</span></td><td data-label="價位">234.96&ndash;246.71</td><td data-label="現況">帶內（+2.78%）</td><td data-label="說明" class="wc">收盤落在季線上方 5% 以內即成立；跌破季線時條件不成立，收復季線後重新成立（2026-09-24 裁定）。09-16 三項條件成立一日、09-17 再跌破；09-18 收復後連續 5 個交易日三項條件同時成立。</td></tr>
-          <tr><td data-label="觸發">回測十日線不破</td><td data-label="價位">235.70</td><td data-label="現況">可觀察</td><td data-label="說明" class="wc">09-21 首次收復十日線；09-24 收盤在其上 2.46%，尚未形成一次完整回測。</td></tr>
-          <tr><td data-label="觸發">回測月線不破</td><td data-label="價位">243.75</td><td data-label="現況">未成立</td><td data-label="說明" class="wc">09-24 收盤仍在月線下 0.92%，尚未先站回線上。</td></tr>
-          <tr><td data-label="觸發">突破 288 後回測不破</td><td data-label="價位">288.00</td><td data-label="現況">19.25% 之遙</td><td data-label="說明" class="wc">52 週高，亦為 8/31 長黑當日高點；尚未突破，條件未成立。</td></tr>
+          <tr><td data-label="觸發">回測季線<span class="badge b-wait">未成立</span></td><td data-label="價位">196.76–206.60</td><td data-label="現況">季線下 26.05%</td><td data-label="說明" class="wc">收盤落在季線上方 5% 以內即成立；跌破季線時條件不成立，收復季線後重新成立（2026-09-24 裁定）。09-29 最後一次成立；10-13 跌破季線後至 12-09 未收復。</td></tr>
+          <tr><td data-label="觸發">回測十日線不破</td><td data-label="價位">148.70</td><td data-label="現況">未成立</td><td data-label="說明" class="wc">10-13 之後曾於 10-28、11-11、11-30～12-04、12-08 收盤站上十日線，但 12-07、12-09 又跌破，沒有形成一次完整回測。原規則未寫明股價在季線下方時，十日線回測是否計入，留待重新檢討。</td></tr>
+          <tr><td data-label="觸發">回測月線不破</td><td data-label="價位">148.80</td><td data-label="現況">未成立</td><td data-label="說明" class="wc">12-01、12-03、12-04 收盤站上月線，12-07 起再度跌破；12-09 在月線下 2.22%。</td></tr>
+          <tr><td data-label="觸發">突破 288 後回測不破</td><td data-label="價位">288.00</td><td data-label="現況">97.94% 之遙</td><td data-label="說明" class="wc">52 週高，亦為 8/31 長黑當日高點；尚未突破，條件未成立。</td></tr>
         </tbody>
       </table></figure>
       <div class="note" style="margin-top:18px">
@@ -315,29 +384,30 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
 
     <div class="panel" style="margin-bottom:20px">
       <h3>減碼條件</h3>
-      <p class="h3sub">百分比為佔總部位 &middot; 同一波下跌中各條件只觸發一次</p>
+      <p class="h3sub">百分比為佔總部位 · 同一波下跌中各條件只觸發一次</p>
       <figure class="tw"><table>
         <thead><tr><th scope="col">觸發</th><th scope="col">減碼</th><th scope="col">重設條件</th><th scope="col">說明</th></tr></thead>
         <tbody>
-          <tr><td data-label="觸發">長黑續弱</td><td data-label="減碼">&minus;30%</td><td data-label="重設條件">回升站上十日線</td><td data-label="說明" class="wc">趨勢上漲後出現單日跌逾 4% 之長黑，且隔日跌破前三日低點，<b>或</b>第三日仍未越過長黑當日高點。</td></tr>
-          <tr><td data-label="觸發">跌破十日線</td><td data-label="減碼">&minus;40%</td><td data-label="重設條件">收復十日線</td><td data-label="說明" class="wc">收盤跌破 10 日均線。</td></tr>
-          <tr><td data-label="觸發">跌破季線</td><td data-label="減碼">&minus;10%</td><td data-label="重設條件">收復季線</td><td data-label="說明" class="wc">收盤跌破 60 日均線，機動倉出清，<b>只留底單</b>。</td></tr>
-          <tr class="emph"><td data-label="觸發">合計</td><td data-label="減碼">&minus;80%</td><td data-label="重設條件">&mdash;</td><td data-label="說明" class="wc">恰為機動倉全部；三條全觸發後剩下的 2 成即底單。</td></tr>
+          <tr><td data-label="觸發">長黑續弱</td><td data-label="減碼">−30%</td><td data-label="重設條件">回升站上十日線</td><td data-label="說明" class="wc">趨勢上漲後出現單日跌逾 4% 之長黑，且隔日跌破前三日低點，<b>或</b>第三日仍未越過長黑當日高點。</td></tr>
+          <tr><td data-label="觸發">跌破十日線</td><td data-label="減碼">−40%</td><td data-label="重設條件">收復十日線</td><td data-label="說明" class="wc">收盤跌破 10 日均線。</td></tr>
+          <tr><td data-label="觸發">跌破季線</td><td data-label="減碼">−10%</td><td data-label="重設條件">收復季線</td><td data-label="說明" class="wc">收盤跌破 60 日均線，機動倉出清，<b>只留底單</b>。</td></tr>
+          <tr class="emph"><td data-label="觸發">合計</td><td data-label="減碼">−80%</td><td data-label="重設條件">—</td><td data-label="說明" class="wc">恰為機動倉全部；三條全觸發後剩下的 2 成即底單。</td></tr>
         </tbody>
       </table></figure>
-      <p style="font-size:13px;color:var(--ink-3);margin:14px 0 0;line-height:1.7">回測：2026-08-24（&minus;10.00%）與 08-31（&minus;4.95%）兩根長黑均符合長黑續弱條件；依「同一波只算一次」，合計 &minus;70% 已執行，與 09-07 紀錄的機動倉為 0 一致。<b>09-11 單日 &minus;4.10%，隔日跌破前三日低點，形式上符合「長黑續弱」；但十日線自 08-31 起至 09-18 未收復，依規則不重複計算。</b>09-11 收盤亦跌破季線，09-17 再度跌破；機動倉 0 成，減碼條件無倉可減。<b>09-21 首次收盤站上十日線</b>，「長黑續弱」與「跌破十日線」兩條重設條件成立。</p>
+      <p style="font-size:13px;color:var(--ink-3);margin:14px 0 0;line-height:1.7">回測：2026-08-24（−10.00%）與 08-31（−4.95%）兩根長黑均符合長黑續弱條件；依「同一波只算一次」，合計 −70% 已執行，與 09-07 紀錄的機動倉為 0 一致。<b>09-11 單日 −4.10%，隔日跌破前三日低點，形式上符合「長黑續弱」；但十日線自 08-31 起至 09-18 未收復，依規則不重複計算。</b>09-11 收盤亦跌破季線，09-17 再度跌破；機動倉 0 成，減碼條件無倉可減。<b>09-21 首次收盤站上十日線</b>，「長黑續弱」與「跌破十日線」兩條重設條件成立。</p>
+      <p style="font-size:13px;color:var(--ink-3);margin:10px 0 0;line-height:1.7"><b>09-24 → 12-09 回測：</b>這段期間機動倉為 0 成。10-08 收盤 244.50 元跌破十日線 248.40 元；10-13 收盤跌破季線；之後出現 10-15（−8.19%）、11-03（−9.20%）、11-16（−9.75%）、11-19（−10.00%）等多根長黑。依原規則，這些減碼條件都無倉可減，底單也不因價格出場。</p>
     </div>
 
     <div class="panel" style="margin-bottom:20px">
       <h3>底單出場：只認公司層的四項證偽</h3>
-      <p class="h3sub">2 成 &middot; 不隨價格波動出場 &middot; 任一成立即全數了結</p>
+      <p class="h3sub">2 成 · 不隨價格波動出場 · 任一成立即全數了結</p>
       <figure class="tw"><table>
-        <thead><tr><th scope="col">證偽項目</th><th scope="col">查核時點</th><th scope="col">成立條件</th></tr></thead>
+        <thead><tr><th scope="col">證偽項目</th><th scope="col">查核時點</th><th scope="col">成立條件</th><th scope="col">12-09 讀數</th></tr></thead>
         <tbody>
-          <tr><td data-label="證偽項目">月營收動能中斷</td><td data-label="查核時點">每月 10 日前</td><td data-label="成立條件" class="wc">單月低於 3.5 億元，或連續兩個月月減</td></tr>
-          <tr><td data-label="證偽項目">Meta &plusmn;400VDC 遞延</td><td data-label="查核時點">2026 年 11 月</td><td data-label="成立條件" class="wc">首批出貨遞延至 2027 年</td></tr>
-          <tr><td data-label="證偽項目">毛利率結構未升級</td><td data-label="查核時點">2026 年 11 月</td><td data-label="成立條件" class="wc">Q3 合併毛利率跌回 20% 以下</td></tr>
-          <tr><td data-label="證偽項目">12KW 未如期出貨</td><td data-label="查核時點">2026Q4</td><td data-label="成立條件" class="wc">Q4 未見 Vera Rubin 12KW 出貨</td></tr>
+          <tr><td data-label="證偽項目">月營收動能中斷</td><td data-label="查核時點">每月 10 日前</td><td data-label="成立條件" class="wc">單月低於 3.5 億元，或連續兩個月月減</td><td data-label="12-09 讀數" class="wc"><b>未成立</b>：9 月 4.25 億（月減 14.19%）、10 月 5.40 億（月增 27.16%）、11 月 5.52 億（月增 2.25%）</td></tr>
+          <tr><td data-label="證偽項目">Meta ±400VDC 遞延</td><td data-label="查核時點">2026 年 11 月</td><td data-label="成立條件" class="wc">首批出貨遞延至 2027 年</td><td data-label="12-09 讀數" class="wc"><b>無法查證</b>：11-24 法說會的媒體報導未提及出貨進度</td></tr>
+          <tr><td data-label="證偽項目">毛利率結構未升級</td><td data-label="查核時點">2026 年 11 月</td><td data-label="成立條件" class="wc">Q3 合併毛利率跌回 20% 以下</td><td data-label="12-09 讀數" class="wc"><b>未成立</b>：Q3 合併毛利率 22.96%</td></tr>
+          <tr><td data-label="證偽項目">12KW 未如期出貨</td><td data-label="查核時點">2026Q4</td><td data-label="成立條件" class="wc">Q4 未見 Vera Rubin 12KW 出貨</td><td data-label="12-09 讀數" class="wc"><b>待查</b>：Q4 尚未結束；法說會報導未提及</td></tr>
         </tbody>
       </table></figure>
       <p style="font-size:13.5px;color:var(--ink-2);margin:14px 0 0;line-height:1.75"><b>刻意排除的三項。</b>匯率、法人籌碼、可轉債與私募——這三項在追蹤清單上也有否定訊號，但它們是波動與稀釋，不是「這家公司的成長論點被推翻」。把它們算進證偽，底單會被每月的匯率與每日的籌碼變化反覆趕出場。</p>
@@ -359,25 +429,27 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
       </div>
 
       <div class="panel">
-        <h3>到 2026 年 11 月的三個查核點</h3>
+        <h3>到 2026 年 11 月的三個查核點（已到期）</h3>
         <p class="h3sub">時間窗結束後整套規則重新檢討，不自動延長</p>
         <ul class="tl">
           <li><span class="when">2026-09-07<span class="badge b-live">歷史紀錄</span></span>
             <p><b>8 月月營收 4.951 億元</b>（月增 +10.16%、年增 +125.86%）。<b>通過門檻</b>——≥ 4.5 億且維持月增，論點成立、加碼凍結維持解除；證偽條件未觸發，底單續抱。</p></li>
-          <li><span class="when">2026-10-10 前<span class="badge b-wait">下一個</span></span>
-            <p><b>9 月月營收</b>，同一組門檻。底單證偽規則為「每月 10 日前」查核，故逐月皆為查核點。</p></li>
-          <li><span class="when">2026-11-10 前</span>
-            <p><b>10 月月營收</b>，同一組門檻。此時應已能看出 &plusmn;400VDC 是否開始貢獻。</p></li>
-          <li><span class="when">2026 年 11 月</span>
-            <p><b>Meta &plusmn;400VDC 首批出貨確認 ＋ Q3 財報毛利率。</b>時間窗終點，兩項同時揭曉。</p></li>
+          <li><span class="when">2026-10-07<span class="badge b-live">已揭曉</span></span>
+            <p><b>9 月月營收 4.25 億元</b>（月減 14.19%、年增 176.30%）。高於 3.5 億，但沒有維持月增，「≥ 4.5 億且維持月增」的成立訊號沒有實現；證偽條件（低於 3.5 億或連兩月月減）也沒有成立。</p></li>
+          <li><span class="when">2026-11-05<span class="badge b-live">已揭曉</span></span>
+            <p><b>10 月月營收 5.40 億元</b>（月增 27.16%、年增 106.71%），創單月新高，通過門檻。</p></li>
+          <li><span class="when">2026-11-10<span class="badge b-live">已揭曉</span></span>
+            <p><b>Q3 財報：毛利率 22.96%</b>，高於證偽門檻 20%，但未達追蹤清單「24% 以上」的成立訊號；營益率 15.15%、單季 EPS 2.54 元。<b>Meta ±400VDC 首批出貨</b>：11-24 法說會的媒體報導未提及，無法查證。</p></li>
+          <li><span class="when">2026-12-07<span class="badge b-wait">時間窗外</span></span>
+            <p><b>11 月月營收 5.52 億元</b>（月增 2.25%、年增 97.74%），再創單月新高。時間窗已過，整套規則待重新檢討。</p></li>
         </ul>
       </div>
     </div>
 
-    <div class="panel" style="margin-bottom:20px">
+    <div class="panel panel-gap breadth-panel">
       <h3>市場寬度閘門：逐日讀數</h3>
       <p class="h3sub">上市＋上櫃普通股 · 20／60 日新低家數 · 任一超過 200 家時擋下 · 合計欄僅供參考</p>
-      <figure class="tw"><table>
+      <figure class="tw breadth-table"><table>
         <thead><tr><th scope="col">日期</th><th scope="col">20 日新低</th><th scope="col">60 日新低</th><th scope="col">兩者合計</th><th scope="col">逐日結果</th></tr></thead>
         <tbody>
           <tr><td data-label="日期">09-08</td><td data-label="20 日新低">336</td><td data-label="60 日新低">124</td><td data-label="兩者合計">460</td><td data-label="逐日結果" class="neg">擋下</td></tr>
@@ -393,14 +465,30 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
           <tr><td data-label="日期">09-22</td><td data-label="20 日新低">108</td><td data-label="60 日新低">67</td><td data-label="兩者合計">175</td><td data-label="逐日結果" class="pos">通過</td></tr>
           <tr><td data-label="日期">09-23</td><td data-label="20 日新低">112</td><td data-label="60 日新低">60</td><td data-label="兩者合計">172</td><td data-label="逐日結果" class="pos">通過</td></tr>
           <tr><td data-label="日期">09-24</td><td data-label="20 日新低">124</td><td data-label="60 日新低">64</td><td data-label="兩者合計">188</td><td data-label="逐日結果" class="pos">通過</td></tr>
+          <tr><td data-label="日期">09-29</td><td data-label="20 日新低">189</td><td data-label="60 日新低">92</td><td data-label="兩者合計">281</td><td data-label="逐日結果" class="pos">通過</td></tr>
+          <tr><td data-label="日期">09-30</td><td data-label="20 日新低">59</td><td data-label="60 日新低">30</td><td data-label="兩者合計">89</td><td data-label="逐日結果" class="pos">通過</td></tr>
+          <tr><td data-label="日期">10-08</td><td data-label="20 日新低">130</td><td data-label="60 日新低">62</td><td data-label="兩者合計">192</td><td data-label="逐日結果" class="pos">通過</td></tr>
+          <tr><td data-label="日期">10-13</td><td data-label="20 日新低">282</td><td data-label="60 日新低">118</td><td data-label="兩者合計">400</td><td data-label="逐日結果" class="neg">擋下</td></tr>
+          <tr><td data-label="日期">11-20</td><td data-label="20 日新低">1,714</td><td data-label="60 日新低">1,557</td><td data-label="兩者合計">3,271</td><td data-label="逐日結果" class="neg">擋下</td></tr>
+          <tr><td data-label="日期">11-26</td><td data-label="20 日新低">62</td><td data-label="60 日新低">54</td><td data-label="兩者合計">116</td><td data-label="逐日結果" class="pos">通過</td></tr>
+          <tr><td data-label="日期">11-27</td><td data-label="20 日新低">94</td><td data-label="60 日新低">76</td><td data-label="兩者合計">170</td><td data-label="逐日結果" class="pos">通過</td></tr>
+          <tr><td data-label="日期">11-30</td><td data-label="20 日新低">40</td><td data-label="60 日新低">39</td><td data-label="兩者合計">79</td><td data-label="逐日結果" class="pos">通過</td></tr>
+          <tr><td data-label="日期">12-01</td><td data-label="20 日新低">43</td><td data-label="60 日新低">38</td><td data-label="兩者合計">81</td><td data-label="逐日結果" class="pos">通過</td></tr>
+          <tr><td data-label="日期">12-02</td><td data-label="20 日新低">75</td><td data-label="60 日新低">68</td><td data-label="兩者合計">143</td><td data-label="逐日結果" class="pos">通過</td></tr>
+          <tr><td data-label="日期">12-03</td><td data-label="20 日新低">22</td><td data-label="60 日新低">20</td><td data-label="兩者合計">42</td><td data-label="逐日結果" class="pos">通過</td></tr>
+          <tr><td data-label="日期">12-04</td><td data-label="20 日新低">44</td><td data-label="60 日新低">40</td><td data-label="兩者合計">84</td><td data-label="逐日結果" class="pos">通過</td></tr>
+          <tr><td data-label="日期">12-07</td><td data-label="20 日新低">170</td><td data-label="60 日新低">158</td><td data-label="兩者合計">328</td><td data-label="逐日結果" class="pos">通過</td></tr>
+          <tr><td data-label="日期">12-08</td><td data-label="20 日新低">46</td><td data-label="60 日新低">43</td><td data-label="兩者合計">89</td><td data-label="逐日結果" class="pos">通過</td></tr>
+          <tr><td data-label="日期">12-09</td><td data-label="20 日新低">77</td><td data-label="60 日新低">71</td><td data-label="兩者合計">148</td><td data-label="逐日結果" class="pos">通過</td></tr>
         </tbody>
       </table></figure>
-      <p style="font-size:13px;color:var(--ink-2);margin:14px 0 0;line-height:1.7">09-08、09-10 雖在季線帶內，市場寬度閘門均擋下。09-16 起 20 日與 60 日新低家數各自都未超過 200，閘門通過；09-16 當日價格也在季線帶內，但隔日即跌破季線。</p>
+      <p class="compact-copy">09-08、09-10 雖在季線帶內，市場寬度閘門均擋下。09-16 起 20 日與 60 日新低家數各自都未超過 200，閘門通過；09-16 當日價格也在季線帶內，但隔日即跌破季線。<br>09-24 之後只列關鍵日與最近 10 個交易日。10-13 與 11-20 擋下；11-20 的 20 日新低達 1,714 家，是本頁紀錄以來最高。12-09 兩項都在 200 以下，閘門通過，但季線條件不成立，所以加碼條件仍不成立。09-24 以後的讀數由同一工具重算；重算 09-24 得 123／63 家，比原列 124／64 各少 1 家，差異來自資料快取更新。</p>
     </div>
 
-    <div class="note warn">
+    <div class="note warn verdict-addendum">
       <b>2026-09-24 補訂的兩條規則：</b>（a）跌破季線後再收復，季線條件帶重新成立，與減碼表「收復季線」的重設標準一致。（b）寬度閘門的 20 日與 60 日新低家數各自和 200 比，不相加。<br>
-      依補訂後規則回看：09-16 三項條件成立一日（隔日跌破季線），09-18 起連續成立。
+      依補訂後規則回看：09-16 三項條件成立一日（隔日跌破季線），09-18 起連續成立。<br>
+      <b>2026-12-09 回測結論：</b>依 09-24 版規則，09-24 → 12-09 沒有任何加碼條件在通過兩道閘門後成立；減碼條件無倉可減；四項證偽有兩項未成立、兩項無法查證或待查，底單依規則應續抱。實際上我曾停損後低價買回，與規則不一致。規則時間窗已到期，待重新檢討。
     </div>
   </section>
 
@@ -460,154 +548,34 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
     <p class="sec-note">月營收與財報數字來自公開資訊觀測站與櫃買中心；財測來自訂閱制研調機構，以不具名方式呈現。</p>
 
     <div class="panel" style="margin-bottom:20px">
-      <h3>最新月營收　2026 年 8 月</h3>
-      <p class="h3sub">mops · 資料集更新至 2026-09-24 · 9 月營收於 10/10 前公布</p>
+      <h3>最新月營收　2026 年 11 月</h3>
+      <p class="h3sub">mops · 資料集更新至 2026-12-09 · 12 月營收於 2027-01-10 前公布</p>
       <div class="grid3" style="margin-bottom:24px">
         <div>
           <div style="font-size:11.5px;color:var(--ink-3);margin-bottom:4px">單月營收</div>
-          <div class="mono" style="font-size:32px;font-weight:600;line-height:1.1">4.95<small style="font-size:15px;color:var(--ink-3);font-weight:400">&nbsp;億元</small></div>
-          <div class="mono pos" style="font-size:13px;margin-top:4px;font-weight:600">年增 +125.86%　月增 +10.16%</div>
+          <div class="mono" style="font-size:32px;font-weight:600;line-height:1.1">5.52<small style="font-size:15px;color:var(--ink-3);font-weight:400">&nbsp;億元</small></div>
+          <div class="mono pos" style="font-size:13px;margin-top:4px;font-weight:600">年增 +97.74%　月增 +2.25%</div>
         </div>
         <div>
-          <div style="font-size:11.5px;color:var(--ink-3);margin-bottom:4px">今年累計（1–8 月）</div>
-          <div class="mono" style="font-size:32px;font-weight:600;line-height:1.1">28.49<small style="font-size:15px;color:var(--ink-3);font-weight:400">&nbsp;億元</small></div>
-          <div class="mono pos" style="font-size:13px;margin-top:4px;font-weight:600">累計年增 +88.36%</div>
+          <div style="font-size:11.5px;color:var(--ink-3);margin-bottom:4px">今年累計（1–11 月）</div>
+          <div class="mono" style="font-size:32px;font-weight:600;line-height:1.1">43.67<small style="font-size:15px;color:var(--ink-3);font-weight:400">&nbsp;億元</small></div>
+          <div class="mono pos" style="font-size:13px;margin-top:4px;font-weight:600">累計年增 +97.85%</div>
         </div>
         <div>
           <div style="font-size:11.5px;color:var(--ink-3);margin-bottom:4px">單月營收排名</div>
           <div class="mono" style="font-size:32px;font-weight:600;line-height:1.1">第 1<small style="font-size:15px;color:var(--ink-3);font-weight:400">&nbsp;／ 31 個月</small></div>
-          <div class="mono" style="font-size:13px;margin-top:4px;color:var(--ink-3)">2024-02 以來最高，前高 4.49 億（2026-07）</div>
+          <div class="mono" style="font-size:13px;margin-top:4px;color:var(--ink-3)">2024-05 以來最高，前高 5.40 億（2026-10）</div>
         </div>
       </div>
 
-      <h3 style="margin-top:8px">月營收與年增率　2025-01 → 2026-08</h3>
+      <h3 style="margin-top:8px">月營收與年增率　2025-04 → 2026-11</h3>
       <p class="h3sub">上柱：單月營收（百萬元）　下柱：年增率（%）</p>
       <div class="legend">
         <span><i class="swatch sq" style="background:var(--s2)"></i>單月營收</span>
         <span><i class="swatch sq" style="background:var(--up)"></i>年增率為正</span>
         <span><i class="swatch sq" style="background:var(--down)"></i>年增率為負</span>
       </div>
-      <figure class="chart" id="c-rev">
-<svg style="display:block;width:100%;height:auto" viewBox="0 0 760 328" role="img" aria-label="新盛力 2025 年 1 月至 2026 年 8 月單月營收與年增率" xmlns="http://www.w3.org/2000/svg">
-<line x1="52" x2="746" y1="182" y2="182" stroke="#e4e9ed" stroke-width="1">
-</line>
-<text x="43" y="186" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">0</text>
-<line x1="52" x2="746" y1="148.4" y2="148.4" stroke="#e4e9ed" stroke-width="1">
-</line>
-<text x="43" y="152.4" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">100</text>
-<line x1="52" x2="746" y1="114.8" y2="114.8" stroke="#e4e9ed" stroke-width="1">
-</line>
-<text x="43" y="118.8" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">200</text>
-<line x1="52" x2="746" y1="81.2" y2="81.2" stroke="#e4e9ed" stroke-width="1">
-</line>
-<text x="43" y="85.2" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">300</text>
-<line x1="52" x2="746" y1="47.599999999999994" y2="47.599999999999994" stroke="#e4e9ed" stroke-width="1">
-</line>
-<text x="43" y="51.599999999999994" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">400</text>
-<line x1="52" x2="746" y1="14" y2="14" stroke="#e4e9ed" stroke-width="1">
-</line>
-<text x="43" y="18" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">500</text>
-<text x="43" y="11" text-anchor="end" font-size="10" fill="#78838e" font-family="monospace">百萬元</text>
-<line x1="52" x2="746" y1="216" y2="216" stroke="#e4e9ed" stroke-width="1">
-</line>
-<text x="43" y="220" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">+200%</text>
-<line x1="52" x2="746" y1="259" y2="259" stroke="#c3ccd4" stroke-width="1">
-</line>
-<text x="43" y="263" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">0%</text>
-<line x1="52" x2="746" y1="302" y2="302" stroke="#e4e9ed" stroke-width="1">
-</line>
-<text x="43" y="306" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">-200%</text>
-<text x="43" y="213" text-anchor="end" font-size="10" fill="#78838e" font-family="monospace">年增率</text>
-<rect x="58.59299999999999" y="113.5232" width="21.514000000000003" height="68.4768" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="58.59299999999999" y="259" width="21.514000000000003" height="3.6657500000000027" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<text x="69.35" y="320" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">25/01</text>
-<rect x="93.293" y="99.7808" width="21.514" height="82.22" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="93.293" y="238.3256" width="21.514000000000003" height="20.67439999999999" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="127.993" y="112.11200000000001" width="21.514000000000003" height="69.88799999999999" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="127.993" y="251.6513" width="21.514000000000003" height="7.348700000000008" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="162.693" y="130.424" width="21.514000000000003" height="51.57599999999999" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="162.693" y="259" width="21.514000000000003" height="4.6913000000000125" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<text x="173.45000000000002" y="320" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">25/04</text>
-<rect x="197.393" y="131.8352" width="21.514000000000003" height="50.164800000000014" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="197.393" y="259" width="21.514000000000003" height="2" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="232.093" y="127.9376" width="21.514000000000003" height="54.0624" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="232.093" y="258.62805" width="21.514000000000003" height="2" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="266.79300000000006" y="123.8048" width="21.514000000000003" height="58.1952" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="266.79300000000006" y="259" width="21.514000000000003" height="4.590250000000026" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<text x="277.55000000000007" y="320" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">25/07</text>
-<rect x="301.49300000000005" y="108.34880000000001" width="21.514000000000003" height="73.65119999999999" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="301.49300000000005" y="250.86225" width="21.514000000000003" height="8.137750000000011" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="336.19300000000004" y="130.32319999999999" width="21.514000000000003" height="51.676800000000014" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="336.19300000000004" y="259" width="21.514000000000003" height="2.094100000000026" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="370.89300000000003" y="94.2032" width="21.514000000000003" height="87.7968" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="370.89300000000003" y="245.69365" width="21.514000000000003" height="13.306350000000009" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<text x="381.65000000000003" y="320" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">25/10</text>
-<rect x="405.593" y="88.15520000000001" width="21.514000000000003" height="93.84479999999999" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="405.593" y="230.3749" width="21.514000000000003" height="28.625100000000003" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="440.29300000000006" y="99.88159999999999" width="21.514000000000003" height="82.11840000000001" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="440.29300000000006" y="239.02005" width="21.514000000000003" height="19.979950000000002" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="474.99300000000005" y="84.56" width="21.514000000000003" height="97.44" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="474.99300000000005" y="249.90765" width="21.514000000000003" height="9.09235000000001" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<text x="485.75000000000006" y="320" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">26/01</text>
-<rect x="509.69300000000004" y="108.65119999999999" width="21.514000000000003" height="73.34880000000001" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="509.69300000000004" y="259" width="21.514000000000003" height="2.3220000000000027" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="544.3930000000001" y="86.8784" width="21.514000000000003" height="95.1216" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="544.3930000000001" y="251.2342" width="21.514000000000003" height="7.765800000000013" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="579.0930000000001" y="80.2256" width="21.514000000000003" height="101.7744" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="579.0930000000001" y="238.0633" width="21.514000000000003" height="20.936700000000002" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<text x="589.85" y="320" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">26/04</text>
-<rect x="613.7930000000001" y="42.2576" width="21.514000000000003" height="139.7424" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="613.7930000000001" y="220.5924" width="21.514000000000003" height="38.4076" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="648.4930000000002" y="49.481600000000014" width="21.514000000000003" height="132.51839999999999" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="648.4930000000002" y="227.8078" width="21.514000000000003" height="31.192200000000014" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="683.1930000000001" y="31.001600000000025" width="21.514000000000003" height="150.99839999999998" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="683.1930000000001" y="224.70535" width="21.514000000000003" height="34.29464999999999" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<text x="693.95" y="320" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">26/07</text>
-<rect x="717.8930000000001" y="15.6464" width="21.514000000000003" height="166.3536" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<rect x="717.8930000000001" y="231.9401" width="21.514000000000003" height="27.0599" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1">
-</rect>
-<text x="728.6500000000001" y="320" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">26/08</text>
-</svg>
-</figure>
+      <figure class="chart" id="c-rev"><svg viewBox="0 0 760 348" role="img" aria-label="新盛力 2025 年 4 月至 2026 年 11 月單月營收與年增率" xmlns="http://www.w3.org/2000/svg"><line x1="52" x2="746" y1="196" y2="196" stroke="#e4e9ed" stroke-width="1"></line><text x="43" y="200" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">0</text><line x1="52" x2="746" y1="168" y2="168" stroke="#e4e9ed" stroke-width="1"></line><text x="43" y="172" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">100</text><line x1="52" x2="746" y1="140" y2="140" stroke="#e4e9ed" stroke-width="1"></line><text x="43" y="144" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">200</text><line x1="52" x2="746" y1="112" y2="112" stroke="#e4e9ed" stroke-width="1"></line><text x="43" y="116" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">300</text><line x1="52" x2="746" y1="84" y2="84" stroke="#e4e9ed" stroke-width="1"></line><text x="43" y="88" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">400</text><line x1="52" x2="746" y1="56" y2="56" stroke="#e4e9ed" stroke-width="1"></line><text x="43" y="60" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">500</text><line x1="52" x2="746" y1="28" y2="28" stroke="#e4e9ed" stroke-width="1"></line><text x="43" y="32" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">600</text><text x="43" y="14" text-anchor="end" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">百萬元</text><line x1="52" x2="746" y1="236" y2="236" stroke="#e4e9ed" stroke-width="1"></line><text x="43" y="240" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">+200%</text><line x1="52" x2="746" y1="279" y2="279" stroke="#c3ccd4" stroke-width="1"></line><text x="43" y="283" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">0%</text><line x1="52" x2="746" y1="322" y2="322" stroke="#e4e9ed" stroke-width="1"></line><text x="43" y="326" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">-200%</text><text x="43" y="222" text-anchor="end" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">年增率</text><rect x="58.59299999999999" y="153.01999999999998" width="21.514000000000003" height="42.98000000000002" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="58.59299999999999" y="279" width="21.514000000000003" height="4.6913000000000125" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><text x="69.35" y="340" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">25/04</text><rect x="93.293" y="154.196" width="21.514000000000003" height="41.804" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="93.293" y="279" width="21.514000000000003" height="2" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><rect x="127.993" y="150.948" width="21.514000000000003" height="45.05199999999999" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="127.993" y="278.62805" width="21.514000000000003" height="2" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="162.693" y="147.50400000000002" width="21.514000000000003" height="48.49599999999998" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="162.693" y="279" width="21.514000000000003" height="4.590250000000026" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><text x="173.45000000000002" y="340" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">25/07</text><rect x="197.393" y="134.62400000000002" width="21.514000000000003" height="61.375999999999976" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="197.393" y="270.86225" width="21.514000000000003" height="8.137749999999983" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="232.093" y="152.93599999999998" width="21.514000000000003" height="43.06400000000002" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="232.093" y="279" width="21.514000000000003" height="2.094100000000026" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><rect x="266.79300000000006" y="122.836" width="21.514000000000003" height="73.164" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="266.79300000000006" y="265.69365" width="21.514000000000003" height="13.306350000000009" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><text x="277.55000000000007" y="340" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">25/10</text><rect x="301.49300000000005" y="117.79599999999999" width="21.514000000000003" height="78.20400000000001" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="301.49300000000005" y="250.3749" width="21.514000000000003" height="28.625100000000003" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="336.19300000000004" y="127.568" width="21.514000000000003" height="68.432" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="336.19300000000004" y="259.02005" width="21.514000000000003" height="19.979949999999974" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="370.89300000000003" y="114.8" width="21.514000000000003" height="81.2" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="370.89300000000003" y="269.90765" width="21.514000000000003" height="9.09235000000001" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><text x="381.65000000000003" y="340" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">26/01</text><rect x="405.593" y="134.876" width="21.514000000000003" height="61.123999999999995" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="405.593" y="279" width="21.514000000000003" height="2.3220000000000027" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><rect x="440.29300000000006" y="116.73199999999999" width="21.514000000000003" height="79.26800000000001" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="440.29300000000006" y="271.2342" width="21.514000000000003" height="7.765800000000013" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="474.99300000000005" y="111.18800000000002" width="21.514000000000003" height="84.81199999999998" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="474.99300000000005" y="258.0633" width="21.514000000000003" height="20.936699999999973" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><text x="485.75000000000006" y="340" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">26/04</text><rect x="509.69300000000004" y="79.54800000000002" width="21.514000000000003" height="116.45199999999998" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="509.69300000000004" y="240.5924" width="21.514000000000003" height="38.4076" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="544.3930000000001" y="85.568" width="21.514000000000003" height="110.432" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="544.3930000000001" y="247.8078" width="21.514000000000003" height="31.192200000000014" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="579.0930000000001" y="70.168" width="21.514000000000003" height="125.832" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="579.0930000000001" y="244.70535" width="21.514000000000003" height="34.29464999999999" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><text x="589.85" y="340" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">26/07</text><rect x="613.7930000000001" y="57.371999999999986" width="21.514000000000003" height="138.62800000000001" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="613.7930000000001" y="251.9401" width="21.514000000000003" height="27.0599" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="648.4930000000002" y="77.05599999999998" width="21.514000000000003" height="118.94400000000002" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="648.4930000000002" y="241.0955" width="21.514000000000003" height="37.90450000000001" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="683.1930000000001" y="44.74399999999997" width="21.514000000000003" height="151.25600000000003" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="683.1930000000001" y="256.05735" width="21.514000000000003" height="22.942650000000015" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><text x="693.95" y="340" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">26/10</text><rect x="717.8930000000001" y="41.328" width="21.514000000000003" height="154.672" rx="3" fill="#c8790c" stroke="#fdfdfe" stroke-width="1"></rect><rect x="717.8930000000001" y="257.9859" width="21.514000000000003" height="21.014099999999985" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><text x="728.6500000000001" y="340" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">26/11</text></svg></figure>
     </div>
 
     <div class="grid2">
@@ -631,7 +599,7 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
       </div>
 
       <div class="panel">
-        <h3>逐季損益　2025Q1 → 2026Q2<span class="ev ev-f">財報公告</span></h3>
+        <h3>逐季損益　2025Q1 → 2026Q3<span class="ev ev-f">財報公告</span></h3>
         <p class="h3sub">營收欄已與公開資訊觀測站月營收加總逐季核對</p>
         <figure class="tw"><table>
           <thead><tr><th scope="col">期間</th><th scope="col">營收</th><th scope="col">毛利率</th><th scope="col">營益率</th><th scope="col">EPS</th></tr></thead>
@@ -644,66 +612,12 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
             <tr><td data-label="期間">2026Q1</td><td data-label="營收">7.91 億</td><td data-label="毛利率">22.08%</td><td data-label="營益率">12.41%</td><td data-label="EPS">1.48</td></tr>
             <tr><td data-label="期間">2026Q2</td><td data-label="營收">11.13 億</td><td data-label="毛利率">23.33%</td><td data-label="營益率">15.07%</td><td data-label="EPS">2.20</td></tr>
             <tr class="emph"><td data-label="期間">2026H1</td><td data-label="營收">19.05 億</td><td data-label="毛利率">22.81%</td><td data-label="營益率">13.96%</td><td data-label="EPS">3.69</td></tr>
+            <tr><td data-label="期間">2026Q3</td><td data-label="營收">13.69 億</td><td data-label="毛利率">22.96%</td><td data-label="營益率">15.15%</td><td data-label="EPS">2.54</td></tr>
+            <tr class="emph"><td data-label="期間">2026 前三季</td><td data-label="營收">32.74 億</td><td data-label="毛利率">22.87%</td><td data-label="營益率">14.46%</td><td data-label="EPS">6.23</td></tr>
           </tbody>
         </table></figure>
-        <p style="font-size:13.5px;color:var(--ink-2);margin:14px 0 0;line-height:1.75"><b>2025Q2 本業曾由盈轉虧、EPS −0.55 元</b>，公司歸因匯率。公司年報自述直、間接外銷約占營收淨額 99%<span class="ev ev-f">財報公告</span>；帳面銷售地區則為內銷 56.41%、外銷 43.59%，因出貨對象包含台系電源廠、形成間接外銷，與「經電源廠出貨」的通路描述一致。匯率因此仍是結構性風險。上半年 EPS 3.69 元已超過 2025 全年的 3.13 元；Q1 1.48 元加 Q2 2.20 元為 3.68 元，與半年報累計 3.69 元的差異來自各季加權股數與四捨五入。</p>
-        <figure class="chart" id="c-margin">
-<svg style="display:block;width:100%;height:auto" viewBox="0 0 560 200" role="img" aria-label="2025Q1 至 2026Q2 合併毛利率與營業利益率" xmlns="http://www.w3.org/2000/svg">
-<line x1="42" x2="508" y1="16" y2="16" stroke="#e4e9ed" stroke-width="1">
-</line>
-<text x="34" y="20" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">30</text>
-<line x1="42" x2="508" y1="61.14285714285714" y2="61.14285714285714" stroke="#e4e9ed" stroke-width="1">
-</line>
-<text x="34" y="65.14285714285714" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">20</text>
-<line x1="42" x2="508" y1="106.28571428571429" y2="106.28571428571429" stroke="#e4e9ed" stroke-width="1">
-</line>
-<text x="34" y="110.28571428571429" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">10</text>
-<line x1="42" x2="508" y1="151.42857142857144" y2="151.42857142857144" stroke="#c3ccd4" stroke-width="1">
-</line>
-<text x="34" y="155.42857142857144" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">0</text>
-<line x1="42" x2="508" y1="174" y2="174" stroke="#e4e9ed" stroke-width="1">
-</line>
-<text x="34" y="178" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">-5</text>
-<path d="M42.0 27.6 L135.2 110.4 L228.4 63.6 L321.6 32.8 L414.8 51.8 L508.0 46.1 " fill="none" stroke="#1b5e8f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-</path>
-<circle cx="42" cy="27.64685714285713" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2">
-</circle>
-<circle cx="135.2" cy="110.43885714285713" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2">
-</circle>
-<circle cx="228.4" cy="63.58057142857143" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2">
-</circle>
-<circle cx="321.6" cy="32.83828571428572" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2">
-</circle>
-<circle cx="414.8" cy="51.75314285714286" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2">
-</circle>
-<circle cx="508" cy="46.11028571428572" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2">
-</circle>
-<text x="517" y="50.11028571428572" font-size="11" fill="#1b5e8f" font-weight="600" font-family="monospace">23.33%</text>
-<path d="M42.0 81.0 L135.2 159.1 L228.4 124.3 L321.6 81.7 L414.8 95.4 L508.0 83.4 " fill="none" stroke="#c8790c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-</path>
-<circle cx="42" cy="80.96057142857143" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2">
-</circle>
-<circle cx="135.2" cy="159.10285714285715" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2">
-</circle>
-<circle cx="228.4" cy="124.29771428571428" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2">
-</circle>
-<circle cx="321.6" cy="81.68285714285715" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2">
-</circle>
-<circle cx="414.8" cy="95.40628571428572" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2">
-</circle>
-<circle cx="508" cy="83.39828571428572" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2">
-</circle>
-<text x="517" y="87.39828571428572" font-size="11" fill="#c8790c" font-weight="600" font-family="monospace">15.07%</text>
-<text x="135.2" y="176.10285714285715" text-anchor="middle" font-size="10" fill="#128a5e" font-family="monospace">−1.70% 匯率</text>
-<text x="42" y="192" text-anchor="middle" font-size="10.5" fill="#78838e" font-family="monospace">25Q1</text>
-<text x="135.2" y="192" text-anchor="middle" font-size="10.5" fill="#78838e" font-family="monospace">25Q2</text>
-<text x="228.4" y="192" text-anchor="middle" font-size="10.5" fill="#78838e" font-family="monospace">25Q3</text>
-<text x="321.6" y="192" text-anchor="middle" font-size="10.5" fill="#78838e" font-family="monospace">25Q4</text>
-<text x="414.8" y="192" text-anchor="middle" font-size="10.5" fill="#78838e" font-family="monospace">26Q1</text>
-<text x="508" y="192" text-anchor="middle" font-size="10.5" fill="#78838e" font-family="monospace">26Q2</text>
-<text x="34" y="14" text-anchor="end" font-size="10" fill="#78838e" font-family="monospace">%</text>
-</svg>
-</figure>
+        <p style="font-size:13.5px;color:var(--ink-2);margin:14px 0 0;line-height:1.75"><b>2025Q2 本業曾由盈轉虧、EPS −0.55 元</b>，公司歸因匯率。公司年報自述直、間接外銷約占營收淨額 99%<span class="ev ev-f">財報公告</span>；帳面銷售地區則為內銷 56.41%、外銷 43.59%，因出貨對象包含台系電源廠、形成間接外銷，與「經電源廠出貨」的通路描述一致。匯率因此仍是結構性風險。上半年 EPS 3.69 元已超過 2025 全年的 3.13 元；Q1 1.48 元加 Q2 2.20 元為 3.68 元，與半年報累計 3.69 元的差異來自各季加權股數與四捨五入。<b>2026Q3 營收 13.69 億、季增 23.0%，毛利率 22.96% 與 Q2 的 23.33% 大致持平；前三季 EPS 6.23 元。</b>Q3 數字取自公開資訊觀測站財報，前三季 EPS 引自法說會報導。</p>
+        <figure class="chart" id="c-margin"><svg viewBox="0 0 560 200" role="img" aria-label="2025Q1 至 2026Q3 合併毛利率與營業利益率" xmlns="http://www.w3.org/2000/svg"><line x1="42" x2="508" y1="16" y2="16" stroke="#e4e9ed" stroke-width="1"></line><text x="34" y="20" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">30</text><line x1="42" x2="508" y1="61.14285714285714" y2="61.14285714285714" stroke="#e4e9ed" stroke-width="1"></line><text x="34" y="65.14285714285714" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">20</text><line x1="42" x2="508" y1="106.28571428571429" y2="106.28571428571429" stroke="#e4e9ed" stroke-width="1"></line><text x="34" y="110.28571428571429" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">10</text><line x1="42" x2="508" y1="151.42857142857144" y2="151.42857142857144" stroke="#c3ccd4" stroke-width="1"></line><text x="34" y="155.42857142857144" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">0</text><line x1="42" x2="508" y1="174" y2="174" stroke="#e4e9ed" stroke-width="1"></line><text x="34" y="178" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">-5</text><path d="M42.0 27.6 L119.7 110.4 L197.3 63.6 L275.0 32.8 L352.7 51.8 L430.3 46.1 L508.0 47.8 " fill="none" stroke="#1b5e8f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="42" cy="27.64685714285713" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2"></circle><circle cx="119.66666666666667" cy="110.43885714285713" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2"></circle><circle cx="197.33333333333334" cy="63.58057142857143" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2"></circle><circle cx="275" cy="32.83828571428572" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2"></circle><circle cx="352.6666666666667" cy="51.75314285714286" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2"></circle><circle cx="430.3333333333333" cy="46.11028571428572" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2"></circle><circle cx="508" cy="47.78057142857142" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2"></circle><text x="517" y="51.78057142857142" font-size="11" fill="#1b5e8f" font-weight="600" font-family="IBM Plex Mono, monospace">22.96%</text><path d="M42.0 81.0 L119.7 159.1 L197.3 124.3 L275.0 81.7 L352.7 95.4 L430.3 83.4 L508.0 83.0 " fill="none" stroke="#c8790c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="42" cy="80.96057142857143" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2"></circle><circle cx="119.66666666666667" cy="159.10285714285715" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2"></circle><circle cx="197.33333333333334" cy="124.29771428571428" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2"></circle><circle cx="275" cy="81.68285714285715" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2"></circle><circle cx="352.6666666666667" cy="95.40628571428572" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2"></circle><circle cx="430.3333333333333" cy="83.39828571428572" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2"></circle><circle cx="508" cy="83.03714285714287" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2"></circle><text x="517" y="87.03714285714287" font-size="11" fill="#c8790c" font-weight="600" font-family="IBM Plex Mono, monospace">15.15%</text><text x="119.66666666666667" y="176.10285714285715" text-anchor="middle" font-size="10" fill="#128a5e" font-family="IBM Plex Mono, monospace">−1.70% 匯率</text><text x="42" y="192" text-anchor="middle" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">25Q1</text><text x="119.66666666666667" y="192" text-anchor="middle" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">25Q2</text><text x="197.33333333333334" y="192" text-anchor="middle" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">25Q3</text><text x="275" y="192" text-anchor="middle" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">25Q4</text><text x="352.6666666666667" y="192" text-anchor="middle" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">26Q1</text><text x="430.3333333333333" y="192" text-anchor="middle" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">26Q2</text><text x="508" y="192" text-anchor="middle" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">26Q3</text><text x="34" y="14" text-anchor="end" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">%</text></svg></figure>
         <div class="legend" style="margin-top:8px">
           <span><i class="swatch" style="background:var(--s1)"></i>合併毛利率</span>
           <span><i class="swatch" style="background:var(--s2)"></i>營業利益率</span>
@@ -808,59 +722,8 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
         <span><i class="swatch sq" style="background:var(--up)"></i>買超（＋）</span>
         <span><i class="swatch sq" style="background:var(--down)"></i>賣超（－）</span>
       </div>
-      <figure class="chart" id="c-inst">
-<svg style="display:block;width:100%;height:auto" viewBox="0 0 760 190" role="img" aria-label="外資近 30 個交易日單日買賣超" xmlns="http://www.w3.org/2000/svg">
-<line x1="56" x2="746" y1="12" y2="12" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="47" y="16" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">+3,000</text>
-<line x1="56" x2="746" y1="49.5" y2="49.5" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="47" y="53.5" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">+1,500</text>
-<line x1="56" x2="746" y1="87" y2="87" stroke="#c3ccd4" stroke-width="1"></line>
-<text x="47" y="91" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">0</text>
-<line x1="56" x2="746" y1="124.5" y2="124.5" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="47" y="128.5" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">-1,500</text>
-<line x1="56" x2="746" y1="162" y2="162" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="47" y="166" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">-3,000</text>
-<rect x="60.6" y="79.97" width="13.8" height="7.03" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect>
-<text x="67.5" y="181" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">08-14</text>
-<rect x="83.6" y="76.58" width="13.8" height="10.43" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="106.6" y="80.7" width="13.8" height="6.3" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="129.6" y="78.55" width="13.8" height="8.45" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="152.6" y="79.5" width="13.8" height="7.5" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="175.6" y="80.67" width="13.8" height="6.33" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect>
-<text x="182.5" y="181" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">08-21</text>
-<rect x="198.6" y="87" width="13.8" height="32.23" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="221.6" y="74.83" width="13.8" height="12.18" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="244.6" y="87" width="13.8" height="61.02" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="267.6" y="80.22" width="13.8" height="6.78" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="290.6" y="87" width="13.8" height="3.48" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<text x="297.5" y="181" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">08-28</text>
-<rect x="313.6" y="87" width="13.8" height="28.77" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="336.6" y="87" width="13.8" height="11.25" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="359.6" y="87" width="13.8" height="7.33" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="382.6" y="85.5" width="13.8" height="1.5" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="405.6" y="87" width="13.8" height="2.88" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<text x="412.5" y="181" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">09-04</text>
-<rect x="428.6" y="87" width="13.8" height="14.28" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="451.6" y="87" width="13.8" height="23.7" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="474.6" y="67.8" width="13.8" height="19.2" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="497.6" y="87" width="13.8" height="26.75" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="520.6" y="87" width="13.8" height="10.03" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<text x="527.5" y="181" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">09-11</text>
-<rect x="543.6" y="81.65" width="13.8" height="5.35" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="566.6" y="87" width="13.8" height="6.55" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="589.6" y="81.92" width="13.8" height="5.08" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="612.6" y="87" width="13.8" height="17.52" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="635.6" y="87" width="13.8" height="11.62" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<text x="642.5" y="181" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">09-18</text>
-<rect x="658.6" y="87" width="13.8" height="18.07" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="681.6" y="87" width="13.8" height="12.85" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="704.6" y="87" width="13.8" height="4.1" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect>
-<rect x="727.6" y="82.33" width="13.8" height="4.67" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect>
-<text x="734.5" y="181" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">09-24</text>
-<text x="47" y="11" text-anchor="end" font-size="10" fill="#78838e" font-family="monospace">張</text>
-</svg>
-</figure>
-      <p style="font-size:12px;color:var(--ink-3);margin:12px 0 0">同期投信買賣超 30 個交易日皆為 0 張，故未入圖。</p>
+      <figure class="chart" id="c-inst"><svg viewBox="0 0 760 200" role="img" aria-label="外資近 30 個交易日單日買賣超" xmlns="http://www.w3.org/2000/svg"><line x1="56" x2="746" y1="24" y2="24" stroke="#e4e9ed" stroke-width="1"></line><text x="47" y="28" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">+1,000</text><line x1="56" x2="746" y1="61" y2="61" stroke="#e4e9ed" stroke-width="1"></line><text x="47" y="65" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">+500</text><line x1="56" x2="746" y1="98" y2="98" stroke="#c3ccd4" stroke-width="1"></line><text x="47" y="102" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">0</text><line x1="56" x2="746" y1="135" y2="135" stroke="#e4e9ed" stroke-width="1"></line><text x="47" y="139" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">-500</text><line x1="56" x2="746" y1="172" y2="172" stroke="#e4e9ed" stroke-width="1"></line><text x="47" y="176" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">-1,000</text><rect x="60.6" y="98" width="13.799999999999999" height="16.945999999999998" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><text x="67.5" y="191" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">10-29</text><rect x="83.6" y="84.754" width="13.799999999999999" height="13.245999999999995" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="106.6" y="98" width="13.799999999999999" height="30.562000000000012" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><rect x="129.6" y="89.04599999999999" width="13.799999999999999" height="8.954000000000008" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="152.6" y="90.97" width="13.799999999999999" height="7.030000000000001" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="175.6" y="82.386" width="13.799999999999999" height="15.614000000000004" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><text x="182.5" y="191" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">11-05</text><rect x="198.6" y="87.862" width="13.799999999999999" height="10.138000000000005" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="221.6" y="98" width="13.799999999999999" height="1.5" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><rect x="244.6" y="98" width="13.799999999999999" height="1.5" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><rect x="267.6" y="85.864" width="13.799999999999999" height="12.135999999999996" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="290.6" y="86.012" width="13.799999999999999" height="11.988" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><text x="297.5" y="191" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">11-12</text><rect x="313.6" y="87.64" width="13.799999999999999" height="10.36" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="336.6" y="82.682" width="13.799999999999999" height="15.317999999999998" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="359.6" y="90.378" width="13.799999999999999" height="7.622" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="382.6" y="98" width="13.799999999999999" height="14.060000000000002" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><rect x="405.6" y="88.972" width="13.799999999999999" height="9.028000000000006" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><text x="412.5" y="191" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">11-19</text><rect x="428.6" y="91.266" width="13.799999999999999" height="6.733999999999995" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="451.6" y="84.236" width="13.799999999999999" height="13.763999999999996" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="474.6" y="95.55799999999999" width="13.799999999999999" height="2.4420000000000073" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="497.6" y="77.798" width="13.799999999999999" height="20.201999999999998" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="520.6" y="85.124" width="13.799999999999999" height="12.876000000000005" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><text x="527.5" y="191" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">11-26</text><rect x="543.6" y="98" width="13.799999999999999" height="21.385999999999996" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><rect x="566.6" y="85.716" width="13.799999999999999" height="12.284000000000006" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="589.6" y="88.528" width="13.799999999999999" height="9.471999999999994" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="612.6" y="98" width="13.799999999999999" height="15.909999999999997" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><rect x="635.6" y="98" width="13.799999999999999" height="8.213999999999999" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><text x="642.5" y="191" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">12-03</text><rect x="658.6" y="98" width="13.799999999999999" height="59.05200000000002" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><rect x="681.6" y="98" width="13.799999999999999" height="1.5" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><rect x="704.6" y="79.648" width="13.799999999999999" height="18.352000000000004" rx="2" fill="#d1382f" stroke="#fdfdfe" stroke-width="1"></rect><rect x="727.6" y="98" width="13.799999999999999" height="26.64" rx="2" fill="#128a5e" stroke="#fdfdfe" stroke-width="1"></rect><text x="734.5" y="191" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">12-09</text><text x="47" y="12" text-anchor="end" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">張</text></svg></figure>
+      <p style="font-size:12px;color:var(--ink-3);margin:12px 0 0">投信近 30 個交易日累計買超 332 張，未入圖；資料期間 2026-10-29 → 2026-12-09。</p>
     </div>
 
     <div class="grid2">
@@ -870,71 +733,71 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
         <figure class="tw"><table>
           <thead><tr><th scope="col">期間</th><th scope="col">外資</th><th scope="col">投信</th><th scope="col">自營商</th><th scope="col">合計</th></tr></thead>
           <tbody>
-            <tr><td data-label="期間">近 5 日</td><td data-label="外資" class="neg">-1,679</td><td data-label="投信">0</td><td data-label="自營商" class="pos">+61</td><td data-label="合計" class="neg">-1,618</td></tr>
-            <tr><td data-label="期間">近 10 日</td><td data-label="外資" class="neg">-2,626</td><td data-label="投信">0</td><td data-label="自營商" class="neg">-125</td><td data-label="合計" class="neg">-2,751</td></tr>
-            <tr><td data-label="期間">近 20 日</td><td data-label="外資" class="neg">-6,556</td><td data-label="投信">0</td><td data-label="自營商" class="neg">-344</td><td data-label="合計" class="neg">-6,900</td></tr>
-            <tr class="emph"><td data-label="期間">近 30 日</td><td data-label="外資" class="neg">-7,687</td><td data-label="投信">0</td><td data-label="自營商" class="neg">-173</td><td data-label="合計" class="neg">-7,861</td></tr>
+            <tr><td data-label="期間">近 5 日</td><td data-label="外資" class="neg">-1,030</td><td data-label="投信" class="neg">-13</td><td data-label="自營商" class="neg">-24</td><td data-label="合計" class="neg">-1,067</td></tr>
+            <tr><td data-label="期間">近 10 日</td><td data-label="外資" class="neg">-1,066</td><td data-label="投信" class="neg">-13</td><td data-label="自營商" class="pos">+66</td><td data-label="合計" class="neg">-1,012</td></tr>
+            <tr><td data-label="期間">近 20 日</td><td data-label="外資" class="pos">+60</td><td data-label="投信" class="pos">+332</td><td data-label="自營商" class="neg">-336</td><td data-label="合計" class="pos">+57</td></tr>
+            <tr class="emph"><td data-label="期間">近 30 日</td><td data-label="外資" class="pos">+296</td><td data-label="投信" class="pos">+332</td><td data-label="自營商" class="neg">-277</td><td data-label="合計" class="pos">+352</td></tr>
           </tbody>
         </table></figure>
-        <p style="font-size:13px;color:var(--ink-2);margin:14px 0 0;line-height:1.7"><b>近 5／10／20／30 日外資累計均為賣超</b>，30 日累計賣超 7,687 張；最大單日賣超仍為 08-26 的 2,441 張。09-24 單日轉為買超 187 張，尚未改變各期間累計均為負的狀態。</p>
+        <p style="font-size:13px;color:var(--ink-2);margin:14px 0 0;line-height:1.7"><b>外資近 30 日累計小幅買超 296 張，但近 5 日賣超 1,030 張</b>；30 日內最大單日賣超為 12-04 的 798 張。投信近 30 日累計買超 332 張，結束 09-24 時「投信 0 張」的狀態。</p>
       </div>
 
       <div class="panel">
         <h3>信用交易與外資持股</h3>
-        <p class="h3sub">信用交易 2026-09-23 · 外資持股 2026-09-24</p>
+        <p class="h3sub">信用交易 2026-12-08 · 外資持股 2026-12-08</p>
         <dl class="dl">
-          <dt>融資餘額</dt><dd>9,783 張</dd>
-          <dt>融資當日增減</dt><dd class="pos">+92 張</dd>
-          <dt>融資使用率</dt><dd>59.68%</dd>
-          <dt>融券餘額</dt><dd>134 張</dd>
-          <dt>券資比</dt><dd>1.37%</dd>
-          <dt>借券賣出餘額</dt><dd>3,937 張</dd>
-          <dt>外資及陸資持股</dt><dd>11,464,215 股</dd>
-          <dt>外資持股比率</dt><dd>17.48%</dd>
+          <dt>融資餘額</dt><dd>6,099 張</dd>
+          <dt>融資當日增減</dt><dd class="pos">+22 張</dd>
+          <dt>融資使用率</dt><dd>37.12%</dd>
+          <dt>融券餘額</dt><dd>30 張</dd>
+          <dt>券資比</dt><dd>0.49%</dd>
+          <dt>借券賣出餘額</dt><dd>4,331 張</dd>
+          <dt>外資及陸資持股</dt><dd>15,086,378 股</dd>
+          <dt>外資持股比率</dt><dd>23.01%</dd>
           <dt>外資可投資上限</dt><dd>100%</dd>
         </dl>
-        <p style="font-size:13px;color:var(--ink-2);margin:16px 0 0;line-height:1.7">09-23 融資餘額 9,783 張，較 09-07 的 10,005 張下降 2.22%；融資使用率 59.68%。融券餘額 134 張，券資比 1.37%；借券賣出餘額 3,937 張，較 09-07 的 3,017 張增加 30.5%。09-24 外資持股為 11,464,215 股、17.48%。追蹤清單的法人籌碼否定訊號中，<b>「外資持股跌破 18%」已成立；「融資餘額不降」未成立，因此整體訊號仍未觸發。</b></p>
+        <p style="font-size:13px;color:var(--ink-2);margin:16px 0 0;line-height:1.7">12-08 融資餘額 6,099 張，較 09-23 的 9,783 張下降 37.66%；融資使用率由 59.68% 降至 37.12%。融券餘額 30 張，券資比 0.49%；借券賣出餘額 4,331 張，較 09-23 的 3,937 張增加 10.0%。外資持股 15,086,378 股、23.01%，比 09-24 的 17.48% 高 5.53 個百分點。追蹤清單的法人籌碼否定訊號中，<b>「外資持股跌破 18%」已不成立，「融資餘額不降」也不成立，整體訊號未觸發。</b>12-09 信用交易於當晚才公布，本頁採 12-08。</p>
       </div>
     </div>
 
-    <div class="panel" style="margin-top:20px">
+    <div class="panel customer-concentration">
       <h3>股權與客戶集中：籌碼、接單兩端都集中</h3>
       <p class="h3sub">股權結構與二供風險放在一起看</p>
-      <div class="grid3">
+      <div class="grid3 concentration-grid">
         <div>
-          <div style="font-size:11.5px;color:var(--ink-3);margin-bottom:4px">董監事持股</div>
-          <div class="mono" style="font-size:30px;font-weight:600;line-height:1.1">3.48<small style="font-size:14px;color:var(--ink-3);font-weight:400">&nbsp;%</small></div>
-          <div class="mono" style="font-size:12.5px;margin-top:4px;color:var(--ink-3)">質押 0</div>
+          <div class="metric-label">董監事持股</div>
+          <div class="mono metric-value">3.48<small class="metric-unit">&nbsp;%</small></div>
+          <div class="mono metric-detail">質押 0</div>
         </div>
         <div>
-          <div style="font-size:11.5px;color:var(--ink-3);margin-bottom:4px">最大股東</div>
-          <div class="mono" style="font-size:30px;font-weight:600;line-height:1.1">4.88<small style="font-size:14px;color:var(--ink-3);font-weight:400">&nbsp;%</small></div>
-          <div style="font-size:12.5px;margin-top:4px;color:var(--ink-3)">晶采光電．無控股集團</div>
+          <div class="metric-label">最大股東</div>
+          <div class="mono metric-value">4.88<small class="metric-unit">&nbsp;%</small></div>
+          <div class="metric-detail">晶采光電．無控股集團</div>
         </div>
         <div>
-          <div style="font-size:11.5px;color:var(--ink-3);margin-bottom:4px">投信持股變動</div>
-          <div class="mono" style="font-size:30px;font-weight:600;line-height:1.1">0<small style="font-size:14px;color:var(--ink-3);font-weight:400">&nbsp;張／30 日</small></div>
-          <div style="font-size:12.5px;margin-top:4px;color:var(--ink-3)">無本土法人長線籌碼</div>
-        </div>
-      </div>
-      <div class="grid3" style="margin-top:20px">
-        <div>
-          <div style="font-size:11.5px;color:var(--ink-3);margin-bottom:4px">2025 第一大客戶 S1</div>
-          <div class="mono" style="font-size:30px;font-weight:600;line-height:1.1">55.12<small style="font-size:14px;color:var(--ink-3);font-weight:400">&nbsp;%</small></div>
-          <div style="font-size:12.5px;margin-top:4px;color:var(--ink-3)">年報未揭露公司名稱</div>
-        </div>
-        <div>
-          <div style="font-size:11.5px;color:var(--ink-3);margin-bottom:4px">2025 第二大客戶 S2</div>
-          <div class="mono" style="font-size:30px;font-weight:600;line-height:1.1">14.49<small style="font-size:14px;color:var(--ink-3);font-weight:400">&nbsp;%</small></div>
-          <div style="font-size:12.5px;margin-top:4px;color:var(--ink-3)">前兩大合計約 70%</div>
-        </div>
-        <div>
-          <div style="font-size:11.5px;color:var(--ink-3);margin-bottom:4px">2025 電芯供應商 A</div>
-          <div class="mono" style="font-size:30px;font-weight:600;line-height:1.1">31.65<small style="font-size:14px;color:var(--ink-3);font-weight:400">&nbsp;%</small></div>
-          <div style="font-size:12.5px;margin-top:4px;color:var(--ink-3)">占年度進貨</div>
+          <div class="metric-label">投信持股變動</div>
+          <div class="mono metric-value">+332<small class="metric-unit">&nbsp;張／30 日</small></div>
+          <div class="metric-detail">09-24 時為 0；10-29 → 12-09 累計</div>
         </div>
       </div>
-      <p style="font-size:13.5px;color:var(--ink-2);margin:14px 0 0;line-height:1.75"><b>籌碼面沒有單一強勢控股者：</b>董監持股 3.48%、最大股東 4.88%，投信近 30 日買賣超為 0；董監 2026-06～08 的設質與解質均為 0<span class="ev ev-f">財報公告</span>。另一方面，<b>接單集中度很高：</b>2025 年單一客戶 S1 占營收 55.12%，S2 占 14.49%，前兩大合計約 70%<span class="ev ev-f">財報公告</span>。年報沒有揭露 S1 名稱，不由本頁推測。這使「二供」的訂單分配風險可被量化：任一大客戶調整份額，都可能明顯影響營收；進貨端另有電芯供應商 A 占 31.65%。</p>
+      <div class="grid3 concentration-grid">
+        <div>
+          <div class="metric-label">2025 第一大客戶 S1</div>
+          <div class="mono metric-value">55.12<small class="metric-unit">&nbsp;%</small></div>
+          <div class="metric-detail">年報未揭露公司名稱</div>
+        </div>
+        <div>
+          <div class="metric-label">2025 第二大客戶 S2</div>
+          <div class="mono metric-value">14.49<small class="metric-unit">&nbsp;%</small></div>
+          <div class="metric-detail">前兩大合計約 70%</div>
+        </div>
+        <div>
+          <div class="metric-label">2025 電芯供應商 A</div>
+          <div class="mono metric-value">31.65<small class="metric-unit">&nbsp;%</small></div>
+          <div class="metric-detail">占年度進貨</div>
+        </div>
+      </div>
+      <p class="body-copy"><b>籌碼面沒有單一強勢控股者：</b>董監持股 3.48%、最大股東 4.88%，投信近 30 日買賣超為 0；董監 2026-06～08 的設質與解質均為 0<span class="ev ev-f">財報公告</span>。另一方面，<b>接單集中度很高：</b>2025 年單一客戶 S1 占營收 55.12%，S2 占 14.49%，前兩大合計約 70%<span class="ev ev-f">財報公告</span>。年報沒有揭露 S1 名稱，不由本頁推測。這使「二供」的訂單分配風險可被量化：任一大客戶調整份額，都可能明顯影響營收；進貨端另有電芯供應商 A 占 31.65%。</p>
     </div>
   </section>
 
@@ -945,222 +808,50 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
 
     <div class="panel" style="margin-bottom:20px">
       <h3>收盤價與均線　近 120 個交易日</h3>
-      <p class="h3sub">tpex 個股日成交資訊 · 2026-04-07 → 2026-09-24</p>
+      <p class="h3sub">tpex 個股日成交資訊 · 2026-06-16 → 2026-12-09</p>
       <div class="legend">
         <span><i class="swatch" style="background:var(--s1)"></i>收盤價</span>
         <span><i class="swatch" style="background:var(--s2)"></i>20 日均線</span>
         <span><i class="swatch" style="background:var(--s3)"></i>60 日均線</span>
       </div>
-      <figure class="chart" id="c-price">
-<svg style="display:block;width:100%;height:auto" viewBox="0 0 760 290" role="img" aria-label="新盛力近 120 個交易日收盤價與 20 日、60 日均線" xmlns="http://www.w3.org/2000/svg">
-<line x1="46" x2="716" y1="264" y2="264" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="37" y="268" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">120</text>
-<line x1="46" x2="716" y1="222.33" y2="222.33" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="37" y="226.33" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">150</text>
-<line x1="46" x2="716" y1="180.67" y2="180.67" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="37" y="184.67" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">180</text>
-<line x1="46" x2="716" y1="139" y2="139" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="37" y="143" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">210</text>
-<line x1="46" x2="716" y1="97.33" y2="97.33" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="37" y="101.33" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">240</text>
-<line x1="46" x2="716" y1="55.67" y2="55.67" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="37" y="59.67" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">270</text>
-<line x1="46" x2="716" y1="14" y2="14" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="37" y="18" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">300</text>
-<path d="M46, 224.72 L51.63, 225.81 L57.26, 226.85 L62.89, 227.9 L68.52, 228.65 L74.15, 229.57 L79.78, 230.46 L85.41, 231.07 L91.04, 231.67 L96.67, 232.01 L102.3, 232.18 L107.93, 232.06 L113.56, 231.76 L119.19, 231.56 L124.82, 231.19 L130.45, 231.04 L136.08, 230.89 L141.71, 231.06 L147.34, 231.24 L152.97, 231.26 L158.61, 230.97 L164.24, 230.83 L169.87, 230.4 L175.5, 229.46 L181.13, 228.1 L186.76, 226.99 L192.39, 225.82 L198.02, 224.97 L203.65, 223.89 L209.28, 222.93 L214.91, 221.79 L220.54, 220.54 L226.17, 218.96 L231.8, 217.22 L237.43, 215.68 L243.06, 214.38 L248.69, 212.93 L254.32, 210.9 L259.95, 208.35 L265.58, 206.11 L271.21, 203.29 L276.84, 200.07 L282.47, 197.32 L288.1, 194.14 L293.73, 190.78 L299.36, 188.35 L304.99, 186.31 L310.62, 184.07 L316.25, 181.47 L321.88, 178.83 L327.51, 176.21 L333.14, 173.18 L338.77, 170.32 L344.4, 167.82 L350.03, 165.22 L355.66, 162.64 L361.29, 160.5 L366.92, 158.14 L372.55, 155.76 L378.18, 153.33 L383.82, 150.89 L389.45, 148.47 L395.08, 145.56 L400.71, 142.97 L406.34, 139.93 L411.97, 137.25 L417.6, 134.96 L423.23, 133.1 L428.86, 131.26 L434.49, 129.44 L440.12, 128.19 L445.75, 127.21 L451.38, 126.19 L457.01, 124.99 L462.64, 123.93 L468.27, 123.08 L473.9, 122.08 L479.53, 121.47 L485.16, 121.01 L490.79, 120.89 L496.42, 120.64 L502.05, 120 L507.68, 119.4 L513.31, 119.12 L518.94, 118.76 L524.57, 118.31 L530.2, 117.39 L535.83, 115.74 L541.46, 113.9 L547.09, 112.08 L552.72, 110.39 L558.35, 108.61 L563.98, 107.51 L569.61, 106.49 L575.24, 105.14 L580.87, 103.46 L586.5, 102.46 L592.13, 102.1 L597.76, 101.71 L603.39, 100.9 L609.03, 100.49 L614.66, 100.5 L620.29, 100.08 L625.92, 100.47 L631.55, 101.4 L637.18, 101.42 L642.81, 101.11 L648.44, 100.97 L654.07, 100.97 L659.7, 101.11 L665.33, 101.56 L670.96, 102.25 L676.59, 103.22 L682.22, 103.82 L687.85, 104.38 L693.48, 104.82 L699.11, 104.64 L704.74, 104.44 L710.37, 104.46 L716, 104.33" fill="none" stroke="#cf5b8e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
-<path d="M46, 240.29 L51.63, 239.39 L57.26, 238.61 L62.89, 238.17 L68.52, 237.71 L74.15, 238.24 L79.78, 238.79 L85.41, 238.72 L91.04, 238.38 L96.67, 237.92 L102.3, 237.57 L107.93, 235.57 L113.56, 234.04 L119.19, 233.4 L124.82, 231.92 L130.45, 230.74 L136.08, 229.35 L141.71, 227.36 L147.34, 226.15 L152.97, 224.38 L158.61, 221.92 L164.24, 219.81 L169.87, 217.38 L175.5, 213.79 L181.13, 209.49 L186.76, 205.5 L192.39, 201.29 L198.02, 198.31 L203.65, 195.35 L209.28, 192.54 L214.91, 189.44 L220.54, 187.12 L226.17, 183.89 L231.8, 179.67 L237.43, 176.29 L243.06, 173.17 L248.69, 169.72 L254.32, 164.83 L259.95, 158.97 L265.58, 153.75 L271.21, 147.68 L276.84, 141.01 L282.47, 135.97 L288.1, 130.46 L293.73, 125.11 L299.36, 121.29 L304.99, 118.82 L310.62, 115.18 L316.25, 110.69 L321.88, 106.01 L327.51, 101.6 L333.14, 96.85 L338.77, 93.03 L344.4, 90.39 L350.03, 87.47 L355.66, 84 L361.29, 82.44 L366.92, 82.22 L372.55, 82.19 L378.18, 81.85 L383.82, 83.06 L389.45, 84.62 L395.08, 83.35 L400.71, 84.67 L406.34, 85.18 L411.97, 84.97 L417.6, 84.76 L423.23, 85.81 L428.86, 87.75 L434.49, 89.79 L440.12, 93.56 L445.75, 97.64 L451.38, 101.67 L457.01, 104.9 L462.64, 108.03 L468.27, 112.08 L473.9, 114.07 L479.53, 117.38 L485.16, 121.89 L490.79, 127.06 L496.42, 131.15 L502.05, 134.39 L507.68, 138.9 L513.31, 142.26 L518.94, 145.99 L524.57, 148.65 L530.2, 148.58 L535.83, 146.22 L541.46, 143.24 L547.09, 140.46 L552.72, 136.01 L558.35, 131.36 L563.98, 127.85 L569.61, 124.17 L575.24, 119.94 L580.87, 114.28 L586.5, 110.88 L592.13, 106.71 L597.76, 101.06 L603.39, 93.82 L609.03, 87.22 L614.66, 82.5 L620.29, 78.03 L625.92, 74.49 L631.55, 73.03 L637.18, 70.62 L642.81, 69.97 L648.44, 70.92 L654.07, 71.92 L659.7, 73.1 L665.33, 75.11 L670.96, 77.75 L676.59, 80.14 L682.22, 82.36 L687.85, 85.14 L693.48, 88.1 L699.11, 88.96 L704.74, 89.28 L710.37, 90.46 L716, 92.12" fill="none" stroke="#c8790c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
-<path d="M46, 248.72 L51.63, 245.25 L57.26, 243.17 L62.89, 242.47 L68.52, 235.53 L74.15, 236.92 L79.78, 239 L85.41, 235.53 L91.04, 229.28 L96.67, 232.75 L102.3, 229.28 L107.93, 209.14 L113.56, 200.81 L119.19, 204.97 L124.82, 199.42 L130.45, 205.67 L136.08, 209.14 L141.71, 209.83 L147.34, 216.78 L152.97, 214 L158.61, 199.42 L164.24, 202.89 L169.87, 194.56 L175.5, 170.94 L181.13, 149.42 L186.76, 157.06 L192.39, 154.97 L198.02, 175.81 L203.65, 170.25 L209.28, 176.5 L214.91, 167.47 L220.54, 162.61 L226.17, 136.22 L231.8, 120.25 L237.43, 132.06 L243.06, 143.17 L248.69, 140.39 L254.32, 111.92 L259.95, 99.42 L265.58, 109.83 L271.21, 77.89 L276.84, 69.56 L282.47, 93.86 L288.1, 60.53 L293.73, 42.47 L299.36, 80.67 L304.99, 105.67 L310.62, 102.89 L316.25, 80.67 L321.88, 82.75 L327.51, 79.28 L333.14, 67.47 L338.77, 59.83 L344.4, 67.47 L350.03, 73.72 L355.66, 73.72 L361.29, 109.14 L366.92, 107.75 L372.55, 98.72 L378.18, 102.89 L383.82, 102.19 L389.45, 100.81 L395.08, 68.17 L400.71, 86.92 L406.34, 52.89 L411.97, 76.5 L417.6, 101.5 L423.23, 123.72 L428.86, 119.56 L434.49, 123.72 L440.12, 154.28 L445.75, 149.42 L451.38, 140.39 L457.01, 132.06 L462.64, 136.22 L468.27, 154.97 L473.9, 148.72 L479.53, 173.72 L485.16, 189 L490.79, 206.36 L496.42, 184.14 L502.05, 165.39 L507.68, 158.44 L513.31, 154.28 L518.94, 127.19 L524.57, 129.97 L530.2, 100.11 L535.83, 76.5 L541.46, 59.83 L547.09, 68.17 L552.72, 65.39 L558.35, 56.36 L563.98, 70.25 L569.61, 58.44 L575.24, 51.5 L580.87, 41.78 L586.5, 80.67 L592.13, 90.39 L597.76, 75.81 L603.39, 61.92 L609.03, 52.19 L614.66, 70.94 L620.29, 68.86 L625.92, 83.44 L631.55, 98.03 L637.18, 82.06 L642.81, 86.92 L648.44, 95.25 L654.07, 79.97 L659.7, 91.78 L665.33, 105.67 L670.96, 109.14 L676.59, 118.17 L682.22, 102.89 L687.85, 107.06 L693.48, 100.81 L699.11, 98.03 L704.74, 96.64 L710.37, 99.42 L716, 95.25" fill="none" stroke="#1b5e8f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
-<circle cx="716" cy="95.25" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2"></circle>
-<text x="724" y="99.25" font-size="11" fill="#1b5e8f" font-weight="600" font-family="monospace">241.5</text>
-<circle cx="716" cy="92.12" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2"></circle>
-<text x="724" y="96.12" font-size="11" fill="#c8790c" font-weight="600" font-family="monospace">243.8</text>
-<circle cx="716" cy="104.33" r="4" fill="#cf5b8e" stroke="#fdfdfe" stroke-width="2"></circle>
-<text x="724" y="108.33" font-size="11" fill="#cf5b8e" font-weight="600" font-family="monospace">235.0</text>
-<text x="614.66" y="38.67" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">波段高 288</text>
-<text x="46" y="282" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">04-07</text>
-<text x="158.61" y="282" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">05-06</text>
-<text x="271.21" y="282" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">06-03</text>
-<text x="383.82" y="282" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">07-02</text>
-<text x="496.42" y="282" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">07-31</text>
-<text x="609.03" y="282" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">08-28</text>
-<text x="716" y="282" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">09-24</text>
-</svg>
-</figure>
+      <figure class="chart" id="c-price"><svg viewBox="0 0 760 290" role="img" aria-label="新盛力近 120 個交易日收盤價與 20 日、60 日均線" xmlns="http://www.w3.org/2000/svg"><line x1="46" x2="716" y1="264" y2="264" stroke="#e4e9ed" stroke-width="1"></line><text x="37" y="268" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">120</text><line x1="46" x2="716" y1="222.33333333333334" y2="222.33333333333334" stroke="#e4e9ed" stroke-width="1"></line><text x="37" y="226.33333333333334" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">150</text><line x1="46" x2="716" y1="180.66666666666669" y2="180.66666666666669" stroke="#e4e9ed" stroke-width="1"></line><text x="37" y="184.66666666666669" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">180</text><line x1="46" x2="716" y1="139" y2="139" stroke="#e4e9ed" stroke-width="1"></line><text x="37" y="143" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">210</text><line x1="46" x2="716" y1="97.33333333333334" y2="97.33333333333334" stroke="#e4e9ed" stroke-width="1"></line><text x="37" y="101.33333333333334" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">240</text><line x1="46" x2="716" y1="55.66666666666666" y2="55.66666666666666" stroke="#e4e9ed" stroke-width="1"></line><text x="37" y="59.66666666666666" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">270</text><line x1="46" x2="716" y1="14" y2="14" stroke="#e4e9ed" stroke-width="1"></line><text x="37" y="18" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">300</text><path d="M46.0 178.8 L51.6 176.2 L57.3 173.2 L62.9 170.3 L68.5 167.8 L74.2 165.2 L79.8 162.6 L85.4 160.5 L91.0 158.1 L96.7 155.8 L102.3 153.3 L107.9 150.9 L113.6 148.5 L119.2 145.6 L124.8 143.0 L130.5 139.9 L136.1 137.3 L141.7 135.0 L147.3 133.1 L153.0 131.3 L158.6 129.4 L164.2 128.2 L169.9 127.2 L175.5 126.2 L181.1 125.0 L186.8 123.9 L192.4 123.1 L198.0 122.1 L203.6 121.5 L209.3 121.0 L214.9 120.9 L220.5 120.6 L226.2 120.0 L231.8 119.4 L237.4 119.1 L243.1 118.8 L248.7 118.3 L254.3 117.4 L259.9 115.7 L265.6 113.9 L271.2 112.1 L276.8 110.4 L282.5 108.6 L288.1 107.5 L293.7 106.5 L299.4 105.1 L305.0 103.5 L310.6 102.5 L316.3 102.1 L321.9 101.7 L327.5 100.9 L333.1 100.5 L338.8 100.5 L344.4 100.1 L350.0 100.5 L355.7 101.4 L361.3 101.4 L366.9 101.1 L372.6 101.0 L378.2 101.0 L383.8 101.1 L389.4 101.6 L395.1 102.3 L400.7 103.2 L406.3 103.8 L412.0 104.4 L417.6 104.8 L423.2 104.6 L428.9 104.4 L434.5 104.5 L440.1 104.3 L445.7 104.1 L451.4 103.8 L457.0 104.1 L462.6 104.0 L468.3 104.5 L473.9 104.4 L479.5 104.0 L485.2 103.5 L490.8 103.1 L496.4 102.9 L502.1 102.2 L507.7 101.9 L513.3 101.7 L518.9 101.8 L524.6 101.9 L530.2 101.6 L535.8 101.7 L541.5 101.2 L547.1 100.3 L552.7 99.3 L558.4 98.9 L564.0 98.7 L569.6 99.0 L575.2 99.4 L580.9 100.6 L586.5 101.9 L592.1 103.3 L597.8 104.9 L603.4 106.7 L609.0 108.7 L614.7 110.6 L620.3 113.1 L625.9 115.6 L631.5 118.2 L637.2 121.3 L642.8 124.8 L648.4 127.7 L654.1 130.1 L659.7 133.0 L665.3 135.9 L671.0 139.0 L676.6 141.6 L682.2 144.0 L687.8 146.3 L693.5 148.1 L699.1 150.3 L704.7 152.8 L710.4 154.9 L716.0 157.4 " fill="none" stroke="#cf5b8e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><path d="M46.0 106.0 L51.6 101.6 L57.3 96.8 L62.9 93.0 L68.5 90.4 L74.2 87.5 L79.8 84.0 L85.4 82.4 L91.0 82.2 L96.7 82.2 L102.3 81.8 L107.9 83.1 L113.6 84.6 L119.2 83.3 L124.8 84.7 L130.5 85.2 L136.1 85.0 L141.7 84.8 L147.3 85.8 L153.0 87.7 L158.6 89.8 L164.2 93.6 L169.9 97.6 L175.5 101.7 L181.1 104.9 L186.8 108.0 L192.4 112.1 L198.0 114.1 L203.6 117.4 L209.3 121.9 L214.9 127.1 L220.5 131.2 L226.2 134.4 L231.8 138.9 L237.4 142.3 L243.1 146.0 L248.7 148.7 L254.3 148.6 L259.9 146.2 L265.6 143.2 L271.2 140.5 L276.8 136.0 L282.5 131.4 L288.1 127.8 L293.7 124.2 L299.4 119.9 L305.0 114.3 L310.6 110.9 L316.3 106.7 L321.9 101.1 L327.5 93.8 L333.1 87.2 L338.8 82.5 L344.4 78.0 L350.0 74.5 L355.7 73.0 L361.3 70.6 L366.9 70.0 L372.6 70.9 L378.2 71.9 L383.8 73.1 L389.4 75.1 L395.1 77.8 L400.7 80.1 L406.3 82.4 L412.0 85.1 L417.6 88.1 L423.2 89.0 L428.9 89.3 L434.5 90.5 L440.1 92.1 L445.7 94.0 L451.4 94.5 L457.0 95.3 L462.6 95.2 L468.3 94.4 L473.9 93.9 L479.5 93.6 L485.2 93.3 L490.8 94.1 L496.4 95.2 L502.1 95.3 L507.7 96.6 L513.3 97.2 L518.9 98.9 L524.6 100.7 L530.2 102.4 L535.8 105.1 L541.5 107.7 L547.1 109.4 L552.7 112.0 L558.4 115.6 L564.0 119.1 L569.6 123.7 L575.2 128.6 L580.9 134.2 L586.5 141.1 L592.1 146.5 L597.8 150.6 L603.4 154.1 L609.0 157.8 L614.7 161.4 L620.3 165.0 L625.9 169.4 L631.5 173.2 L637.2 178.0 L642.8 184.0 L648.4 189.0 L654.1 193.3 L659.7 199.3 L665.3 203.6 L671.0 207.6 L676.6 211.2 L682.2 213.0 L687.8 215.2 L693.5 215.6 L699.1 215.9 L704.7 218.2 L710.4 220.8 L716.0 224.0 " fill="none" stroke="#c8790c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><path d="M46.0 82.8 L51.6 79.3 L57.3 67.5 L62.9 59.8 L68.5 67.5 L74.2 73.7 L79.8 73.7 L85.4 109.1 L91.0 107.8 L96.7 98.7 L102.3 102.9 L107.9 102.2 L113.6 100.8 L119.2 68.2 L124.8 86.9 L130.5 52.9 L136.1 76.5 L141.7 101.5 L147.3 123.7 L153.0 119.6 L158.6 123.7 L164.2 154.3 L169.9 149.4 L175.5 140.4 L181.1 132.1 L186.8 136.2 L192.4 155.0 L198.0 148.7 L203.6 173.7 L209.3 189.0 L214.9 206.4 L220.5 184.1 L226.2 165.4 L231.8 158.4 L237.4 154.3 L243.1 127.2 L248.7 130.0 L254.3 100.1 L259.9 76.5 L265.6 59.8 L271.2 68.2 L276.8 65.4 L282.5 56.4 L288.1 70.3 L293.7 58.4 L299.4 51.5 L305.0 41.8 L310.6 80.7 L316.3 90.4 L321.9 75.8 L327.5 61.9 L333.1 52.2 L338.8 70.9 L344.4 68.9 L350.0 83.4 L355.7 98.0 L361.3 82.1 L366.9 86.9 L372.6 95.3 L378.2 80.0 L383.8 91.8 L389.4 105.7 L395.1 109.1 L400.7 118.2 L406.3 102.9 L412.0 107.1 L417.6 100.8 L423.2 98.0 L428.9 96.6 L434.5 99.4 L440.1 95.3 L445.7 89.0 L451.4 80.7 L457.0 85.5 L462.6 80.7 L468.3 83.4 L473.9 71.6 L479.5 80.0 L485.2 91.1 L490.8 95.3 L496.4 113.3 L502.1 108.4 L507.7 134.8 L513.3 129.3 L518.9 138.3 L524.6 141.8 L530.2 134.8 L535.8 152.9 L541.5 148.7 L547.1 132.8 L552.7 146.6 L558.4 161.2 L564.0 151.5 L569.6 177.2 L575.2 179.3 L580.9 195.3 L586.5 209.1 L592.1 187.6 L597.8 173.0 L603.4 165.4 L609.0 187.6 L614.7 181.4 L620.3 205.7 L625.9 217.5 L631.5 215.4 L637.2 236.9 L642.8 255.7 L648.4 252.2 L654.1 234.8 L659.7 251.5 L665.3 234.1 L671.0 240.4 L676.6 224.4 L682.2 212.6 L687.8 223.7 L693.5 203.6 L699.1 214.0 L704.7 234.8 L710.4 225.1 L716.0 228.6 " fill="none" stroke="#1b5e8f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="716" cy="157.3888888888889" r="4" fill="#cf5b8e" stroke="#fdfdfe" stroke-width="2"></circle><text x="724" y="161.3888888888889" font-size="11" fill="#cf5b8e" font-weight="600" font-family="IBM Plex Mono, monospace">196.8</text><circle cx="716" cy="224" r="4" fill="#c8790c" stroke="#fdfdfe" stroke-width="2"></circle><text x="724" y="228" font-size="11" fill="#c8790c" font-weight="600" font-family="IBM Plex Mono, monospace">148.8</text><circle cx="716" cy="228.58333333333334" r="4" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2"></circle><text x="724" y="241" font-size="11" fill="#1b5e8f" font-weight="600" font-family="IBM Plex Mono, monospace">145.5</text><text x="338.7731092436975" y="21.666666666666657" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">波段高 288</text><text x="46" y="282" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">06-16</text><text x="158.60504201680672" y="282" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">07-16</text><text x="271.21008403361344" y="282" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">08-13</text><text x="383.8151260504202" y="282" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">09-10</text><text x="496.4201680672269" y="282" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">10-13</text><text x="609.0252100840336" y="282" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">11-12</text><text x="716" y="282" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">12-09</text><line x1="0" x2="0" y1="14" y2="264" stroke="#c3ccd4" stroke-width="1" stroke-dasharray="3 3" opacity="0"></line><circle r="4.5" fill="#1b5e8f" stroke="#fdfdfe" stroke-width="2" opacity="0"></circle></svg></figure>
       <h3 style="margin-top:20px">成交量</h3>
       <p class="h3sub">單位：張 · 紅漲綠跌</p>
-      <figure class="chart" id="c-vol">
-<svg style="display:block;width:100%;height:auto" viewBox="0 0 760 124" role="img" aria-label="近 120 個交易日成交量" xmlns="http://www.w3.org/2000/svg">
-<line x1="46" x2="716" y1="100" y2="100" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="37" y="104" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">0k</text>
-<line x1="46" x2="716" y1="71.33" y2="71.33" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="37" y="75.33" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">20k</text>
-<line x1="46" x2="716" y1="42.67" y2="42.67" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="37" y="46.67" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">40k</text>
-<line x1="46" x2="716" y1="14" y2="14" stroke="#e4e9ed" stroke-width="1"></line>
-<text x="37" y="18" text-anchor="end" font-size="10.5" fill="#78838e" font-family="monospace">60k</text>
-<rect x="44.27" y="96.8" width="3.46" height="3.2" rx="1" fill="#128a5e"></rect>
-<rect x="49.9" y="91.95" width="3.46" height="8.05" rx="1" fill="#128a5e"></rect>
-<rect x="55.53" y="91.79" width="3.46" height="8.21" rx="1" fill="#128a5e"></rect>
-<rect x="61.16" y="95.59" width="3.46" height="4.41" rx="1" fill="#128a5e"></rect>
-<rect x="66.79" y="93.28" width="3.46" height="6.72" rx="1" fill="#d1382f"></rect>
-<rect x="72.42" y="93.95" width="3.46" height="6.05" rx="1" fill="#128a5e"></rect>
-<rect x="78.05" y="93.46" width="3.46" height="6.54" rx="1" fill="#128a5e"></rect>
-<rect x="83.68" y="95.64" width="3.46" height="4.36" rx="1" fill="#d1382f"></rect>
-<rect x="89.31" y="93.3" width="3.46" height="6.7" rx="1" fill="#d1382f"></rect>
-<rect x="94.94" y="90.54" width="3.46" height="9.46" rx="1" fill="#128a5e"></rect>
-<rect x="100.57" y="93.87" width="3.46" height="6.13" rx="1" fill="#d1382f"></rect>
-<rect x="106.2" y="70.56" width="3.46" height="29.44" rx="1" fill="#d1382f"></rect>
-<rect x="111.83" y="19.34" width="3.46" height="80.66" rx="1" fill="#d1382f"></rect>
-<rect x="117.46" y="50.79" width="3.46" height="49.21" rx="1" fill="#128a5e"></rect>
-<rect x="123.09" y="75.72" width="3.46" height="24.28" rx="1" fill="#128a5e"></rect>
-<rect x="128.72" y="85.72" width="3.46" height="14.28" rx="1" fill="#128a5e"></rect>
-<rect x="134.35" y="93.55" width="3.46" height="6.45" rx="1" fill="#d1382f"></rect>
-<rect x="139.98" y="92.12" width="3.46" height="7.88" rx="1" fill="#d1382f"></rect>
-<rect x="145.61" y="91.38" width="3.46" height="8.62" rx="1" fill="#128a5e"></rect>
-<rect x="151.24" y="94.23" width="3.46" height="5.77" rx="1" fill="#d1382f"></rect>
-<rect x="156.87" y="82.94" width="3.46" height="17.06" rx="1" fill="#d1382f"></rect>
-<rect x="162.5" y="81.24" width="3.46" height="18.76" rx="1" fill="#128a5e"></rect>
-<rect x="168.13" y="73.31" width="3.46" height="26.69" rx="1" fill="#d1382f"></rect>
-<rect x="173.76" y="77.22" width="3.46" height="22.78" rx="1" fill="#d1382f"></rect>
-<rect x="179.39" y="53.69" width="3.46" height="46.31" rx="1" fill="#d1382f"></rect>
-<rect x="185.02" y="60.58" width="3.46" height="39.42" rx="1" fill="#128a5e"></rect>
-<rect x="190.66" y="82.93" width="3.46" height="17.07" rx="1" fill="#128a5e"></rect>
-<rect x="196.29" y="64.33" width="3.46" height="35.67" rx="1" fill="#128a5e"></rect>
-<rect x="201.92" y="87.86" width="3.46" height="12.14" rx="1" fill="#d1382f"></rect>
-<rect x="207.55" y="90.47" width="3.46" height="9.53" rx="1" fill="#128a5e"></rect>
-<rect x="213.18" y="91.85" width="3.46" height="8.15" rx="1" fill="#d1382f"></rect>
-<rect x="218.81" y="86" width="3.46" height="14" rx="1" fill="#d1382f"></rect>
-<rect x="224.44" y="82.33" width="3.46" height="17.67" rx="1" fill="#d1382f"></rect>
-<rect x="230.07" y="79.67" width="3.46" height="20.33" rx="1" fill="#128a5e"></rect>
-<rect x="235.7" y="76.1" width="3.46" height="23.9" rx="1" fill="#128a5e"></rect>
-<rect x="241.33" y="83.24" width="3.46" height="16.76" rx="1" fill="#128a5e"></rect>
-<rect x="246.96" y="83.79" width="3.46" height="16.21" rx="1" fill="#128a5e"></rect>
-<rect x="252.59" y="84.13" width="3.46" height="15.87" rx="1" fill="#d1382f"></rect>
-<rect x="258.22" y="72.51" width="3.46" height="27.49" rx="1" fill="#128a5e"></rect>
-<rect x="263.85" y="88.83" width="3.46" height="11.17" rx="1" fill="#128a5e"></rect>
-<rect x="269.48" y="84.46" width="3.46" height="15.54" rx="1" fill="#d1382f"></rect>
-<rect x="275.11" y="65.24" width="3.46" height="34.76" rx="1" fill="#d1382f"></rect>
-<rect x="280.74" y="80.66" width="3.46" height="19.34" rx="1" fill="#128a5e"></rect>
-<rect x="286.37" y="62.4" width="3.46" height="37.6" rx="1" fill="#d1382f"></rect>
-<rect x="292" y="41.73" width="3.46" height="58.27" rx="1" fill="#d1382f"></rect>
-<rect x="297.63" y="77.7" width="3.46" height="22.3" rx="1" fill="#128a5e"></rect>
-<rect x="303.26" y="86.16" width="3.46" height="13.84" rx="1" fill="#128a5e"></rect>
-<rect x="308.89" y="90.51" width="3.46" height="9.49" rx="1" fill="#128a5e"></rect>
-<rect x="314.52" y="84.98" width="3.46" height="15.02" rx="1" fill="#d1382f"></rect>
-<rect x="320.15" y="87.45" width="3.46" height="12.55" rx="1" fill="#128a5e"></rect>
-<rect x="325.78" y="93.58" width="3.46" height="6.42" rx="1" fill="#d1382f"></rect>
-<rect x="331.41" y="89" width="3.46" height="11" rx="1" fill="#d1382f"></rect>
-<rect x="337.04" y="88.01" width="3.46" height="11.99" rx="1" fill="#d1382f"></rect>
-<rect x="342.67" y="83.71" width="3.46" height="16.29" rx="1" fill="#128a5e"></rect>
-<rect x="348.3" y="92.74" width="3.46" height="7.26" rx="1" fill="#128a5e"></rect>
-<rect x="353.93" y="95.27" width="3.46" height="4.73" rx="1" fill="#128a5e"></rect>
-<rect x="359.56" y="91.78" width="3.46" height="8.22" rx="1" fill="#128a5e"></rect>
-<rect x="365.19" y="96.03" width="3.46" height="3.97" rx="1" fill="#d1382f"></rect>
-<rect x="370.82" y="96.93" width="3.46" height="3.07" rx="1" fill="#d1382f"></rect>
-<rect x="376.45" y="96.42" width="3.46" height="3.58" rx="1" fill="#128a5e"></rect>
-<rect x="382.08" y="97.68" width="3.46" height="2.32" rx="1" fill="#d1382f"></rect>
-<rect x="387.71" y="98" width="3.46" height="2" rx="1" fill="#d1382f"></rect>
-<rect x="393.34" y="88.47" width="3.46" height="11.53" rx="1" fill="#d1382f"></rect>
-<rect x="398.97" y="77.49" width="3.46" height="22.51" rx="1" fill="#128a5e"></rect>
-<rect x="404.6" y="75.82" width="3.46" height="24.18" rx="1" fill="#d1382f"></rect>
-<rect x="410.24" y="71.92" width="3.46" height="28.08" rx="1" fill="#128a5e"></rect>
-<rect x="415.87" y="87.82" width="3.46" height="12.18" rx="1" fill="#128a5e"></rect>
-<rect x="421.5" y="91.43" width="3.46" height="8.57" rx="1" fill="#128a5e"></rect>
-<rect x="427.13" y="95.05" width="3.46" height="4.95" rx="1" fill="#128a5e"></rect>
-<rect x="432.76" y="96.35" width="3.46" height="3.65" rx="1" fill="#128a5e"></rect>
-<rect x="438.39" y="95.42" width="3.46" height="4.58" rx="1" fill="#128a5e"></rect>
-<rect x="444.02" y="94.62" width="3.46" height="5.38" rx="1" fill="#d1382f"></rect>
-<rect x="449.65" y="95.13" width="3.46" height="4.87" rx="1" fill="#d1382f"></rect>
-<rect x="455.28" y="94.95" width="3.46" height="5.05" rx="1" fill="#d1382f"></rect>
-<rect x="460.91" y="96.98" width="3.46" height="3.02" rx="1" fill="#128a5e"></rect>
-<rect x="466.54" y="97.36" width="3.46" height="2.64" rx="1" fill="#128a5e"></rect>
-<rect x="472.17" y="96.32" width="3.46" height="3.68" rx="1" fill="#d1382f"></rect>
-<rect x="477.8" y="97.03" width="3.46" height="2.97" rx="1" fill="#128a5e"></rect>
-<rect x="483.43" y="90.7" width="3.46" height="9.3" rx="1" fill="#128a5e"></rect>
-<rect x="489.06" y="93.73" width="3.46" height="6.27" rx="1" fill="#128a5e"></rect>
-<rect x="494.69" y="97.52" width="3.46" height="2.48" rx="1" fill="#d1382f"></rect>
-<rect x="500.32" y="95.29" width="3.46" height="4.71" rx="1" fill="#d1382f"></rect>
-<rect x="505.95" y="92.25" width="3.46" height="7.75" rx="1" fill="#d1382f"></rect>
-<rect x="511.58" y="94.77" width="3.46" height="5.23" rx="1" fill="#128a5e"></rect>
-<rect x="517.21" y="91.7" width="3.46" height="8.3" rx="1" fill="#d1382f"></rect>
-<rect x="522.84" y="76.77" width="3.46" height="23.23" rx="1" fill="#128a5e"></rect>
-<rect x="528.47" y="96.05" width="3.46" height="3.95" rx="1" fill="#d1382f"></rect>
-<rect x="534.1" y="69.16" width="3.46" height="30.84" rx="1" fill="#d1382f"></rect>
-<rect x="539.73" y="76.92" width="3.46" height="23.08" rx="1" fill="#d1382f"></rect>
-<rect x="545.36" y="96.64" width="3.46" height="3.36" rx="1" fill="#128a5e"></rect>
-<rect x="550.99" y="97.57" width="3.46" height="2.43" rx="1" fill="#128a5e"></rect>
-<rect x="556.62" y="97.5" width="3.46" height="2.5" rx="1" fill="#d1382f"></rect>
-<rect x="562.25" y="97.77" width="3.46" height="2.23" rx="1" fill="#128a5e"></rect>
-<rect x="567.88" y="96.99" width="3.46" height="3.01" rx="1" fill="#d1382f"></rect>
-<rect x="573.51" y="96.97" width="3.46" height="3.03" rx="1" fill="#d1382f"></rect>
-<rect x="579.14" y="96.61" width="3.46" height="3.39" rx="1" fill="#d1382f"></rect>
-<rect x="584.77" y="88.16" width="3.46" height="11.84" rx="1" fill="#128a5e"></rect>
-<rect x="590.4" y="86.72" width="3.46" height="13.28" rx="1" fill="#128a5e"></rect>
-<rect x="596.03" y="85.09" width="3.46" height="14.91" rx="1" fill="#d1382f"></rect>
-<rect x="601.66" y="83.56" width="3.46" height="16.44" rx="1" fill="#d1382f"></rect>
-<rect x="607.29" y="80.55" width="3.46" height="19.45" rx="1" fill="#128a5e"></rect>
-<rect x="612.92" y="81.84" width="3.46" height="18.16" rx="1" fill="#128a5e"></rect>
-<rect x="618.55" y="92.42" width="3.46" height="7.58" rx="1" fill="#d1382f"></rect>
-<rect x="624.18" y="93.39" width="3.46" height="6.61" rx="1" fill="#128a5e"></rect>
-<rect x="629.81" y="93.69" width="3.46" height="6.31" rx="1" fill="#128a5e"></rect>
-<rect x="635.45" y="94.73" width="3.46" height="5.27" rx="1" fill="#d1382f"></rect>
-<rect x="641.08" y="95.97" width="3.46" height="4.03" rx="1" fill="#128a5e"></rect>
-<rect x="646.71" y="94.33" width="3.46" height="5.67" rx="1" fill="#128a5e"></rect>
-<rect x="652.34" y="89.97" width="3.46" height="10.03" rx="1" fill="#d1382f"></rect>
-<rect x="657.97" y="94.63" width="3.46" height="5.37" rx="1" fill="#128a5e"></rect>
-<rect x="663.6" y="96.2" width="3.46" height="3.8" rx="1" fill="#128a5e"></rect>
-<rect x="669.23" y="96.38" width="3.46" height="3.62" rx="1" fill="#d1382f"></rect>
-<rect x="674.86" y="97.34" width="3.46" height="2.66" rx="1" fill="#128a5e"></rect>
-<rect x="680.49" y="96.88" width="3.46" height="3.12" rx="1" fill="#d1382f"></rect>
-<rect x="686.12" y="95.61" width="3.46" height="4.39" rx="1" fill="#128a5e"></rect>
-<rect x="691.75" y="96.73" width="3.46" height="3.27" rx="1" fill="#d1382f"></rect>
-<rect x="697.38" y="93.8" width="3.46" height="6.2" rx="1" fill="#d1382f"></rect>
-<rect x="703.01" y="92.42" width="3.46" height="7.58" rx="1" fill="#128a5e"></rect>
-<rect x="708.64" y="97.82" width="3.46" height="2.18" rx="1" fill="#128a5e"></rect>
-<rect x="714.27" y="98.12" width="3.46" height="1.88" rx="1" fill="#d1382f"></rect>
-<text x="46" y="117" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">04-07</text>
-<text x="158.61" y="117" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">05-06</text>
-<text x="271.21" y="117" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">06-03</text>
-<text x="383.82" y="117" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">07-02</text>
-<text x="496.42" y="117" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">07-31</text>
-<text x="609.03" y="117" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">08-28</text>
-<text x="716" y="117" text-anchor="middle" font-size="10" fill="#78838e" font-family="monospace">09-24</text>
-</svg>
-</figure>
+      <figure class="chart" id="c-vol"><svg viewBox="0 0 760 124" role="img" aria-label="近 120 個交易日成交量" xmlns="http://www.w3.org/2000/svg"><line x1="46" x2="716" y1="100" y2="100" stroke="#e4e9ed" stroke-width="1"></line><text x="37" y="104" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">0k</text><line x1="46" x2="716" y1="71.33333333333334" y2="71.33333333333334" stroke="#e4e9ed" stroke-width="1"></line><text x="37" y="75.33333333333334" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">20k</text><line x1="46" x2="716" y1="42.66666666666667" y2="42.66666666666667" stroke="#e4e9ed" stroke-width="1"></line><text x="37" y="46.66666666666667" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">40k</text><line x1="46" x2="716" y1="14" y2="14" stroke="#e4e9ed" stroke-width="1"></line><text x="37" y="18" text-anchor="end" font-size="10.5" fill="#78838e" font-family="IBM Plex Mono, monospace">60k</text><rect x="44.26916666666666" y="87.4483" width="3.4616666666666664" height="12.551699999999997" rx="1" fill="#128a5e"></rect><rect x="49.899418767507" y="93.5801" width="3.4616666666666664" height="6.419899999999998" rx="1" fill="#d1382f"></rect><rect x="55.52967086834734" y="89.00203333333333" width="3.4616666666666664" height="10.99796666666667" rx="1" fill="#d1382f"></rect><rect x="61.159922969187676" y="88.01303333333334" width="3.4616666666666664" height="11.98696666666666" rx="1" fill="#d1382f"></rect><rect x="66.79017507002801" y="83.7116" width="3.4616666666666664" height="16.288399999999996" rx="1" fill="#128a5e"></rect><rect x="72.42042717086834" y="92.7416" width="3.4616666666666664" height="7.258399999999995" rx="1" fill="#128a5e"></rect><rect x="78.05067927170869" y="95.2743" width="3.4616666666666664" height="4.725700000000003" rx="1" fill="#128a5e"></rect><rect x="83.68093137254901" y="91.77553333333333" width="3.4616666666666664" height="8.224466666666672" rx="1" fill="#128a5e"></rect><rect x="89.31118347338936" y="96.0311" width="3.4616666666666664" height="3.968900000000005" rx="1" fill="#d1382f"></rect><rect x="94.94143557422969" y="96.93123333333334" width="3.4616666666666664" height="3.0687666666666615" rx="1" fill="#d1382f"></rect><rect x="100.57168767507002" y="96.4181" width="3.4616666666666664" height="3.5819000000000045" rx="1" fill="#128a5e"></rect><rect x="106.20193977591036" y="97.68373333333334" width="3.4616666666666664" height="2.316266666666664" rx="1" fill="#d1382f"></rect><rect x="111.8321918767507" y="98.0005" width="3.4616666666666664" height="1.9994999999999976" rx="1" fill="#d1382f"></rect><rect x="117.46244397759104" y="88.4674" width="3.4616666666666664" height="11.532600000000002" rx="1" fill="#d1382f"></rect><rect x="123.09269607843137" y="77.49236666666667" width="3.4616666666666664" height="22.50763333333333" rx="1" fill="#128a5e"></rect><rect x="128.72294817927173" y="75.81536666666666" width="3.4616666666666664" height="24.184633333333338" rx="1" fill="#d1382f"></rect><rect x="134.35320028011208" y="71.91813333333333" width="3.4616666666666664" height="28.08186666666667" rx="1" fill="#128a5e"></rect><rect x="139.9834523809524" y="87.81953333333334" width="3.4616666666666664" height="12.18046666666666" rx="1" fill="#128a5e"></rect><rect x="145.61370448179272" y="91.43153333333333" width="3.4616666666666664" height="8.568466666666666" rx="1" fill="#128a5e"></rect><rect x="151.24395658263305" y="95.04926666666667" width="3.4616666666666664" height="4.950733333333332" rx="1" fill="#128a5e"></rect><rect x="156.8742086834734" y="96.34786666666666" width="3.4616666666666664" height="3.652133333333339" rx="1" fill="#128a5e"></rect><rect x="162.50446078431375" y="95.42336666666667" width="3.4616666666666664" height="4.5766333333333336" rx="1" fill="#128a5e"></rect><rect x="168.13471288515407" y="94.61926666666666" width="3.4616666666666664" height="5.380733333333339" rx="1" fill="#d1382f"></rect><rect x="173.7649649859944" y="95.1324" width="3.4616666666666664" height="4.867599999999996" rx="1" fill="#d1382f"></rect><rect x="179.39521708683475" y="94.95466666666667" width="3.4616666666666664" height="5.045333333333332" rx="1" fill="#d1382f"></rect><rect x="185.02546918767507" y="96.97853333333333" width="3.4616666666666664" height="3.0214666666666687" rx="1" fill="#128a5e"></rect><rect x="190.65572128851542" y="97.35836666666667" width="3.4616666666666664" height="2.6416333333333313" rx="1" fill="#128a5e"></rect><rect x="196.28597338935575" y="96.32206666666667" width="3.4616666666666664" height="3.6779333333333284" rx="1" fill="#d1382f"></rect><rect x="201.9162254901961" y="97.03443333333334" width="3.4616666666666664" height="2.9655666666666605" rx="1" fill="#128a5e"></rect><rect x="207.54647759103642" y="90.70053333333334" width="3.4616666666666664" height="9.29946666666666" rx="1" fill="#128a5e"></rect><rect x="213.17672969187677" y="93.73203333333333" width="3.4616666666666664" height="6.267966666666666" rx="1" fill="#128a5e"></rect><rect x="218.8069817927171" y="97.52176666666666" width="3.4616666666666664" height="2.4782333333333355" rx="1" fill="#d1382f"></rect><rect x="224.43723389355745" y="95.28576666666666" width="3.4616666666666664" height="4.71423333333334" rx="1" fill="#d1382f"></rect><rect x="230.06748599439777" y="92.2514" width="3.4616666666666664" height="7.748599999999996" rx="1" fill="#d1382f"></rect><rect x="235.6977380952381" y="94.76546666666667" width="3.4616666666666664" height="5.2345333333333315" rx="1" fill="#128a5e"></rect><rect x="241.32799019607845" y="91.69956666666667" width="3.4616666666666664" height="8.30043333333333" rx="1" fill="#d1382f"></rect><rect x="246.95824229691877" y="76.7714" width="3.4616666666666664" height="23.2286" rx="1" fill="#128a5e"></rect><rect x="252.58849439775912" y="96.04543333333334" width="3.4616666666666664" height="3.954566666666665" rx="1" fill="#d1382f"></rect><rect x="258.2187464985994" y="69.15896666666667" width="3.4616666666666664" height="30.84103333333333" rx="1" fill="#d1382f"></rect><rect x="263.84899859943977" y="76.9176" width="3.4616666666666664" height="23.082400000000007" rx="1" fill="#d1382f"></rect><rect x="269.4792507002801" y="96.63596666666666" width="3.4616666666666664" height="3.3640333333333388" rx="1" fill="#128a5e"></rect><rect x="275.1095028011204" y="97.57193333333333" width="3.4616666666666664" height="2.428066666666666" rx="1" fill="#128a5e"></rect><rect x="280.7397549019608" y="97.50026666666666" width="3.4616666666666664" height="2.4997333333333387" rx="1" fill="#d1382f"></rect><rect x="286.3700070028011" y="97.76543333333333" width="3.4616666666666664" height="2.234566666666666" rx="1" fill="#128a5e"></rect><rect x="292.00025910364144" y="96.9943" width="3.4616666666666664" height="3.0057000000000045" rx="1" fill="#d1382f"></rect><rect x="297.63051120448176" y="96.97423333333333" width="3.4616666666666664" height="3.0257666666666694" rx="1" fill="#d1382f"></rect><rect x="303.2607633053221" y="96.61303333333333" width="3.4616666666666664" height="3.386966666666666" rx="1" fill="#d1382f"></rect><rect x="308.89101540616247" y="88.15780000000001" width="3.4616666666666664" height="11.842199999999991" rx="1" fill="#128a5e"></rect><rect x="314.5212675070028" y="86.71586666666667" width="3.4616666666666664" height="13.28413333333333" rx="1" fill="#128a5e"></rect><rect x="320.1515196078431" y="85.08616666666667" width="3.4616666666666664" height="14.91383333333333" rx="1" fill="#d1382f"></rect><rect x="325.78177170868344" y="83.55966666666666" width="3.4616666666666664" height="16.440333333333342" rx="1" fill="#d1382f"></rect><rect x="331.4120238095238" y="80.54536666666667" width="3.4616666666666664" height="19.454633333333334" rx="1" fill="#128a5e"></rect><rect x="337.04227591036414" y="81.84396666666666" width="3.4616666666666664" height="18.15603333333334" rx="1" fill="#128a5e"></rect><rect x="342.67252801120446" y="92.41766666666666" width="3.4616666666666664" height="7.582333333333338" rx="1" fill="#d1382f"></rect><rect x="348.3027801120448" y="93.39376666666666" width="3.4616666666666664" height="6.606233333333336" rx="1" fill="#128a5e"></rect><rect x="353.9330322128851" y="93.68616666666667" width="3.4616666666666664" height="6.313833333333335" rx="1" fill="#128a5e"></rect><rect x="359.5632843137255" y="94.72963333333334" width="3.4616666666666664" height="5.270366666666661" rx="1" fill="#d1382f"></rect><rect x="365.1935364145658" y="95.9666" width="3.4616666666666664" height="4.0334" rx="1" fill="#128a5e"></rect><rect x="370.82378851540614" y="94.32543333333334" width="3.4616666666666664" height="5.674566666666664" rx="1" fill="#128a5e"></rect><rect x="376.45404061624646" y="89.96666666666667" width="3.4616666666666664" height="10.033333333333331" rx="1" fill="#d1382f"></rect><rect x="382.08429271708684" y="94.62786666666666" width="3.4616666666666664" height="5.372133333333338" rx="1" fill="#128a5e"></rect><rect x="387.71454481792716" y="96.1988" width="3.4616666666666664" height="3.8011999999999944" rx="1" fill="#128a5e"></rect><rect x="393.3447969187675" y="96.37796666666667" width="3.4616666666666664" height="3.6220333333333343" rx="1" fill="#d1382f"></rect><rect x="398.9750490196078" y="97.3426" width="3.4616666666666664" height="2.6573999999999955" rx="1" fill="#128a5e"></rect><rect x="404.6053011204482" y="96.87533333333333" width="3.4616666666666664" height="3.12466666666667" rx="1" fill="#d1382f"></rect><rect x="410.2355532212885" y="95.6054" width="3.4616666666666664" height="4.394599999999997" rx="1" fill="#128a5e"></rect><rect x="415.86580532212884" y="96.732" width="3.4616666666666664" height="3.2680000000000007" rx="1" fill="#d1382f"></rect><rect x="421.49605742296916" y="93.80226666666667" width="3.4616666666666664" height="6.197733333333332" rx="1" fill="#d1382f"></rect><rect x="427.1263095238095" y="92.42483333333334" width="3.4616666666666664" height="7.575166666666661" rx="1" fill="#128a5e"></rect><rect x="432.75656162464986" y="97.81846666666667" width="3.4616666666666664" height="2.181533333333334" rx="1" fill="#128a5e"></rect><rect x="438.3868137254902" y="98.1166" width="3.4616666666666664" height="1.8833999999999946" rx="1" fill="#d1382f"></rect><rect x="444.0170658263305" y="90.36513333333333" width="3.4616666666666664" height="9.634866666666667" rx="1" fill="#d1382f"></rect><rect x="449.64731792717083" y="87.3666" width="3.4616666666666664" height="12.633399999999995" rx="1" fill="#d1382f"></rect><rect x="455.2775700280112" y="95.85193333333333" width="3.4616666666666664" height="4.148066666666665" rx="1" fill="#128a5e"></rect><rect x="460.90782212885154" y="94.45586666666667" width="3.4616666666666664" height="5.544133333333335" rx="1" fill="#d1382f"></rect><rect x="466.53807422969186" y="94.496" width="3.4616666666666664" height="5.504000000000005" rx="1" fill="#128a5e"></rect><rect x="472.1683263305322" y="87.9514" width="3.4616666666666664" height="12.048599999999993" rx="1" fill="#d1382f"></rect><rect x="477.7985784313725" y="91.38423333333333" width="3.4616666666666664" height="8.615766666666673" rx="1" fill="#128a5e"></rect><rect x="483.4288305322129" y="93.62596666666667" width="3.4616666666666664" height="6.37403333333333" rx="1" fill="#128a5e"></rect><rect x="489.0590826330532" y="97.34833333333333" width="3.4616666666666664" height="2.651666666666671" rx="1" fill="#128a5e"></rect><rect x="494.68933473389353" y="94.6852" width="3.4616666666666664" height="5.314800000000005" rx="1" fill="#128a5e"></rect><rect x="500.31958683473385" y="97.87866666666666" width="3.4616666666666664" height="2.1213333333333395" rx="1" fill="#d1382f"></rect><rect x="505.94983893557423" y="95.26426666666667" width="3.4616666666666664" height="4.735733333333329" rx="1" fill="#128a5e"></rect><rect x="511.58009103641456" y="97.45296666666667" width="3.4616666666666664" height="2.5470333333333315" rx="1" fill="#d1382f"></rect><rect x="517.210343137255" y="97.65936666666667" width="3.4616666666666664" height="2.3406333333333293" rx="1" fill="#d1382f"></rect><rect x="522.8405952380953" y="98.4219" width="3.4616666666666664" height="1.5781000000000063" rx="1" fill="#128a5e"></rect><rect x="528.4708473389356" y="98.6756" width="3.4616666666666664" height="1.3243999999999971" rx="1" fill="#128a5e"></rect><rect x="534.1010994397759" y="97.62066666666666" width="3.4616666666666664" height="2.379333333333335" rx="1" fill="#128a5e"></rect><rect x="539.7313515406163" y="97.59916666666666" width="3.4616666666666664" height="2.4008333333333383" rx="1" fill="#128a5e"></rect><rect x="545.3616036414567" y="98.19543333333333" width="3.4616666666666664" height="1.8045666666666733" rx="1" fill="#d1382f"></rect><rect x="550.9918557422969" y="98.4864" width="3.4616666666666664" height="1.5135999999999967" rx="1" fill="#128a5e"></rect><rect x="556.6221078431373" y="97.77403333333334" width="3.4616666666666664" height="2.2259666666666647" rx="1" fill="#128a5e"></rect><rect x="562.2523599439776" y="95.43053333333333" width="3.4616666666666664" height="4.569466666666671" rx="1" fill="#d1382f"></rect><rect x="567.882612044818" y="95.78026666666666" width="3.4616666666666664" height="4.2197333333333376" rx="1" fill="#128a5e"></rect><rect x="573.5128641456583" y="96.1558" width="3.4616666666666664" height="3.8442000000000007" rx="1" fill="#128a5e"></rect><rect x="579.1431162464986" y="95.3603" width="3.4616666666666664" height="4.639700000000005" rx="1" fill="#128a5e"></rect><rect x="584.773368347339" y="95.93793333333333" width="3.4616666666666664" height="4.0620666666666665" rx="1" fill="#d1382f"></rect><rect x="590.4036204481794" y="99.1056" width="3.4616666666666664" height="1" rx="1" fill="#d1382f"></rect><rect x="596.0338725490196" y="95.75733333333334" width="3.4616666666666664" height="4.242666666666665" rx="1" fill="#128a5e"></rect><rect x="601.66412464986" y="97.592" width="3.4616666666666664" height="2.4080000000000013" rx="1" fill="#d1382f"></rect><rect x="607.2943767507003" y="96.46683333333333" width="3.4616666666666664" height="3.5331666666666734" rx="1" fill="#128a5e"></rect><rect x="612.9246288515407" y="97.59486666666666" width="3.4616666666666664" height="2.405133333333339" rx="1" fill="#128a5e"></rect><rect x="618.554880952381" y="97.0244" width="3.4616666666666664" height="2.9756" rx="1" fill="#128a5e"></rect><rect x="624.1851330532213" y="96.60013333333333" width="3.4616666666666664" height="3.399866666666668" rx="1" fill="#128a5e"></rect><rect x="629.8153851540617" y="95.6699" width="3.4616666666666664" height="4.330100000000002" rx="1" fill="#128a5e"></rect><rect x="635.445637254902" y="95.84476666666667" width="3.4616666666666664" height="4.155233333333328" rx="1" fill="#128a5e"></rect><rect x="641.0758893557423" y="98.46633333333334" width="3.4616666666666664" height="1.5336666666666616" rx="1" fill="#128a5e"></rect><rect x="646.7061414565827" y="95.96946666666666" width="3.4616666666666664" height="4.030533333333338" rx="1" fill="#d1382f"></rect><rect x="652.336393557423" y="99.61156666666666" width="3.4616666666666664" height="1" rx="1" fill="#d1382f"></rect><rect x="657.9666456582634" y="96.79936666666667" width="3.4616666666666664" height="3.200633333333329" rx="1" fill="#128a5e"></rect><rect x="663.5968977591036" y="97.592" width="3.4616666666666664" height="2.4080000000000013" rx="1" fill="#d1382f"></rect><rect x="669.227149859944" y="97.9145" width="3.4616666666666664" height="2.085499999999996" rx="1" fill="#128a5e"></rect><rect x="674.8574019607844" y="97.84713333333333" width="3.4616666666666664" height="2.152866666666668" rx="1" fill="#d1382f"></rect><rect x="680.4876540616247" y="95.5409" width="3.4616666666666664" height="4.4591000000000065" rx="1" fill="#d1382f"></rect><rect x="686.117906162465" y="96.88106666666667" width="3.4616666666666664" height="3.118933333333331" rx="1" fill="#128a5e"></rect><rect x="691.7481582633054" y="95.13096666666667" width="3.4616666666666664" height="4.869033333333334" rx="1" fill="#d1382f"></rect><rect x="697.3784103641457" y="94.92886666666666" width="3.4616666666666664" height="5.071133333333336" rx="1" fill="#128a5e"></rect><rect x="703.0086624649861" y="97.67513333333333" width="3.4616666666666664" height="2.324866666666665" rx="1" fill="#128a5e"></rect><rect x="708.6389145658263" y="96.7105" width="3.4616666666666664" height="3.289500000000004" rx="1" fill="#d1382f"></rect><rect x="714.2691666666667" y="96.78646666666667" width="3.4616666666666664" height="3.2135333333333307" rx="1" fill="#128a5e"></rect><text x="46" y="117" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">06-16</text><text x="158.60504201680672" y="117" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">07-16</text><text x="271.21008403361344" y="117" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">08-13</text><text x="383.8151260504202" y="117" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">09-10</text><text x="496.4201680672269" y="117" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">10-13</text><text x="609.0252100840336" y="117" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">11-12</text><text x="716" y="117" text-anchor="middle" font-size="10" fill="#78838e" font-family="IBM Plex Mono, monospace">12-09</text></svg></figure>
     </div>
 
     <div class="grid2">
       <div class="panel">
         <h3>均線與乖離</h3>
-        <p class="h3sub">收盤 241.50 元</p>
+        <p class="h3sub">收盤 145.50 元</p>
         <figure class="tw"><table>
           <thead><tr><th scope="col">均線</th><th scope="col">價位</th><th scope="col">乖離率</th><th scope="col">位置</th></tr></thead>
           <tbody>
-            <tr><td data-label="均線">5 日</td><td data-label="價位">239.50</td><td data-label="乖離率" class="pos">+0.84%</td><td data-label="位置">價在線上</td></tr>
-            <tr><td data-label="均線">10 日</td><td data-label="價位">235.70</td><td data-label="乖離率" class="pos">+2.46%</td><td data-label="位置">價在線上</td></tr>
-            <tr><td data-label="均線">20 日</td><td data-label="價位">243.75</td><td data-label="乖離率" class="neg">-0.92%</td><td data-label="位置">價在線下</td></tr>
-            <tr><td data-label="均線">60 日</td><td data-label="價位">234.96</td><td data-label="乖離率" class="pos">+2.78%</td><td data-label="位置">價在線上</td></tr>
-            <tr><td data-label="均線">120 日</td><td data-label="價位">217.32</td><td data-label="乖離率" class="pos">+11.13%</td><td data-label="位置">價在線上</td></tr>
+            <tr><td data-label="均線">5 日</td><td data-label="價位">150.80</td><td data-label="乖離率" class="neg">-3.51%</td><td data-label="位置">價在線下</td></tr>
+            <tr><td data-label="均線">10 日</td><td data-label="價位">148.70</td><td data-label="乖離率" class="neg">-2.15%</td><td data-label="位置">價在線下</td></tr>
+            <tr><td data-label="均線">20 日</td><td data-label="價位">148.80</td><td data-label="乖離率" class="neg">-2.22%</td><td data-label="位置">價在線下</td></tr>
+            <tr><td data-label="均線">60 日</td><td data-label="價位">196.76</td><td data-label="乖離率" class="neg">-26.05%</td><td data-label="位置">價在線下</td></tr>
+            <tr><td data-label="均線">120 日</td><td data-label="價位">217.07</td><td data-label="乖離率" class="neg">-32.97%</td><td data-label="位置">價在線下</td></tr>
           </tbody>
         </table></figure>
-        <p style="font-size:13px;color:var(--ink-2);margin:14px 0 0;line-height:1.7">收盤站上 5、10、60、120 日線，仍低於 20 日線 0.92%。09-21 首次收復十日線後，短線讀數由全面位於短均線下，轉為僅月線尚未收復。</p>
+        <p style="font-size:13px;color:var(--ink-2);margin:14px 0 0;line-height:1.7">收盤位於 5、10、20、60、120 日線之下。短均線乖離在 −2% 到 −4% 之間，季線乖離 −26.05%、半年線乖離 −32.97%。</p>
       </div>
 
       <div class="panel">
         <h3>價格區間與動能</h3>
-        <p class="h3sub">觀察窗 2025-09-01 → 2026-09-24（260 個交易日）</p>
+        <p class="h3sub">觀察窗 2025-11-13 → 2026-12-09（260 個交易日）</p>
         <dl class="dl">
           <dt>52 週最高</dt><dd>288.00（2026-08-31）</dd>
-          <dt>52 週最低</dt><dd>118.00（2025-11-21）</dd>
-          <dt>距 52 週高點</dt><dd class="neg">-16.15%</dd>
-          <dt>今年以來報酬</dt><dd class="pos">+34.17%</dd>
-          <dt>5 日均量</dt><dd>2,945 張</dd>
-          <dt>20 日均量</dt><dd>4,437 張</dd>
-          <dt>量比（今日／20 日均）</dt><dd>0.30</dd>
-          <dt>RSI(14)</dt><dd>43.6</dd>
-          <dt>KD(9,3,3)</dt><dd>K 53.6　D 40.7</dd>
+          <dt>52 週最低</dt><dd>115.00（2026-11-23）</dd>
+          <dt>距 52 週高點</dt><dd class="neg">-49.48%</dd>
+          <dt>今年以來報酬</dt><dd class="neg">-19.17%</dd>
+          <dt>5 日均量</dt><dd>2,619 張</dd>
+          <dt>20 日均量</dt><dd>2,196 張</dd>
+          <dt>量比（今日／20 日均）</dt><dd>1.02</dd>
+          <dt>RSI(14)</dt><dd>52.3</dd>
+          <dt>KD(9,3,3)</dt><dd>K 44.4　D 54.2</dd>
         </dl>
-        <p style="font-size:13px;color:var(--ink-2);margin:16px 0 0;line-height:1.7">RSI 43.6 屬中性偏弱；KD 的 K 值 53.6 已在 D 值 40.7 之上。09-24 量比 0.30，5 日均量 2,945 張低於 20 日均量 4,437 張，量能持續收縮。</p>
+        <p style="font-size:13px;color:var(--ink-2);margin:16px 0 0;line-height:1.7">RSI 52.3 屬中性；KD 的 K 值 44.4 在 D 值 54.2 之下。12-09 量比 1.02，5 日均量 2,619 張高於 20 日均量 2,196 張。</p>
       </div>
     </div>
   </section>
@@ -1267,6 +958,14 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
     <div class="panel">
       <ul class="tl">
         <li>
+          <span class="when">2026-11-24</span><span class="src">法說會媒體報導</span>
+          <p>前三季營收 32.74 億元、毛利率 23%、營業利益率 15%，EPS 6.23 元（去年同期 1.55 元）。公司<b>未提供具體財務指引</b>，也未揭露資本支出金額或產能擴張目標；報導提到應收帳款年增 148%、存貨年增 128%。<b>Meta ±400VDC 與 12KW 出貨進度均未提及。</b><span class="ev ev-m">媒體轉述</span></p>
+        </li>
+        <li>
+          <span class="when">2026-11-10</span><span class="src">重大訊息</span>
+          <p>董事會通過 2026Q3 財報；同日公告孫公司 STL Corporation（馬來西亞）清算解散、發言人與財務及會計主管異動，以及國內第一次無擔保轉換公司債轉換發行新股的增資基準日。<span class="ev ev-f">財報公告</span></p>
+        </li>
+        <li>
           <span class="when">2026-08-05</span><span class="src">研調機構</span><span class="scope">產業</span>
           <p>台系電源廠開始在 BBU 導入 LLC 諧振設計，每顆 BBU 搭載約數十顆 NP0 MLCC——BBU 滲透率提升會同步帶動被動元件需求，是這條供應鏈的外溢效果。</p>
         </li>
@@ -1301,7 +1000,7 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
   <!-- ============ 多空論證 ============ -->
   <section id="debate">
     <div class="sec-head"><h2>多空論證</h2><span class="tag">Bull vs Bear</span></div>
-    <p class="sec-note">這一節不給結論，只把兩邊各自最強的論點並排。每一條都對應前面某一區的證據，沒有新的斷言。</p>
+    <p class="sec-note">這一節不給結論，只把兩邊各自最強的論點並排。每一條都對應前面某一區的證據，沒有新的斷言。<b>論點內容截至 2026-09-24；12-09 更新只動了數據各節，以下價位、估值倍數與籌碼數字仍是 09-24 的讀數。</b></p>
 
     <div class="debate">
       <div class="side bull">
@@ -1357,7 +1056,8 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
       <figure class="tw"><table>
         <thead><tr><th scope="col">觀察項目</th><th scope="col">時點</th><th scope="col">論點成立的訊號</th><th scope="col">論點被否定的訊號</th></tr></thead>
         <tbody>
-          <tr class="emph"><td data-label="觀察項目">9 月月營收</td><td data-label="時點" style="text-align:left;font-family:sans-serif;white-space:normal">最近的查核點<br>約 10-08～10-12</td><td data-label="論點成立的訊號" style="text-align:left;font-family:sans-serif;white-space:normal">≥ 4.5 億且維持月增，確認 8 月的 4.95 億不是單月拉貨高峰</td><td data-label="論點被否定的訊號" style="text-align:left;font-family:sans-serif;white-space:normal">回落至 3.5 億以下，或連兩月月減——專案制出貨斷點</td></tr>
+          <tr class="emph"><td data-label="觀察項目">12 月月營收</td><td data-label="時點" style="text-align:left;font-family:sans-serif;white-space:normal">最近的查核點<br>2027-01-10 前</td><td data-label="論點成立的訊號" style="text-align:left;font-family:sans-serif;white-space:normal">維持 5 億以上，確認 10–11 月的新高不是單季拉貨</td><td data-label="論點被否定的訊號" style="text-align:left;font-family:sans-serif;white-space:normal">回落至 3.5 億以下，或連兩月月減——專案制出貨斷點</td></tr>
+
           <tr><td data-label="觀察項目">Meta ±400VDC 首批出貨</td><td data-label="時點" style="text-align:left;font-family:sans-serif;white-space:normal">2026 年 11 月</td><td data-label="論點成立的訊號" style="text-align:left;font-family:sans-serif;white-space:normal">電源廠 11 月如期少量出貨、搭載 25KW BBU；Q4 營收出現對應跳增</td><td data-label="論點被否定的訊號" style="text-align:left;font-family:sans-serif;white-space:normal">延燒測試或出貨遞延至 2027</td></tr>
           <tr><td data-label="觀察項目">12KW BBU 出貨</td><td data-label="時點" style="text-align:left;font-family:sans-serif;white-space:normal">2026Q4 起少量</td><td data-label="論點成立的訊號" style="text-align:left;font-family:sans-serif;white-space:normal">確認導入 Vera Rubin，且 ASP 較 5.5KW 有 1.5–2 倍提升</td><td data-label="論點被否定的訊號" style="text-align:left;font-family:sans-serif;white-space:normal">Q4 未見出貨，或組裝代工產能爬坡落後</td></tr>
           <tr><td data-label="觀察項目">Q3 毛利率</td><td data-label="時點" style="text-align:left;font-family:sans-serif;white-space:normal">2026 年 11 月財報</td><td data-label="論點成立的訊號" style="text-align:left;font-family:sans-serif;white-space:normal">站上 24% 以上，證實高壓 BBU 帶動結構升級</td><td data-label="論點被否定的訊號" style="text-align:left;font-family:sans-serif;white-space:normal">跌回 20% 以下——同業 Q2 就發生過同樣的事</td></tr>
@@ -1374,15 +1074,16 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
         單月 <b>4.951 億元</b>（月增 +10.16%、年增 +125.86%），同時通過「≥ 4.5 億」與「維持月增」兩項門檻，
         亦為 2024-02 以來 31 個月的單月新高；累計 1–8 月 28.49 億、年增 +88.36%。
         否定訊號（低於 3.5 億、或連兩月月減）均未成立。查核點順延至 9 月營收。<br><b>2026-09-24 籌碼更新：</b>外資持股 17.48%，「跌破 18%」已成立；信用交易最新日為 09-23，融資餘額 9,783 張，較 09-07 的 10,005 張下降 2.22%，「融資餘額不降」未成立。兩項須同時成立，故<b>法人籌碼否定訊號整體未觸發</b>。
+      <br><b>2026-12-09 更新：</b>9 月營收 4.25 億（月減 14.19%），未達「≥ 4.5 億且維持月增」，但否定訊號也未成立；10 月 5.40 億、11 月 5.52 億連創新高。Q3 毛利率 22.96%，介於否定門檻 20% 與成立門檻 24% 之間。Meta ±400VDC 與 12KW 出貨，11-24 法說會報導均未提及，仍無法判定。外資持股回升至 23.01%，融資餘額降至 6,099 張，<b>法人籌碼否定訊號兩項都不成立</b>。查核點改為 12 月營收。
       </div>
     </div>
 
     <div class="panel">
       <h3>還沒有答案、但會改變結論的空白<span class="ev ev-u">未知</span></h3>
-      <p class="h3sub">已查到的項目移出清單；以下只保留截至 2026-09-24 仍未揭露或僅部分已知者</p>
+      <p class="h3sub">已查到的項目移出清單；以下只保留截至 2026-12-09 仍未揭露或僅部分已知者（本次未逐項重查，CB 一項已有新公告）</p>
       <ul style="margin:14px 0 0;padding-left:20px;font-size:13.5px;line-height:1.9;color:var(--ink-2)">
-        <li>可轉債至 2026-06-30 尚無任何轉換；仍未知 <b>2026-07 以後的最新餘額與已轉換股數</b></li>
-        <li>2026 年私募案截至 09-24 <b>尚未定價</b>；後續定價、應募人與是否繳足股款仍待公告</li>
+        <li>可轉債：2026-11-10 已公告轉換發行新股的增資基準日，表示已有轉換；<b>已轉換股數與最新餘額</b>本次未查證。Q3 財報負債中的可轉債為 6.35 億元（媒體轉述）</li>
+        <li>2026 年私募案 09-24 時<b>尚未定價</b>；之後的定價、應募人與繳款狀態本次未查證</li>
         <li>公司官方的 <b>BBU 平均單價與分產品毛利率</b>——目前全部是媒體轉述</li>
         <li>NVIDIA Kyber／Rubin Ultra 的<b>實際 design-in 代碼或訂單</b>；目前僅有「洽談中」</li>
         <li><b>異地生產</b>的國家、時程與產能</li>
@@ -1405,7 +1106,7 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
         </div>
         <div>
           <h4>月營收</h4>
-          <p>公開資訊觀測站上櫃公司營收表　<code>mopsov.twse.com.tw/nas/t21/otc/</code>　2024-02 至 2026-08 共 31 個月，資料集更新至 2026-09-24</p>
+          <p>公開資訊觀測站上櫃公司營收表　<code>mopsov.twse.com.tw/nas/t21/otc/</code>　2024-05 至 2026-11 共 31 個月，資料集更新至 2026-12-09</p>
         </div>
         <div>
           <h4>財務報表</h4>
@@ -1413,7 +1114,7 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
         </div>
         <div>
           <h4>股價與成交量</h4>
-          <p>櫃買中心個股日成交資訊　<code>afterTrading/tradingStock</code>　2025-09-01 至 2026-09-24 共 260 個交易日</p>
+          <p>櫃買中心個股日成交資訊　<code>afterTrading/tradingStock</code>　2025-11-13 至 2026-12-09 共 260 個交易日</p>
         </div>
         <div>
           <h4>三大法人</h4>
@@ -1421,7 +1122,7 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
         </div>
         <div>
           <h4>信用交易與外資持股</h4>
-          <p>櫃買中心融資融券餘額與融券借券賣出餘額（最新 2026-09-23）、僑外資持股比例排行（2026-09-24）　<code>tpex_mainboard_margin_balance</code> 等三支</p>
+          <p>櫃買中心融資融券餘額與融券借券賣出餘額（最新 2026-12-08）、僑外資持股比例排行（2026-12-08）　<code>tpex_mainboard_margin_balance</code> 等三支</p>
         </div>
         <div>
           <h4>估值指標</h4>
@@ -1441,24 +1142,25 @@ footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:20px;color:va
         </div>
       </div>
 
-      <div class="note" style="margin-top:24px">
+      <div class="note known-limits">
         <b>已知限制。</b>
-        ① 本頁月營收最新月份為 2026 年 8 月（資料集更新至 2026-09-24）；9 月營收申報期限為 10/10。
+        ① 本頁月營收最新月份為 2026 年 11 月（資料集更新至 2026-12-09）；12 月營收申報期限為 2027-01-10。
         ② 均線、乖離率、RSI(14)、KD(9,3,3)、量比、52 週高低與各期間法人累計，皆由原始日成交資料自行計算，可能與看盤軟體因參數或還原權值方式不同而有差異。
         ③ 2025Q4 單季營收、毛利與營業利益由全年減前三季累計推得；2026Q2 EPS 採公司公告單季 2.20 元，Q1 1.48 元加 Q2 為 3.68 元，與半年報累計 3.69 元的差異來自各季加權股數與四捨五入。
         ④ EPS 預估為第三方研調機構觀點，不是公司財測，也未經本頁查核；本頁依你的要求不具名呈現，故讀者無法自行回溯原始出處。
         ⑤ 逐季毛利率、營益率已逐季回查財報原文，全數吻合；EPS 欄 Q2 依公司公告更正為 2.20 元。
         ⑥ 供應鏈定位表的 BBU 營收、分產品營收與產品線毛利率仍為法人估算或媒體轉述；年報僅揭露鋰離子電池模組占營業比重 100%，未拆分 BBU／手工具／LEV。董監持股與最大股東比例沿用原頁資料，僅質押 0 已由 2026-06～08 內部人持股異動申報確認。
         ⑦ 本頁不提供買賣建議或目標價。文中出現的 320 元目標價，以及各版本 EPS 預估，均為第三方研究機構之估算，僅作為評價區間的對照，非本頁的意見或背書。
-        ⑧ 本頁資料截止 2026-09-24 收盤，不會自動更新。融資融券與借券餘額取自櫃買中心可帶日期的盤後端點（<code>www/zh-tw/margin/balance</code>、<code>margin/sbl</code>）；09-24 當晚尚未發布，故信用交易明確採最新可得的 2026-09-23 資料。
+        ⑧ 本頁資料截止 2026-12-09 收盤，不會自動更新。融資融券與借券餘額取自櫃買中心可帶日期的盤後端點（<code>www/zh-tw/margin/balance</code>、<code>margin/sbl</code>）；12-09 當日尚未發布，故信用交易採 2026-12-08。本益比、股價淨值比、殖利率與外資持股取自櫃買 openapi 12-08 快照；市值以 12-09 收盤乘以已發行股數 65,565,761 股計算，每股淨值以收盤除以股價淨值比推得。2026Q3 財報數字取自公開資訊觀測站；消息面 11-24 一條為媒體轉述的法說會內容。
       </div>
     </div>
   </section>
 
   <footer>
-    <p style="margin:0">本頁彙整自公開市場資料與內部研究筆記，僅供研究參考，不構成投資建議。市場資料截止 2026-09-24 收盤；信用交易截止 2026-09-23。</p>
+    <p class="data-cutoff">本頁彙整自公開市場資料與內部研究筆記，僅供研究參考，不構成投資建議。市場資料截止 2026-12-09 收盤；信用交易截止 2026-12-08。</p>
   </footer>
 </div>
+
 
 </main>
 </body></html>
