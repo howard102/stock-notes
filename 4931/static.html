@@ -334,7 +334,7 @@ section{scroll-margin-top:72px}
     </div>
 
     <div class="note warn" style="margin-bottom:24px">
-      <b>規則時間窗已於 2026 年 11 月結束，整套規則待重新檢討。</b>原約定是「時間窗結束後整套規則重新檢討，不自動延長」。下方的加碼、減碼與證偽規則保留 09-24 版原文，只用來回測 09-24 → 12-09 這段期間；重新檢討完成前，本節不依這些規則推導任何新動作。
+      <b>規則時間窗已於 2026 年 11 月結束，整套規則待重新檢討。</b>原約定是「時間窗結束後整套規則重新檢討，不自動延長」。<b>2026-12-11 已先改版加碼條件</b>：以「站上年線＋5／10／20 日線同步上揚」取代回測季線與回測月線不破。減碼與證偽規則仍是 09-24 版原文，只用來回測 09-24 → 12-09；這兩部分重新檢討完成前，本節不依它們推導新動作。
     </div>
 
     <div class="panel" style="margin-bottom:20px">
@@ -365,14 +365,14 @@ section{scroll-margin-top:72px}
 
     <div class="panel" style="margin-bottom:20px">
       <h3>加碼條件</h3>
-      <p class="h3sub">機動倉上限 8 成 · 每次觸發加 2 成 · 09-24 版原規則，時間窗已到期</p>
+      <p class="h3sub">機動倉上限 8 成 · 每次觸發加 2 成 · 2026-12-11 改版：以「站上年線＋短均線同步上揚」取代回測季線與回測月線</p>
       <figure class="tw"><table>
         <thead><tr><th scope="col">觸發</th><th scope="col">價位</th><th scope="col">現況</th><th scope="col">說明</th></tr></thead>
         <tbody>
-          <tr><td data-label="觸發">回測季線<span class="badge b-wait">未成立</span></td><td data-label="價位">196.76–206.60</td><td data-label="現況">季線下 26.05%</td><td data-label="說明" class="wc">收盤落在季線上方 5% 以內即成立；跌破季線時條件不成立，收復季線後重新成立（2026-09-24 裁定）。09-29 最後一次成立；10-13 跌破季線後至 12-09 未收復。</td></tr>
+          <tr class="emph"><td data-label="觸發">站上年線＋5／10／20 日線同步上揚<span class="badge b-wait">未成立</span></td><td data-label="價位">年線 192.46</td><td data-label="現況">年線下 24.40%</td><td data-label="說明" class="wc">收盤高於 240 日均線，且 5、10、20 日均線都比前一日高，兩項同時成立才算（2026-12-11 裁定，取代「回測季線」）。12-09 收盤 145.50 元在年線之下；5 日線（−0.70）與 20 日線（−2.27）仍在下彎，只有 10 日線上揚（+1.65）。12-10 收盤 149.50 元，同樣未成立。</td></tr>
           <tr><td data-label="觸發">回測十日線不破</td><td data-label="價位">148.70</td><td data-label="現況">未成立</td><td data-label="說明" class="wc">10-13 之後曾於 10-28、11-11、11-30～12-04、12-08 收盤站上十日線，但 12-07、12-09 又跌破，沒有形成一次完整回測。原規則未寫明股價在季線下方時，十日線回測是否計入，留待重新檢討。</td></tr>
-          <tr><td data-label="觸發">回測月線不破</td><td data-label="價位">148.80</td><td data-label="現況">未成立</td><td data-label="說明" class="wc">12-01、12-03、12-04 收盤站上月線，12-07 起再度跌破；12-09 在月線下 2.22%。</td></tr>
           <tr><td data-label="觸發">突破 288 後回測不破</td><td data-label="價位">288.00</td><td data-label="現況">97.94% 之遙</td><td data-label="說明" class="wc">52 週高，亦為 8/31 長黑當日高點；尚未突破，條件未成立。</td></tr>
+          <tr><td data-label="觸發">回測季線（已停用）</td><td data-label="價位">196.76–206.60</td><td data-label="現況">—</td><td data-label="說明" class="wc">09-24 版規則。2026-12-11 停用，與「回測月線不破」一起由上方的年線條件取代。最後一次成立為 09-29。</td></tr>
         </tbody>
       </table></figure>
       <div class="note" style="margin-top:18px">
@@ -380,6 +380,7 @@ section{scroll-margin-top:72px}
         <b>① 基本面閘門</b>：下方四項證偽任一處於成立狀態時，全部加碼條件凍結，直到論點重新被證實。基本面利多本身不直接觸發加碼，但可解除凍結。<br>
         <b>② 市場寬度閘門</b>：上市櫃個股中<b>月線（20 日）或季線（60 日）創低家數任一超過 200 家</b>時不加碼；兩者各自判定、不相加（2026-09-24 裁定）。這條擋的是「個股條件成立、但整個市場正在崩」的情況。
       </div>
+      <p style="font-size:13px;color:var(--ink-3);margin:14px 0 0;line-height:1.7"><b>年線條件的歷史回測（4931 自身，2024-09-26 → 2026-12-10）：</b>條件成立共 181 個交易日、37 段。以每段第一天收盤為基準，之後 20 個交易日平均 +8.2%、上漲 19 段；同期任選一天的 20 日平均為 +8.1%、上漲比率 56%。<b>在這檔股票的歷史上，這個條件沒有比任選一天更好。</b>樣本只有一檔，且這段期間股價由 36 元漲到 288 元，基準本身偏高；結果只說明條件沒有顯示優勢，不代表條件無效。最近一段是 10-02～10-07，之後 20 日 −28.2%。未計兩道閘門。<br><b>12-10 市場寬度讀數：</b>上市＋上櫃 20 日新低 35 家、60 日新低 34 家，依寫定的閘門是通過；同日上市櫃站上季線比例 15.0%。</p>
     </div>
 
     <div class="panel" style="margin-bottom:20px">
@@ -832,6 +833,7 @@ section{scroll-margin-top:72px}
             <tr><td data-label="均線">20 日</td><td data-label="價位">148.80</td><td data-label="乖離率" class="neg">-2.22%</td><td data-label="位置">價在線下</td></tr>
             <tr><td data-label="均線">60 日</td><td data-label="價位">196.76</td><td data-label="乖離率" class="neg">-26.05%</td><td data-label="位置">價在線下</td></tr>
             <tr><td data-label="均線">120 日</td><td data-label="價位">217.07</td><td data-label="乖離率" class="neg">-32.97%</td><td data-label="位置">價在線下</td></tr>
+            <tr><td data-label="均線">240 日（年線）</td><td data-label="價位">192.46</td><td data-label="乖離率" class="neg">-24.40%</td><td data-label="位置">價在線下</td></tr>
           </tbody>
         </table></figure>
         <p style="font-size:13px;color:var(--ink-2);margin:14px 0 0;line-height:1.7">收盤位於 5、10、20、60、120 日線之下。短均線乖離在 −2% 到 −4% 之間，季線乖離 −26.05%、半年線乖離 −32.97%。</p>
