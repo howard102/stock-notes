@@ -349,16 +349,32 @@ section{scroll-margin-top:72px}
   </dl>
 
   <div class="note reading-note">
-    <b>怎麼讀這一頁。</b>研究各節是回測數字，判斷標準在跑之前就寫好了：<span class="ev ev-f">事先登記</span>代表正式回測的結果；<span class="ev ev-m">探索性</span>代表看完主結果才加測的延伸題，沒有事先登記，只能當方向參考。最後一節「給狼友的三個提醒」是我的個人看法，用紫色區隔。金額都是<b>每口</b>、已扣手續費與期交稅。
+    <b>怎麼讀這一頁。</b>研究各節是回測數字，判斷標準在跑之前就寫好了：<span class="ev ev-f">事先登記</span>代表正式回測的結果；<span class="ev ev-m">探索性</span>代表看完主結果才加測的延伸題，沒有事先登記，只能當方向參考。開頭「給狼友的三個提醒」與「我的判斷」是我的個人看法，用紫色區隔。金額都是<b>每口</b>、已扣手續費與期交稅。
   </div>
 
   <div class="tocwrap">
     <nav class="toc" aria-label="章節導覽">
-      <a href="#summary">結論</a><a href="#method">怎麼測</a><a href="#result">主結果</a>
-      <a href="#tail">高勝率的陷阱</a><a href="#ext">延伸測試</a><a href="#limits">限制</a><a href="#verdict">三個提醒</a>
+      <a href="#verdict">三個提醒</a><a href="#summary">結論</a><a href="#method">怎麼測</a><a href="#result">主結果</a>
+      <a href="#tail">高勝率的陷阱</a><a href="#ext">延伸測試</a><a href="#limits">限制</a>
     </nav>
   </div>
   <noscript><div class="note noscript-note">互動圖表需要 JavaScript；請改看 <a href="static.html">純靜態版</a>。</div></noscript>
+
+<!-- ============ 判斷 ============ -->
+  <section id="verdict">
+    <div class="sec-head"><h2>給狼友的三個提醒</h2><span class="tag">My View &middot; Not Research</span></div>
+    <p class="sec-note">先講我的讀法，下面才是回測數字，不構成任何人的投資建議。</p>
+    <div class="panel">
+      <p class="body-copy"><b>1. 看平均和最差 5%，不要看勝率。</b>賣方本來就是高勝率、低賠率的生意。</p>
+      <p class="body-copy"><b>2. 一組參數賺錢不算數。</b>要看相鄰參數、換一天進場還賺不賺，不然多半是挑到運氣。</p>
+      <p class="body-copy"><b>3. 獲利要來自規則以外的判斷。</b>如果要做賣方，例如何時不賣、部位大小、事件週避開。單靠每週機械式地賣，這三年的資料不支持。</p>
+    </div>
+
+    <div class="panel">
+      <p class="body-copy"><b>我的判斷。</b>這份回測抓的是「無條件、每週固定賣」這種做法，不是賣方本身。接下來我會持續測新的方式：加入進場條件（例如波動率過濾，波動率高於平均 X% 才進場，下面延伸一的價平和版本結果反而更差，所以還沒找到能用的定義），或用日內資料做當沖型回測——在價平和急拉轉跌的時候進場、盤中停損停利、當日平倉。</p>
+      <p class="body-copy">但日內回測目前做不了：我手邊只有 TXO 日線，沒有日內逐筆資料。日線回測最大的盲點，就是停損和停利在盤中誰先被觸發、觸發當下實際能成交在什麼價，全部只能近似。等日內資料補齊，再回來更新這篇的結論。在那之前，這篇的結論只適用於「日線近似下、無條件每週賣」。如果有大德們推薦更好的回測文，也請不吝分享給小弟參考，感謝！</p>
+    </div>
+  </section>
 
   <!-- ============ 結論 ============ -->
   <section id="summary">
@@ -484,21 +500,6 @@ section{scroll-margin-top:72px}
     </div>
   </section>
 
-  <!-- ============ 判斷 ============ -->
-  <section id="verdict">
-    <div class="sec-head"><h2>給狼友的三個提醒</h2><span class="tag">My View &middot; Not Research</span></div>
-    <p class="sec-note">上面是回測數字。這一節是我自己的讀法，不構成任何人的投資建議。</p>
-    <div class="panel">
-      <p class="body-copy"><b>1. 看平均和最差 5%，不要看勝率。</b>賣方本來就是高勝率、低賠率的生意。</p>
-      <p class="body-copy"><b>2. 一組參數賺錢不算數。</b>要看相鄰參數、換一天進場還賺不賺，不然多半是挑到運氣。</p>
-      <p class="body-copy"><b>3. 獲利要來自規則以外的判斷。</b>如果要做賣方，例如何時不賣、部位大小、事件週避開。單靠每週機械式地賣，這三年的資料不支持。</p>
-    </div>
-
-    <div class="panel">
-      <p class="body-copy"><b>我的判斷。</b>這份回測否定的，是「無條件、每週固定賣」這種做法，不是賣方本身。接下來我會持續測新的方式：加入進場條件（例如波動率過濾，波動率高於平均 X% 才進場，這類定義我正在逐一嘗試；上面延伸一的價平和版本結果反而更差，所以還沒找到能用的定義），或用日內資料做當沖型回測——盤中進場、盤中停損停利、當日平倉，或者計算有現貨部位的情況下做 covered call，把現貨與權利金損益一起算。</p>
-      <p class="body-copy">但日內回測目前做不了：我手邊只有 TXO 日線，沒有日內逐筆資料。日線回測最大的盲點，就是停損和停利在盤中誰先被觸發、觸發當下實際能成交在什麼價，全部只能近似。等日內資料補齊，我會用同樣的預先登記紀律重跑一次，再回來更新這篇的結論。在那之前，這篇的結論只適用於「日線近似下、無條件每週賣」。如果有大德們推薦更好的回測文，也請不吝分享給小弟參考，感謝！</p>
-    </div>
-  </section>
 
   <footer>
     <p class="data-cutoff">資料來源：臺灣期貨交易所 TXO 每日行情、官方最後結算價、台指期近月日行情。回測程式與完整試驗紀錄在個人研究 repo（xq-strategies/research/weekly-option-seller）。本頁為個人研究紀錄，僅供討論，不構成投資建議。資料截止 2026-12-04。</p>
